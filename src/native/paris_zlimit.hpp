@@ -11,7 +11,7 @@ namespace paris_zlimit
 
 	inline int max_for(const int records)
 	{
-		return records > stock_records ? records - reserve : stock_records;
+		return records - reserve > stock_records ? records - reserve : stock_records;
 	}
 
 	// The owner's owner-cheats check, set by owner_cheats.cpp when that component is built in (the default builds do not have it).

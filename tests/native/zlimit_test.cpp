@@ -27,6 +27,9 @@ int main()
 	CHECK(max_for(25) == 24);
 	CHECK(max_for(24) == 24);
 	CHECK(max_for(0) == 24);
+	CHECK(max_for(28) == 24);
+	CHECK(max_for(56) == 24);
+	CHECK(max_for(60) == 28);
 
 	auto r = resolve(75, 320);
 	CHECK(r.value == 75 && r.max == 288 && !r.clamped);
