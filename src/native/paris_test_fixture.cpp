@@ -900,7 +900,7 @@ namespace paris_test_fixture
             if (watch_input && agent_runtime.client && agent_runtime.client->active()) return;
             if (vote_input && vote_witness_running) return;
             if (vote_input && agent_runtime.client && agent_runtime.client->active()) return;
-            if (action != "capture" && action != "stop" && action != "help" && action != "mods" && action != "close" && action != "connect" && action != "connect_mp" && action != "rejoin" && action != "rejoin_immediate" && !vote_input && !key_input && !watch_input && !afk_input && !teleport_input && !cutscene_input && !zlimit_input) return;
+            if (action != "capture" && action != "stop" && action != "help" && action != "mods" && action != "close" && action != "connect" && action != "connect_mp" && action != "rejoin" && action != "rejoin_immediate" && !vote_input && !key_input && !watch_input && !afk_input && !teleport_input && !cutscene_input && !zlimit_input && action != "god") return;
             if (action == "rejoin" || action == "rejoin_immediate")
             {
                 const auto* connection = party::get_server_connection_state();
@@ -984,6 +984,12 @@ namespace paris_test_fixture
                 }
                 else vote_buttons(action == "votenext" || action == "voteboth" || action == "voteholdnext",
                     action == "voteprevious" || action == "voteboth", action == "voteholdnext");
+            }
+            else if (action == "god")
+            {
+                console::info("[Paris fixture] client action=god
+");
+                command::execute("god", true);
             }
             else if (zlimit_input)
             {
