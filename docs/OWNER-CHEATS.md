@@ -83,6 +83,10 @@ owner client. Public promotion requires the existing thirty-second empty guard,
 backup, exact process identity, protected file/bank hashes and ordinary startup.
 No global `sv_cheats 1` is required for testing or deployment.
 
+## zlimit - 28 November 2026
+
+`zlimit <n>` typed in the client console sets how many ordinary zombies may be alive at once on the server the player is in, live; `zlimit 0` is the maximum. The client relays `cmd zlimit <n>` (`src/native/paris_zlimit.cpp`); the server accepts it when `sv_cheats` is 1 or the slot passed the owner check above (`paris_zlimit::owner_check`, set by `owner_cheats.cpp` when built in), otherwise it answers `zlimit: owner only`. The maximum is `agent_capacity - 32` (288 on a 320-record server), 24 on a stock server; a larger number is clamped and the reply says so. The server sets the dvar `paris_zombie_cap` that `paris_rush.gsc` reads. A dedicated server console takes the same command. The component is in the normal profile (it does not need `-OwnerCheats`). Rules are tested by `tests/native/zlimit_test.cpp`; nothing here establishes gameplay.
+
 ## Qualification - 19 October 2026
 
 The initial source run passed67/68 groups; Java was absent from that command's
