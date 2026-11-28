@@ -987,8 +987,7 @@ namespace paris_test_fixture
             }
             else if (action == "god")
             {
-                console::info("[Paris fixture] client action=god
-");
+                console::info("[Paris fixture] client action=god\n");
                 command::execute("god", true);
             }
             else if (zlimit_input)
