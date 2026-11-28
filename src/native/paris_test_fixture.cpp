@@ -987,8 +987,7 @@ namespace paris_test_fixture
             }
             else if (zlimit_input)
             {
-                console::info("[Paris fixture] client action=%s
-", action.c_str());
+                console::info("[Paris fixture] client action=%s\n", action.c_str());
                 command::execute("zlimit " + action.substr(6), true);
             }
             else if (teleport_input) command::execute(action == "owner_tphere" ? "tphere #2" : "tp #2", true);
