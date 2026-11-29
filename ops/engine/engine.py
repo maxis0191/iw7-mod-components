@@ -32,6 +32,7 @@ import argparse
 import bisect
 import datetime
 import json
+import mmap
 import os
 import re
 import sqlite3
@@ -57,7 +58,8 @@ BASE = 0x140000000
 class Image:
     def __init__(self, path):
         self.path = path
-        self.data = open(path, "rb").read()
+        self._f = open(path, "rb")
+        self.data = mmap.mmap(self._f.fileno(), 0, access=mmap.ACCESS_READ)
         pe = struct.unpack_from("<I", self.data, 0x3C)[0]
         n = struct.unpack_from("<H", self.data, pe + 6)[0]
         opt = struct.unpack_from("<H", self.data, pe + 20)[0]
@@ -67,6 +69,23 @@ class Image:
             nm, vs, va, rs, ro = struct.unpack_from("<8sIIII", self.data, pe + 24 + opt + 40 * i)
             ch = struct.unpack_from("<I", self.data, pe + 24 + opt + 40 * i + 36)[0]
             self.sections.append((nm.rstrip(b"\0").decode(), self.base + va, vs, ro, rs, ch))
+
+    def close(self):
+        if getattr(self, "data", None) is not None:
+            try:
+                self.data.close()
+            except Exception:
+                pass
+            self.data = None
+        if getattr(self, "_f", None) is not None:
+            try:
+                self._f.close()
+            except Exception:
+                pass
+            self._f = None
+
+    def __del__(self):
+        self.close()
 
     def section(self, a):
         for s in self.sections:
@@ -95,6 +114,11 @@ class Engine:
         self.db = None
         if os.path.exists(a.db):
             self.db = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
+            try:
+                self.db.execute("PRAGMA mmap_size=268435456")
+                self.db.execute("PRAGMA cache_size=-65536")
+            except sqlite3.Error:
+                pass
         self.kn = load_knowledge()
         self._funcs = None
         self._image = None
@@ -120,10 +144,18 @@ class Engine:
         return self._funcs
 
     def func_at(self, a):
-        starts, rows = self.funcs()
-        i = bisect.bisect_right(starts, a) - 1
-        if i >= 0 and a < rows[i][1]:
-            return rows[i]
+        if self._funcs is not None:
+            starts, rows = self._funcs
+            i = bisect.bisect_right(starts, a) - 1
+            if i >= 0 and a < rows[i][1]:
+                return rows[i]
+            return None
+        # Query the indexed primary key directly instead of loading all 295,050 rows into Python.
+        r = self.need_db().execute(
+            "SELECT addr,end,name FROM functions WHERE addr<=? ORDER BY addr DESC LIMIT 1", (a,)
+        ).fetchone()
+        if r and a < r[1]:
+            return r
         # Ghidra function bodies may be split: ask the table for a containing range
         return None
 
