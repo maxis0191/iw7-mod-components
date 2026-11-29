@@ -243,6 +243,10 @@ cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\usermap_base_t
 if errorlevel 1 exit /b 1
 "$runtime\usermap-base-test.exe"
 if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\zone_reload_test.cpp" /Fe:"$runtime\zone-reload-test.exe" /Fo:"$runtime\zone-reload-test.obj"
+if errorlevel 1 exit /b 1
+"$runtime\zone-reload-test.exe"
+if errorlevel 1 exit /b 1
 cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\zlimit_test.cpp" /Fe:"$runtime\zlimit-test.exe" /Fo:"$runtime\zlimit-test.obj"
 if errorlevel 1 exit /b 1
 "$runtime\zlimit-test.exe"
@@ -316,7 +320,7 @@ if (Test-Path -LiteralPath $labComponent) {
 }
 $nativeSources = @('paris_country.cpp','paris_identity.cpp','paris_chat.hpp','paris_test_fixture.cpp','paris_test_safety.hpp','dvar_metadata.hpp','agent_scenario.hpp',
     'paris_model_diagnostics.cpp','paris_model_diagnostics.hpp','paris_incident.cpp','paris_incident.hpp','paris_afk.cpp','paris_afk.hpp','afk_inactivity.hpp','paris_zlimit.cpp','paris_zlimit.hpp',
-    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp')
+    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_zone_reload.cpp','zone_reload_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp')
 # The console writer (docs/CONSOLE-WRITER.md) calls console.cpp edits that exist only at the ServerModules pin (ops/frame-cuts).
 if ($ServerModules) { $nativeSources += @('paris_doom.cpp','paris_doom.hpp','paris_console_writer.cpp') }
 else {
