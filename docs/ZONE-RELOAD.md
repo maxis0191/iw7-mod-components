@@ -27,55 +27,58 @@ Without a staged file nothing changes.
 
 ## What the component does
 
-1. **At the entry of the level load** (detour on `0x1403B9C90`): when a staged file exists for the mod (`mod.ff.next` in `<fs_basepath>/<fs_game>/`) or in
-   `usermaps/<map>/` for the map being loaded, and the map's zone is loaded, it frees the level's zones itself (`DB_UnloadFastfilesByZoneFlags(0x80, 0)`, the
-   call `FUN_1405AE560` makes for another map). The engine's early return then does not apply and the level is loaded from disk.
+1. **The early return is told "not loaded" while staged files wait.** The level load's own check (the call at `0x1403B9CFB` to `FUN_1403BC470`, the
+   loaded byte of the map's zone) is replaced at that call site only: while a staged file exists for the mod (`mod.ff.next` in `<fs_basepath>/<fs_game>/`) or
+   in `usermaps/<map>/` for the map being loaded, it answers 0. The engine then takes the path of another map: its fastfile setup (`FUN_1405AD6A0`), then the
+   level free at its own point (`FUN_1405AE560`), then the queue of the level's zones. (A first version freed the level itself at the entry of the level load;
+   kept for the record below, it ended every server whose stock level was read again.)
 2. **Right after the engine's level free** (detour on `FUN_1405AE560`): no level holds the files any more, so every staged file is moved over its target
-   (`MoveFileEx`, replace). For the mod, the zone `mod` alone is freed first: the request carries a name pointer that belongs to this component, and the hooked
-   match accepts, for such a request only, the zone of that name. Then `mod` is queued again with the start's flags (`GLOBAL_TIER1 | CUSTOM`), before the
+   (`MoveFileEx`, replace). For the mod, the global zone `mod` alone is freed first: the request carries a name pointer that belongs to this component, and the
+   hooked match accepts, for such a request only, the zone of that name; then `mod` is queued again with the start's flags (`GLOBAL_TIER1 | CUSTOM`), before the
    level's zones. A usermap's art zone (`<map>_art`, a global zone of the client) is freed and queued the same way; a level's own files need nothing more.
-3. **After the level load**, when the mod was loaded again: the asset name table (`s_assetManager_table`, 0x19C00 entries of 20 bytes) is walked and the
-   assets of `mod` that sit behind another zone's entry of the same name are counted. A fresh process links the mod first, so a count above 0 means the
-   reloaded game runs another zone's asset where a fresh one would run the mod's. A test tool accepts the reload as equal to a fresh process only at 0.
+3. **After the level load**, when the mod was loaded again, the assets of `mod` that sit behind another zone's entry of the same name are counted (asset name
+   table `s_assetManager_table`, 0x19C00 entries of 20 bytes).
 
 Console lines (both sides, in the console log):
 
 ```
-[paris zone reload] ready: staged <file>.next of the mod and the usermaps are taken at the next level load      (at the start)
-[paris zone reload] level cp_zmb freed for a fresh load: staged files wait
-[paris zone reload] mod mods/szoneway swapped: mod.ff=<bytes> mod.sabl=<bytes>; zone mod freed, queued again
+[paris zone reload] level cp_iwz loaded again for staged files
 [paris zone reload] usermap cp_iwz swapped: cp_iwz.ff=<bytes> cp_iwz.base=<bytes>
+[paris zone reload] mod mods/szoneway swapped: mod.ff=<bytes> mod.sabl=<bytes>; zone mod freed, queued again
 [paris zone reload] mod link order: 0 of <n> assets behind another zone's of the same name (a fresh process: 0)
 ```
-A move that fails says `FAILED(error n)` and leaves the old file; the zone is loaded again either way, so the game stays consistent.
+A move that fails says `FAILED(error n)` and leaves the old file; the zone is loaded again either way, so the game stays consistent. Everything above runs only
+with `-paris-isolated-lab` (the test laboratory's switch): the public servers never run it.
 
-## Freeing the global zone `mod` does not survive; the mod as a level zone (`-paris-mod-level`)
+## Proven: a changed custom map on a warm server (29 Nov 2026)
 
-Measured 29 Nov 2026 (iw7-forge private root, 4 of 4 servers, server and joined cells): the free of `mod` by name, the swap and the load all happen and the
-game says so (`swapped`, `0 of 74 assets behind`), the level loads, and then the dedicated server ends with exit code -1 before `InitGame`. No crash dump and
-no engine error text: a plain `exit()`. Found with an engine patch (`int3` at the game's exit entries, Forge `--patch`): the game's crash handler wrote a dump at
-`0x140CD2890` (the engine's quit wrapper), called from `SV_SpawnServer` (`0x140C56050`+0x472) -> `FUN_140C58DD0` -> `FUN_140BC3B80` (the anim class table, built
-from the `acl` NetConstStrings list) -> `FUN_1405CFAA0` -> `DB_FindXAssetHeader(ANIMCLASS, "iw7_cp_zom_hoff_dj_vo_04")`: the name lookup of a stock `cp_zmb`
-asset fails after the mod was freed and loaded again. The stale frames of the same stack hold the free path's chain walk (`FUN_140A789A0` -> `FUN_1403B58C0`), the
-name-chain code of the "third load hangs" section of `docs/USERMAP-BASE.md`. The engine itself frees global zones only together with every zone linked after
-them (a mode switch); a global zone freed out of that order leaves the asset name table in a state its next lookup does not survive. What would make it work:
-free and load again the whole global set in its start order (the mode switch's own path, `FUN_1405AD050` / `FUN_1405ADA30`), at the cost of reloading
-`common_mp` and `common_cp` (a client's UI holds pointers into them: not tried).
+iw7-forge private root, the map team's own batch (Studio `sz8_doors`, `sz8_power_perks`, `sz8_rounds`, plans of `C:\studio-data\sz\arcade\r10\plans`): one server,
+three map changes in a row between two builds of `cp_iwz` (r8 Arcade, 200.9 MB, and the Fare build of the same day, 229.5 MB, both reference builds with a
+resident `cp_zmb` base). The first run after each change: 5.7 to 6.2 s; the same run on a new server: 32 to 52 s. Every verdict the same as on a new server
+(21/21, 19/19, 14/14). The census plan on the same two builds (four reloads in a row): the entity counts of each build, server commit flat at 1.35 to 1.37 GB.
 
-**What is used instead.** With the lab switch `-paris-mod-level` (only with `-paris-isolated-lab`) the component keeps `mod` out of the start's global batch
-(detour on `DB_LoadXAssets` `0x140A78630`) and puts it FIRST in every level's batch with the level's flags (`DB_ZONE_GAME | CUSTOM`). The engine frees it with the
-level and reads it again with the next level, in its own order: the path every map change takes. A staged `mod.ff.next` is swapped in right after the level
-free; the next level batch reads it.
+## Not done: a changed mod on a stock map (29 Nov 2026)
 
-**What differs from a fresh process, and the guard.** In a fresh process `mod` is linked before the global and common zones; as a level zone it is linked after
-them. For a name both hold, the earlier zone's asset wins (`docs/USERMAP-BASE.md`). The component counts, at the link of each of the mod's assets
-(`FUN_140A782B0`, detoured), those whose name and type an earlier zone already holds, and says it after every level load:
-`[paris zone reload] mod link order: <shared> of <assets> assets behind another zone's of the same name (a fresh process: 0); first: <type>:<name> ...`.
-Forge (iw7-forge `forge/reload.py`) runs a plan in this mode only while that count is 0, and runs it again with the mod as a global zone otherwise.
+**The engine does not survive reading the same stock level again in one process.** With a staged file and the stock map `cp_zmb`, the level is freed and
+loaded again, and the dedicated server then ends with exit code -1 before `InitGame`: no crash dump, no engine error text, a plain `exit()`. The same with no mod
+at all (control: a dummy staged `usermaps/cp_zmb/cp_zmb.arena`, 2 of 2), with the level freed by this component at the entry of the level load and with the
+engine's own free order (point 1 above). With a mod it happens whichever way the mod is reloaded: as the global zone freed by name (4 of 4) or as a level zone
+(`-paris-mod-level`, below: 4 of 4). The usermap proofs above survive because their stock zone `cp_zmb` is a resident base that is never freed.
 
-## Limits
+Where it ends, found with an engine patch (`int3` at the game's exit entries, iw7-forge `--patch`; the game's crash handler then writes a dump): `0x140CD2890`
+(the engine's quit wrapper) from `SV_SpawnServer` (`0x140C56050`+0x472) -> `FUN_140C58DD0` -> `FUN_140BC3B80` (the anim class table, built from the `acl`
+NetConstStrings list) -> `FUN_1405CFAA0` (entry 11 of that list) -> `DB_FindXAssetHeader(ANIMCLASS, "iw7_cp_zom_hoff_dj_vo_04")`, a `cp_zmb` asset. The stale
+frames of the same stack hold the free path's chain walk (`FUN_140A789A0` -> `FUN_1403B58C0`), the name-chain code of the "third load hangs" section of
+`docs/USERMAP-BASE.md`. **The change that would make it possible:** find why that anim class is not found after `cp_zmb` was freed and read again (next
+measurement: the asset name table's chain for `iw7_cp_zom_hoff_dj_vo_04` type 0x22 before and after the reload, and what `FUN_1405CFAA0`'s lookup returns),
+or keep the stock zone resident across the reload (as a usermap's base is) so only the mod and the level's own zone come and go.
+Until then a changed mod on a joined pair is taken by iw7-forge's `JoinedCell.swap_mod` (the client's `vid_restart` reads the mod again; the server half is a new
+process: 45 to 51 s), and a server cell with a changed mod boots a new server.
 
-* A mod that overrides a name a global or common zone also holds (a stock weapon, a stock sound alias) is not equal after a reload: the link order line
-  says how many assets, and Forge makes such a run on a new process instead. The ONE WAY mod has no such name (its 53 named assets are absent from
-  `common_cp`, `global_cp`, `cp_zmb`, `patch_cp_zmb` and the techset lists: `mod.csv` ignores those zones).
-* The free and load of `mod` happen while no level is loaded, on the thread of the level load, the same place the engine frees the level.
+**The mod as a level zone (`-paris-mod-level`, kept for that work).** The component keeps `mod` out of the start's global batch (detour on `DB_LoadXAssets`
+`0x140A78630`) and puts it first in every level's batch with the level's flags (`DB_ZONE_GAME | CUSTOM`), so the engine frees and reads it with the level. It
+links after the global and common zones instead of before them: at the link of each mod asset (`FUN_140A782B0`, detoured) the component counts those whose name
+and type an earlier zone holds (a shader named by its 16-hex content hash is counted apart: the same bytes) and says it at every level load. The ONE WAY zone
+shares 14 of its 119 assets with earlier zones (technique sets, vertex declarations, the stock image `vfx_tracer_default`: copies its build makes of stock
+assets) and 7 shaders of the same hash; iw7-forge runs such a mod as a global zone. A cold joined run in this mode passes (2 of 2 expects, frames of the held
+weapon); a warm reload in it ends the server like every stock-level reload above.
