@@ -63,7 +63,7 @@ namespace paris_zone_reload
 		constexpr std::uintptr_t loading_zone_index = 0x143A7A7D4ull;      // the zone table slot of the zone being loaded
 		utils::hook::detour load_assets_hook;
 		utils::hook::detour link_asset_hook;
-		int mod_assets = 0, mod_shared = 0;                               // the mod's assets linked in this level load, and those whose name an earlier zone holds
+		int mod_assets = 0, mod_shared = 0, mod_same_bytes = 0;                              // the mod's assets linked in this level load, and those whose name an earlier zone holds
 		std::string mod_shared_names;                                         // a mod was loaded again in this process: the weapon list is traced
 		constexpr std::uintptr_t weapon_by_index_function = 0x1405CFAA0ull; // WeaponDef* (index): the name of entry `index` of the NetConstStrings weapon list, looked up as a weapon
 		constexpr std::uintptr_t ncs_weapon_name_function = 0x1406D4F50ull; // bool (index, const char** name)
@@ -383,7 +383,7 @@ namespace paris_zone_reload
 				info.allocFlags = level_flag | game::DB_ZONE_CUSTOM;
 				info.freeFlags = 0;
 				list.insert(list.begin(), info);
-				mod_assets = mod_shared = 0;
+				mod_assets = mod_shared = mod_same_bytes = 0;
 				mod_shared_names.clear();
 			}
 
@@ -410,7 +410,11 @@ namespace paris_zone_reload
 					if (name != nullptr && *name != ',')
 					{
 						const auto* entry = reinterpret_cast<const std::uint8_t*>(game::DB_AssetEntryTable_FindAsset(reinterpret_cast<void*>(asset_table), name, static_cast<game::XAssetType>(type)));
-						if (entry != nullptr && *reinterpret_cast<const std::uint16_t*>(entry + 0x12) != 0)
+						if (entry != nullptr && *reinterpret_cast<const std::uint16_t*>(entry + 0x12) != 0 && zone_reload::content_named(type, name))
+						{
+							++mod_same_bytes;                  // a shader of the same hash: the same bytes
+						}
+						else if (entry != nullptr && *reinterpret_cast<const std::uint16_t*>(entry + 0x12) != 0)
 						{
 							++mod_shared;
 							if (mod_shared <= 5)
@@ -439,8 +443,8 @@ namespace paris_zone_reload
 			level_load_hook.invoke<void>(map, flags);
 			if (mod_level && zone_loaded("mod"))
 			{
-				console::info("[paris zone reload] mod link order: %d of %d assets behind another zone's of the same name (a fresh process: 0)%s%s\n", mod_shared, mod_assets,
-					mod_shared ? "; first:" : "", mod_shared_names.data());
+				console::info("[paris zone reload] mod link order: %d of %d assets behind another zone's of the same name (a fresh process: 0); %d shaders of the same hash%s%s\n", mod_shared,
+					mod_assets, mod_same_bytes, mod_shared ? "; first:" : "", mod_shared_names.data());
 				mod_reloaded = false;
 			}
 			if (mod_reloaded)

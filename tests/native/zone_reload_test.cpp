@@ -29,6 +29,10 @@ int main() {
     // a name that only starts like a target is not one
     CHECK(staged_targets({"mod.ff.next.next", "xmod.ff.next"}, zone_reload::mod_files()).empty());
 
+    // shaders named by their content hash are the same bytes; a technique set or a material is not
+    CHECK(zone_reload::content_named(15, "808af73e3b5284f4") && zone_reload::content_named(12, "DCF5DE8892E4203E"));
+    CHECK(!zone_reload::content_named(17, "808af73e3b5284f4") && !zone_reload::content_named(15, "eq_effectunlit") && !zone_reload::content_named(15, "808af73e3b5284f"));
+
     if (failures) { std::printf("%d failure(s)\n", failures); return 1; }
     std::printf("zone_reload_test: ok\n");
     return 0;

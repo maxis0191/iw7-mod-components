@@ -101,4 +101,24 @@ namespace zone_reload
 
 		return false;
 	}
+
+	// A shader of the engine (compute, vertex, hull, domain, pixel shader, vertex declaration: types 11 to 16) is named by a 16-hex-digit hash of its content.
+	// Two zones that hold the same such name hold the same bytes: which copy a material points at changes nothing, so it is no difference from a fresh process.
+	inline bool content_named(int type, const std::string& name)
+	{
+		if (type < 11 || type > 16 || name.size() != 16)
+		{
+			return false;
+		}
+
+		for (const auto c : name)
+		{
+			if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')))
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
 }
