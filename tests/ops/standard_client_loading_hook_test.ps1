@@ -23,6 +23,7 @@ void post_unpack()
     utils::hook::jump(0x140C563C3, utils::hook::assemble(reset_mem_stuff_stub), true);
 }
 void check_download_mod() { const auto hash = get_file_hash(file_path); }
+std::string get_file_hash(const std::string& file) { const auto iter = hash_cache.find(file); hash_cache.insert(std::make_pair(file, hash)); }
 '@
 $entry = 'utils::hook::jump(0x1409B04D2, utils::hook::assemble(loading_new_map_cl_stub));'
 $contract = Assert-IW7StandardClientLoadingHook $source

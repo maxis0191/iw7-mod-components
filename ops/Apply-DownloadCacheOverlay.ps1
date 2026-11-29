@@ -24,7 +24,7 @@ if ($after -ne (Get-IW7DownloadSourceHash $overlay)) { throw 'Download-cache ove
     PinnedNormalizedSourceSHA256 = (Get-IW7DownloadSourceHash $base)
     PreviousFileSHA256 = $before
     AppliedFileSHA256 = $after
-    Transformation = 'client check_download_mod: bypass path hash cache; server cache unchanged'
+    Transformation = 'client check_download_mod: bypass path hash cache; server get_file_hash: cache keyed by path, size and last write time'
     HelperSHA256 = (Get-FileHash -LiteralPath $PSCommandPath).Hash
     CoreSHA256 = (Get-FileHash -LiteralPath "$PSScriptRoot/Download-CacheOverlay.Core.ps1").Hash
 }
