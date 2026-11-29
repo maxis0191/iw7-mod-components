@@ -52,7 +52,19 @@ namespace paris_zone_reload
 		utils::hook::detour zone_match_hook;
 		utils::hook::detour weapon_by_index_hook;
 		bool mod_reloaded = false;
-		bool reloaded_once = false;                                         // a mod was loaded again in this process: the weapon list is traced
+		bool reloaded_once = false;
+		// -paris-mod-level: the mod is a zone of every level (loaded first in the level's batch with the level's flags) instead of a global zone. The engine then
+		// frees it with the level and reads it again with the next one, in its own order. A global zone freed while zones linked after it stay is not survivable:
+		// 29 Nov 2026, 4 of 4 servers ended (exit -1 through the quit wrapper 0x140CD2890) in the next asset lookup, DB_FindXAssetHeader(ANIMCLASS,
+		// "iw7_cp_zom_hoff_dj_vo_04") at FUN_1405CFAA0 (the anim class table of FUN_140BC3B80, SV_SpawnServer 0x140C56050 -> FUN_140C58DD0).
+		bool mod_level = false;
+		constexpr std::uintptr_t load_assets_function = 0x140A78630ull;     // DB_LoadXAssets (zones, count, sync)
+		constexpr std::uintptr_t link_asset_function = 0x140A782B0ull;      // the link of one asset of the loading zone (type, header*)
+		constexpr std::uintptr_t loading_zone_index = 0x143A7A7D4ull;      // the zone table slot of the zone being loaded
+		utils::hook::detour load_assets_hook;
+		utils::hook::detour link_asset_hook;
+		int mod_assets = 0, mod_shared = 0;                               // the mod's assets linked in this level load, and those whose name an earlier zone holds
+		std::string mod_shared_names;                                         // a mod was loaded again in this process: the weapon list is traced
 		constexpr std::uintptr_t weapon_by_index_function = 0x1405CFAA0ull; // WeaponDef* (index): the name of entry `index` of the NetConstStrings weapon list, looked up as a weapon
 		constexpr std::uintptr_t ncs_weapon_name_function = 0x1406D4F50ull; // bool (index, const char** name)
 
@@ -227,6 +239,17 @@ namespace paris_zone_reload
 				return;
 			}
 
+			if (mod_level)
+			{
+				// a level zone: the level free just freed it, the level's batch loads it again (load_assets_stub)
+				std::string said;
+				const auto failed = swap_in(mod_folder(), staged, said);
+				mod_reloaded = true;
+				reloaded_once = true;
+				console::info("[paris zone reload] mod %s %s:%s; zone mod is a level zone here, loaded again with the level\n", name, failed ? "FAILED" : "swapped", said.data());
+				return;
+			}
+
 			const auto was_loaded = zone_loaded("mod");
 			if (!free_global("mod"))
 			{
@@ -322,6 +345,86 @@ namespace paris_zone_reload
 			return result;
 		}
 
+		bool mod_file_there()
+		{
+			const auto folder = mod_folder();
+			std::error_code ec;
+			return !folder.empty() && std::filesystem::exists(folder / "mod.ff", ec);
+		}
+
+		// The global batch of the start loses its `mod`; a level's batch (one with the level's flag and no custom zone of ours) gets it first.
+		void load_assets_stub(game::XZoneInfo* zones, unsigned int count, char sync)
+		{
+			if (!mod_level || zones == nullptr || count == 0)
+			{
+				return load_assets_hook.invoke<void>(zones, count, sync);
+			}
+
+			std::vector<game::XZoneInfo> list;
+			bool level = false, has_mod = false;
+			for (unsigned int i = 0; i < count; ++i)
+			{
+				const auto& z = zones[i];
+				const auto is_mod = z.name != nullptr && usermap_base::same_zone_name(z.name, "mod");
+				if (is_mod && (z.allocFlags & global_tier1) != 0)
+				{
+					continue;                // the start's global mod: not loaded as a global zone in this mode
+				}
+
+				has_mod = has_mod || is_mod;
+				level = level || (z.allocFlags & level_flag) != 0;
+				list.push_back(z);
+			}
+
+			if (level && !has_mod && mod_file_there() && !zone_loaded("mod"))
+			{
+				game::XZoneInfo info{};
+				info.name = own_name("mod");
+				info.allocFlags = level_flag | game::DB_ZONE_CUSTOM;
+				info.freeFlags = 0;
+				list.insert(list.begin(), info);
+				mod_assets = mod_shared = 0;
+				mod_shared_names.clear();
+			}
+
+			if (list.empty())
+			{
+				return;
+			}
+
+			load_assets_hook.invoke<void>(list.data(), static_cast<unsigned int>(list.size()), sync);
+		}
+
+		// Counts, while the zone `mod` links, every asset whose name and type an earlier zone already holds: a fresh process links the mod before the global and
+		// common zones, so those names would be the mod's there; here they are the earlier zone's (the engine keeps the first: docs/USERMAP-BASE.md).
+		std::uintptr_t link_asset_stub(int type, game::XAssetHeader* header)
+		{
+			if (mod_level && header != nullptr && header->data != nullptr)
+			{
+				const auto loading = *reinterpret_cast<const std::uint32_t*>(loading_zone_index);
+				const auto* zone = loading ? game::DB_Zones_GetZoneNameFromIndex(static_cast<int>(loading)) : nullptr;
+				if (zone != nullptr && usermap_base::same_zone_name(zone, "mod"))
+				{
+					++mod_assets;
+					const char* name = game::DB_GetXAssetHeaderName(static_cast<game::XAssetType>(type), *header);
+					if (name != nullptr && *name != ',')
+					{
+						const auto* entry = reinterpret_cast<const std::uint8_t*>(game::DB_AssetEntryTable_FindAsset(reinterpret_cast<void*>(asset_table), name, static_cast<game::XAssetType>(type)));
+						if (entry != nullptr && *reinterpret_cast<const std::uint16_t*>(entry + 0x12) != 0)
+						{
+							++mod_shared;
+							if (mod_shared <= 5)
+							{
+								mod_shared_names += utils::string::va(" %d:%s", type, name);
+							}
+						}
+					}
+				}
+			}
+
+			return link_asset_hook.invoke<std::uintptr_t>(type, header);
+		}
+
 		void level_load_stub(const char* map, std::uint8_t flags)
 		{
 			const auto staged = !mod_staged().empty() || (map != nullptr && !usermap_staged(map).empty());
@@ -334,6 +437,12 @@ namespace paris_zone_reload
 
 			mod_reloaded = false;
 			level_load_hook.invoke<void>(map, flags);
+			if (mod_level && zone_loaded("mod"))
+			{
+				console::info("[paris zone reload] mod link order: %d of %d assets behind another zone's of the same name (a fresh process: 0)%s%s\n", mod_shared, mod_assets,
+					mod_shared ? "; first:" : "", mod_shared_names.data());
+				mod_reloaded = false;
+			}
 			if (mod_reloaded)
 			{
 				mod_reloaded = false;
@@ -363,6 +472,12 @@ namespace paris_zone_reload
 			}
 
 			weapon_by_index_hook.create(weapon_by_index_function, weapon_by_index_stub);
+			mod_level = utils::flags::has_flag("paris-mod-level");
+			if (mod_level)
+			{
+				load_assets_hook.create(load_assets_function, load_assets_stub);
+				link_asset_hook.create(link_asset_function, link_asset_stub);
+			}
 			level_load_hook.create(level_load_function, level_load_stub);
 			level_free_hook.create(level_free_function, level_free_stub);
 			zone_match_hook.create(zone_match_function, zone_match_stub);
