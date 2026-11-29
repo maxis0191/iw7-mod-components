@@ -40,10 +40,18 @@ import struct
 import sys
 import zlib
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import atlas as atlas_mod  # noqa: E402
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+_ATLAS_MOD = None
+
+
+def _atlas():
+    global _ATLAS_MOD
+    if _ATLAS_MOD is None:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import atlas as _m
+        _ATLAS_MOD = _m
+    return _ATLAS_MOD
 LAB = os.environ.get("IW7_RE_LAB", os.path.join(os.path.expanduser("~"), "Documents", "IW7-RE-Lab"))
 DEFAULT_DB = os.path.join(LAB, "engine", "iw7-engine.sqlite")
 DEFAULT_INDEX = os.path.join(LAB, "engine", "iw7-insn-index.sqlite")
@@ -790,6 +798,7 @@ def cmd_status(e, a):
 def cmd_atlas(e, a):
     if a.action != "build":
         die("usage: engine.py atlas build")
+    atlas_mod = _atlas()
     stats = atlas_mod.build(e.need_db(), atlas_mod.atlas_dir(a))
     for k, v in stats.items():
         print(f"{k}: {v['records']} records, {v['seconds']} s -> {v['path']}")
@@ -797,21 +806,22 @@ def cmd_atlas(e, a):
 
 
 def atlas_query(e, a, name, fn, text):
+    atlas_mod = _atlas()
     recs = atlas_mod.load(e.need_db(), atlas_mod.atlas_dir(a), name, lambda m: print(m, file=sys.stderr))
     hits, lines = fn(recs, text, a.max)
     out(a, hits, lines)
 
 
 def cmd_limits(e, a):
-    atlas_query(e, a, "limits", atlas_mod.query_limits, a.text)
+    atlas_query(e, a, "limits", _atlas().query_limits, a.text)
 
 
 def cmd_dvars(e, a):
-    atlas_query(e, a, "dvars", atlas_mod.query_dvars, a.text)
+    atlas_query(e, a, "dvars", _atlas().query_dvars, a.text)
 
 
 def cmd_builtins(e, a):
-    atlas_query(e, a, "builtins", atlas_mod.query_builtins, a.text)
+    atlas_query(e, a, "builtins", _atlas().query_builtins, a.text)
 
 
 def main(argv=None):
