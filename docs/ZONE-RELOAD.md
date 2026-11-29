@@ -49,6 +49,30 @@ Console lines (both sides, in the console log):
 ```
 A move that fails says `FAILED(error n)` and leaves the old file; the zone is loaded again either way, so the game stays consistent.
 
+## Freeing the global zone `mod` does not survive; the mod as a level zone (`-paris-mod-level`)
+
+Measured 29 Nov 2026 (iw7-forge private root, 4 of 4 servers, server and joined cells): the free of `mod` by name, the swap and the load all happen and the
+game says so (`swapped`, `0 of 74 assets behind`), the level loads, and then the dedicated server ends with exit code -1 before `InitGame`. No crash dump and
+no engine error text: a plain `exit()`. Found with an engine patch (`int3` at the game's exit entries, Forge `--patch`): the game's crash handler wrote a dump at
+`0x140CD2890` (the engine's quit wrapper), called from `SV_SpawnServer` (`0x140C56050`+0x472) -> `FUN_140C58DD0` -> `FUN_140BC3B80` (the anim class table, built
+from the `acl` NetConstStrings list) -> `FUN_1405CFAA0` -> `DB_FindXAssetHeader(ANIMCLASS, "iw7_cp_zom_hoff_dj_vo_04")`: the name lookup of a stock `cp_zmb`
+asset fails after the mod was freed and loaded again. The stale frames of the same stack hold the free path's chain walk (`FUN_140A789A0` -> `FUN_1403B58C0`), the
+name-chain code of the "third load hangs" section of `docs/USERMAP-BASE.md`. The engine itself frees global zones only together with every zone linked after
+them (a mode switch); a global zone freed out of that order leaves the asset name table in a state its next lookup does not survive. What would make it work:
+free and load again the whole global set in its start order (the mode switch's own path, `FUN_1405AD050` / `FUN_1405ADA30`), at the cost of reloading
+`common_mp` and `common_cp` (a client's UI holds pointers into them: not tried).
+
+**What is used instead.** With the lab switch `-paris-mod-level` (only with `-paris-isolated-lab`) the component keeps `mod` out of the start's global batch
+(detour on `DB_LoadXAssets` `0x140A78630`) and puts it FIRST in every level's batch with the level's flags (`DB_ZONE_GAME | CUSTOM`). The engine frees it with the
+level and reads it again with the next level, in its own order: the path every map change takes. A staged `mod.ff.next` is swapped in right after the level
+free; the next level batch reads it.
+
+**What differs from a fresh process, and the guard.** In a fresh process `mod` is linked before the global and common zones; as a level zone it is linked after
+them. For a name both hold, the earlier zone's asset wins (`docs/USERMAP-BASE.md`). The component counts, at the link of each of the mod's assets
+(`FUN_140A782B0`, detoured), those whose name and type an earlier zone already holds, and says it after every level load:
+`[paris zone reload] mod link order: <shared> of <assets> assets behind another zone's of the same name (a fresh process: 0); first: <type>:<name> ...`.
+Forge (iw7-forge `forge/reload.py`) runs a plan in this mode only while that count is 0, and runs it again with the mod as a global zone otherwise.
+
 ## Limits
 
 * A mod that overrides a name a global or common zone also holds (a stock weapon, a stock sound alias) is not equal after a reload: the link order line
