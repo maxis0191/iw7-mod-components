@@ -36,19 +36,55 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 
 public sealed class IW7FastProcRow {
-    public int PID;
-    public int ParentPID;
-    public string CreatedUtc;
-    public string Image;
-    public string Name;
-    public string CommandLine;
-    public long WorkingSet;
-    public long PrivateBytes;
+    public int PID { get; set; }
+    public int ParentPID { get; set; }
+    public string CreatedUtc { get; set; }
+    public string Image { get; set; }
+    public string Name { get; set; }
+    public bool Lab { get; set; }
+    public bool BaseClientTest { get; set; }
+    public bool Heavy { get; set; }
+    public bool IdleNode { get; set; }
+    public long WorkingSet { get; set; }
+    public long PrivateBytes { get; set; }
 }
 
 public static class IW7FastProc {
+    const RegexOptions RXO = RegexOptions.IgnoreCase | RegexOptions.Compiled;
+    static readonly Regex RxProbeExcl = new Regex(@"(?:^|\s)-(?:dedicated|paris-isolated-lab|paris-debugger|paris-server-test|paris-server-client-test)(?:\s|$)", RXO);
+    static readonly Regex RxCpMode = new Regex(@"(?:^|\s)-cpMode(?:\s|$)", RXO);
+    static readonly Regex RxCap64 = new Regex(@"(?:^|\s)-paris-capacity-64(?:\s|$)", RXO);
+    static readonly Regex RxCapProd = new Regex(@"(?:^|\s)-paris-capacity-production(?:\s|$)", RXO);
+    static readonly Regex RxCapProbe = new Regex(@"(?:^|\s)-paris-capacity-client-probe(?:\s|$)", RXO);
+    static readonly Regex RxNetIp = new Regex(@"(?:^|\s)\+set\s+net_ip\s+127\.0\.0\.1(?:\s|$)", RXO);
+    static readonly Regex RxNetPort = new Regex(@"(?:^|\s)\+set\s+net_port\s+27[1-9][0-9]{2}(?:\s|$)", RXO);
+    static readonly Regex RxIsolatedLab = new Regex(@"(?:^|\s)-paris-isolated-lab(?:\s|$)", RXO);
+    static readonly Regex RxClientTest = new Regex(@"(?:^|\s)-paris-server-client-test(?:\s|$)", RXO);
+    static readonly Regex RxDedicated = new Regex(@"(?:^|\s)-dedicated(?:\s|$)", RXO);
+    static readonly Regex RxIdleMode = new Regex(@"(?:^|\s)/nodemode:\d", RXO);
+    static readonly Regex RxIdleReuse = new Regex(@"(?:^|\s)/nodeReuse:true", RXO);
+
+    static bool IsHeavyName(string name) {
+        if (string.IsNullOrEmpty(name) || !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) return false;
+        if (name.StartsWith("iw7", StringComparison.OrdinalIgnoreCase)) return true;
+        if (name.StartsWith("zonetool", StringComparison.OrdinalIgnoreCase)) return true;
+        return name.Equals("MSBuild.exe", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("cl.exe", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("link.exe", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("java.exe", StringComparison.OrdinalIgnoreCase);
+    }
+
+    static bool IsNormalCapacityClientProbe(string cmd) {
+        if (string.IsNullOrEmpty(cmd)) return false;
+        if (cmd.IndexOf("paris-capacity-client-probe", StringComparison.OrdinalIgnoreCase) < 0) return false;
+        if (RxProbeExcl.IsMatch(cmd)) return false;
+        return RxCpMode.IsMatch(cmd) && RxCap64.IsMatch(cmd) && RxCapProd.IsMatch(cmd) && RxCapProbe.IsMatch(cmd)
+            && RxNetIp.IsMatch(cmd) && RxNetPort.IsMatch(cmd);
+    }
+
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     struct PROCESSENTRY32W {
         public uint dwSize, cntUsage, th32ProcessID;
@@ -90,28 +126,25 @@ public static class IW7FastProc {
     [DllImport("ntdll.dll")]
     static extern int NtQueryInformationProcess(IntPtr h, uint infoClass, IntPtr buf, uint len, out uint retLen);
 
-    static string QueryCommandLine(IntPtr h) {
-        int size = 8192;
+    static string QueryCommandLine(IntPtr h, ref IntPtr buf, ref int bufSize) {
         for (int attempt = 0; attempt < 3; attempt++) {
-            IntPtr buf = Marshal.AllocHGlobal(size);
-            try {
-                uint retLen;
-                int st = NtQueryInformationProcess(h, 60, buf, (uint)size, out retLen);
-                if (st == 0) {
-                    var us = (UNICODE_STRING)Marshal.PtrToStructure(buf, typeof(UNICODE_STRING));
-                    if (us.Length > 0 && us.Buffer != IntPtr.Zero)
-                        return Marshal.PtrToStringUni(us.Buffer, us.Length / 2);
-                    return "";
-                }
-                uint ust = (uint)st;
-                if ((ust == 0xC0000004 || ust == 0xC0000023 || ust == 0x80000005) && retLen > size) {
-                    size = (int)retLen + 64;
-                    continue;
-                }
+            uint retLen;
+            int st = NtQueryInformationProcess(h, 60, buf, (uint)bufSize, out retLen);
+            if (st == 0) {
+                var us = (UNICODE_STRING)Marshal.PtrToStructure(buf, typeof(UNICODE_STRING));
+                if (us.Length > 0 && us.Buffer != IntPtr.Zero)
+                    return Marshal.PtrToStringUni(us.Buffer, us.Length / 2);
                 return "";
-            } finally {
-                Marshal.FreeHGlobal(buf);
             }
+            uint ust = (uint)st;
+            if ((ust == 0xC0000004 || ust == 0xC0000023 || ust == 0x80000005) && retLen > bufSize) {
+                int newSize = (int)retLen + 64;
+                Marshal.FreeHGlobal(buf);
+                buf = Marshal.AllocHGlobal(newSize);
+                bufSize = newSize;
+                continue;
+            }
+            return "";
         }
         return "";
     }
@@ -120,17 +153,24 @@ public static class IW7FastProc {
         IntPtr snap = CreateToolhelp32Snapshot(2, 0);
         if (snap == IntPtr.Zero || snap == new IntPtr(-1)) throw new InvalidOperationException("CreateToolhelp32Snapshot failed");
         var list = new List<IW7FastProcRow>(256);
+        int cmdBufSize = 8192;
+        IntPtr cmdBuf = Marshal.AllocHGlobal(cmdBufSize);
         try {
             var pe = new PROCESSENTRY32W();
             pe.dwSize = (uint)Marshal.SizeOf(typeof(PROCESSENTRY32W));
             if (!Process32FirstW(snap, ref pe)) return list.ToArray();
             var imgBuf = new StringBuilder(1024);
+            var pmc = new PROCESS_MEMORY_COUNTERS_EX();
+            uint pmcSize = (uint)Marshal.SizeOf(typeof(PROCESS_MEMORY_COUNTERS_EX));
+            pmc.cb = pmcSize;
             do {
                 var row = new IW7FastProcRow();
                 row.PID = (int)pe.th32ProcessID;
                 row.ParentPID = (int)pe.th32ParentProcessID;
-                row.Name = pe.szExeFile ?? "";
-                row.CommandLine = "";
+                string name = pe.szExeFile ?? "";
+                row.Name = name;
+                row.Heavy = IsHeavyName(name);
+                string cmd = "";
                 if (pe.th32ProcessID != 0) {
                     IntPtr h = OpenProcess(0x1000, false, pe.th32ProcessID);
                     if (h != IntPtr.Zero) {
@@ -141,21 +181,28 @@ public static class IW7FastProc {
                             long ct, et, kt, ut;
                             if (GetProcessTimes(h, out ct, out et, out kt, out ut) && ct > 0)
                                 row.CreatedUtc = DateTime.FromFileTimeUtc(ct).ToString("o");
-                            var pmc = new PROCESS_MEMORY_COUNTERS_EX();
-                            pmc.cb = (uint)Marshal.SizeOf(typeof(PROCESS_MEMORY_COUNTERS_EX));
-                            if (K32GetProcessMemoryInfo(h, out pmc, pmc.cb)) {
+                            if (K32GetProcessMemoryInfo(h, out pmc, pmcSize)) {
                                 row.WorkingSet = (long)pmc.WorkingSetSize.ToUInt64();
                                 row.PrivateBytes = (long)pmc.PrivateUsage.ToUInt64();
                             }
-                            row.CommandLine = QueryCommandLine(h);
+                            cmd = QueryCommandLine(h, ref cmdBuf, ref cmdBufSize);
                         } finally {
                             CloseHandle(h);
                         }
                     }
                 }
+                if (cmd.Length > 0) {
+                    bool probe = IsNormalCapacityClientProbe(cmd);
+                    row.Lab = probe || (cmd.IndexOf("-paris-isolated-lab", StringComparison.OrdinalIgnoreCase) >= 0 && RxIsolatedLab.IsMatch(cmd));
+                    row.BaseClientTest = probe || (cmd.IndexOf("-paris-server-client-test", StringComparison.OrdinalIgnoreCase) >= 0 && RxClientTest.IsMatch(cmd) && !(cmd.IndexOf("-dedicated", StringComparison.OrdinalIgnoreCase) >= 0 && RxDedicated.IsMatch(cmd)));
+                    row.IdleNode = name.Equals("MSBuild.exe", StringComparison.OrdinalIgnoreCase)
+                        && cmd.IndexOf("/nodemode:", StringComparison.OrdinalIgnoreCase) >= 0 && cmd.IndexOf("/nodeReuse:true", StringComparison.OrdinalIgnoreCase) >= 0
+                        && RxIdleMode.IsMatch(cmd) && RxIdleReuse.IsMatch(cmd);
+                }
                 list.Add(row);
             } while (Process32NextW(snap, ref pe));
         } finally {
+            Marshal.FreeHGlobal(cmdBuf);
             CloseHandle(snap);
         }
         return list.ToArray();
@@ -192,27 +239,7 @@ function Get-IW7ResourceProcesses {
     # Do not persist command lines: lab commands contain passwords.
     if (Initialize-IW7FastProc) {
         try {
-            $rows = [IW7FastProc]::Snapshot()
-            $out = [Collections.Generic.List[object]]::new($rows.Length)
-            foreach ($r in $rows) {
-                $cmd = $r.CommandLine
-                $normalCapacityProbe = Test-IW7NormalCapacityClientProbe $cmd
-                $out.Add([pscustomobject]@{
-                    PID = $r.PID
-                    ParentPID = $r.ParentPID
-                    CreatedUtc = $r.CreatedUtc
-                    Image = $r.Image
-                    Name = $r.Name
-                    Lab = [bool]($normalCapacityProbe -or ($cmd -and $cmd -match '(?:^|\s)-paris-isolated-lab(?:\s|$)'))
-                    BaseClientTest = [bool]($normalCapacityProbe -or ($cmd -and $cmd -match '(?:^|\s)-paris-server-client-test(?:\s|$)' -and $cmd -notmatch '(?:^|\s)-dedicated(?:\s|$)'))
-                    Heavy = [bool]($r.Name -match '^(?:iw7.*|zonetool.*|MSBuild|cl|link|java)\.exe$')
-                    # an MSBuild worker node kept for reuse (/nodemode /nodeReuse:true): it outlives its build by about 15 minutes, idle
-                    IdleNode = [bool]($r.Name -eq 'MSBuild.exe' -and $cmd -and $cmd -match '(?:^|\s)/nodemode:\d' -and $cmd -match '(?:^|\s)/nodeReuse:true')
-                    WorkingSet = $r.WorkingSet
-                    PrivateBytes = $r.PrivateBytes
-                })
-            }
-            return @($out)
+            return @([IW7FastProc]::Snapshot())
         } catch { }
     }
     @(Get-CimInstance Win32_Process -OperationTimeoutSec 5 -ErrorAction Stop | ForEach-Object {
