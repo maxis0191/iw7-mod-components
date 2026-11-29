@@ -429,18 +429,37 @@ namespace paris_zone_reload
 			return link_asset_hook.invoke<std::uintptr_t>(type, header);
 		}
 
+		// The early return's own call (0x1403B9CFB -> FUN_1403BC470, the "zone is loaded" byte of the map's zone): "not loaded" while staged files wait.
+		constexpr std::uintptr_t early_return_check_call = 0x1403B9CFBull;
+		constexpr std::uintptr_t zone_loaded_byte_function = 0x1403BC470ull;
+		bool force_reload = false;
+
+		std::uint64_t early_return_check_stub(const char* name)
+		{
+			if (force_reload)
+			{
+				return 0;
+			}
+
+			return utils::hook::invoke<std::uint64_t>(zone_loaded_byte_function, name);
+		}
+
 		void level_load_stub(const char* map, std::uint8_t flags)
 		{
 			const auto staged = !mod_staged().empty() || (map != nullptr && !usermap_staged(map).empty());
-			if (staged && map != nullptr && zone_loaded(map) && (game::DB_Zones_GetInUseFlags() & level_flag) != 0)
+			// The engine's early return (the map's zone still loaded) would keep the old files. Its check alone is told "not loaded", so the engine takes the
+			// path of another map and frees the level itself at its own point (FUN_1405AE560, after its fastfile setup FUN_1405AD6A0). Freeing the level here,
+			// before that setup, ended every server whose stock level was read again (29 Nov 2026: cp_zmb, with and without a mod, exit -1 at the next
+			// anim class lookup; the usermaps survived only because their stock zone is a resident base).
+			force_reload = staged && map != nullptr && zone_loaded(map);
+			if (force_reload)
 			{
-				// the engine's early return (the map's zone still loaded) would keep the old files: the level is freed as for another map
-				console::info("[paris zone reload] level %s freed for a fresh load: staged files wait\n", map);
-				utils::hook::invoke<void>(unload_by_flags_function, level_flag, 0);
+				console::info("[paris zone reload] level %s loaded again for staged files\n", map);
 			}
 
 			mod_reloaded = false;
 			level_load_hook.invoke<void>(map, flags);
+			force_reload = false;
 			if (mod_level && zone_loaded("mod"))
 			{
 				console::info("[paris zone reload] mod link order: %d of %d assets behind another zone's of the same name (a fresh process: 0); %d shaders of the same hash%s%s\n", mod_shared,
@@ -483,6 +502,7 @@ namespace paris_zone_reload
 				link_asset_hook.create(link_asset_function, link_asset_stub);
 			}
 			level_load_hook.create(level_load_function, level_load_stub);
+			utils::hook::call(early_return_check_call, early_return_check_stub);
 			level_free_hook.create(level_free_function, level_free_stub);
 			zone_match_hook.create(zone_match_function, zone_match_stub);
 			console::info("[paris zone reload] ready: staged <file>.next of the mod and the usermaps are taken at the next level load\n");
