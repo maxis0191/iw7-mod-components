@@ -4,6 +4,7 @@
 #include "console/console.hpp"
 #include "zone_reload_policy.hpp"
 #include "usermap_base_policy.hpp"
+#include <utils/flags.hpp>
 #include <utils/hook.hpp>
 #include <utils/string.hpp>
 #include <cstdint>
@@ -49,7 +50,11 @@ namespace paris_zone_reload
 		utils::hook::detour level_load_hook;
 		utils::hook::detour level_free_hook;
 		utils::hook::detour zone_match_hook;
+		utils::hook::detour weapon_by_index_hook;
 		bool mod_reloaded = false;
+		bool reloaded_once = false;                                         // a mod was loaded again in this process: the weapon list is traced
+		constexpr std::uintptr_t weapon_by_index_function = 0x1405CFAA0ull; // WeaponDef* (index): the name of entry `index` of the NetConstStrings weapon list, looked up as a weapon
+		constexpr std::uintptr_t ncs_weapon_name_function = 0x1406D4F50ull; // bool (index, const char** name)
 
 		// names whose pointer marks a free by name (the engine may keep a zone name pointer: they live as long as the process)
 		std::deque<std::string>& own_names()
@@ -233,6 +238,7 @@ namespace paris_zone_reload
 			const auto failed = swap_in(mod_folder(), staged, said);
 			load_global("mod");
 			mod_reloaded = true;
+			reloaded_once = true;
 			console::info("[paris zone reload] mod %s %s:%s; zone mod %s, queued again\n", name, failed ? "FAILED" : "swapped", said.data(), was_loaded ? "freed" : "was not loaded");
 		}
 
@@ -298,6 +304,25 @@ namespace paris_zone_reload
 			}
 		}
 
+		// Trace (only after a mod reload): an entry of the weapon list whose weapon is not found. The dedicated server's spawn builds its weapon table from this
+		// list (FUN_140BC3B80, from SV_SpawnServer 0x140C56050 through FUN_140C58DD0) and, after a reload of the mod, the process ends there (exit -1, 29 Nov 2026).
+		void* weapon_by_index_stub(std::uint32_t index)
+		{
+			auto* result = weapon_by_index_hook.invoke<void*>(index);
+			if (reloaded_once)
+			{
+				const char* name = nullptr;
+				const auto known = utils::hook::invoke<int>(ncs_weapon_name_function, index, &name);
+				if (result == nullptr || *reinterpret_cast<void* const*>(reinterpret_cast<const std::uint8_t*>(result) + 8) == nullptr)
+				{
+					console::error("[paris zone reload] weapon list entry %u (%s) has no weapon%s
+", index, known && name ? name : "?", result ? " definition" : "");
+				}
+			}
+
+			return result;
+		}
+
 		void level_load_stub(const char* map, std::uint8_t flags)
 		{
 			const auto staged = !mod_staged().empty() || (map != nullptr && !usermap_staged(map).empty());
@@ -332,6 +357,13 @@ namespace paris_zone_reload
 	public:
 		void post_unpack() override
 		{
+			// a test laboratory's switch: the public servers never run it
+			if (!utils::flags::has_flag("paris-isolated-lab"))
+			{
+				return;
+			}
+
+			weapon_by_index_hook.create(weapon_by_index_function, weapon_by_index_stub);
 			level_load_hook.create(level_load_function, level_load_stub);
 			level_free_hook.create(level_free_function, level_free_stub);
 			zone_match_hook.create(zone_match_function, zone_match_stub);
