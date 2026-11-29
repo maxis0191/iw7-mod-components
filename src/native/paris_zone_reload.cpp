@@ -315,8 +315,7 @@ namespace paris_zone_reload
 				const auto known = utils::hook::invoke<int>(ncs_weapon_name_function, index, &name);
 				if (result == nullptr || *reinterpret_cast<void* const*>(reinterpret_cast<const std::uint8_t*>(result) + 8) == nullptr)
 				{
-					console::error("[paris zone reload] weapon list entry %u (%s) has no weapon%s
-", index, known && name ? name : "?", result ? " definition" : "");
+					console::error("[paris zone reload] weapon list entry %u (%s) has no weapon%s\n", index, known && name ? name : "?", result ? " definition" : "");
 				}
 			}
 
