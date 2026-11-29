@@ -29,8 +29,192 @@ function Test-IW7ResourceBudget($Snapshot, [long]$PhysicalBytes, [long]$CommitBy
         HighWater = $false
     }
 }
+function Initialize-IW7FastProc {
+    if ('IW7FastProc' -as [type]) { return $true }
+    $src = @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+public sealed class IW7FastProcRow {
+    public int PID;
+    public int ParentPID;
+    public string CreatedUtc;
+    public string Image;
+    public string Name;
+    public string CommandLine;
+    public long WorkingSet;
+    public long PrivateBytes;
+}
+
+public static class IW7FastProc {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct PROCESSENTRY32W {
+        public uint dwSize, cntUsage, th32ProcessID;
+        public IntPtr th32DefaultHeapID;
+        public uint th32ModuleID, cntThreads, th32ParentProcessID;
+        public int pcPriClassBase;
+        public uint dwFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)]
+        public string szExeFile;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    struct UNICODE_STRING {
+        public ushort Length, MaximumLength;
+        public IntPtr Buffer;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    struct PROCESS_MEMORY_COUNTERS_EX {
+        public uint cb, PageFaultCount;
+        public UIntPtr PeakWorkingSetSize, WorkingSetSize, QuotaPeakPagedPoolUsage, QuotaPagedPoolUsage,
+            QuotaPeakNonPagedPoolUsage, QuotaNonPagedPoolUsage, PagefileUsage, PeakPagefileUsage, PrivateUsage;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern IntPtr CreateToolhelp32Snapshot(uint flags, uint pid);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool Process32FirstW(IntPtr snap, ref PROCESSENTRY32W entry);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool Process32NextW(IntPtr snap, ref PROCESSENTRY32W entry);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    static extern bool QueryFullProcessImageNameW(IntPtr h, uint flags, StringBuilder buf, ref int size);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool GetProcessTimes(IntPtr h, out long ct, out long et, out long kt, out long ut);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool K32GetProcessMemoryInfo(IntPtr h, out PROCESS_MEMORY_COUNTERS_EX pmc, uint cb);
+    [DllImport("ntdll.dll")]
+    static extern int NtQueryInformationProcess(IntPtr h, uint infoClass, IntPtr buf, uint len, out uint retLen);
+
+    static string QueryCommandLine(IntPtr h) {
+        int size = 8192;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            IntPtr buf = Marshal.AllocHGlobal(size);
+            try {
+                uint retLen;
+                int st = NtQueryInformationProcess(h, 60, buf, (uint)size, out retLen);
+                if (st == 0) {
+                    var us = (UNICODE_STRING)Marshal.PtrToStructure(buf, typeof(UNICODE_STRING));
+                    if (us.Length > 0 && us.Buffer != IntPtr.Zero)
+                        return Marshal.PtrToStringUni(us.Buffer, us.Length / 2);
+                    return "";
+                }
+                uint ust = (uint)st;
+                if ((ust == 0xC0000004 || ust == 0xC0000023 || ust == 0x80000005) && retLen > size) {
+                    size = (int)retLen + 64;
+                    continue;
+                }
+                return "";
+            } finally {
+                Marshal.FreeHGlobal(buf);
+            }
+        }
+        return "";
+    }
+
+    public static IW7FastProcRow[] Snapshot() {
+        IntPtr snap = CreateToolhelp32Snapshot(2, 0);
+        if (snap == IntPtr.Zero || snap == new IntPtr(-1)) throw new InvalidOperationException("CreateToolhelp32Snapshot failed");
+        var list = new List<IW7FastProcRow>(256);
+        try {
+            var pe = new PROCESSENTRY32W();
+            pe.dwSize = (uint)Marshal.SizeOf(typeof(PROCESSENTRY32W));
+            if (!Process32FirstW(snap, ref pe)) return list.ToArray();
+            var imgBuf = new StringBuilder(1024);
+            do {
+                var row = new IW7FastProcRow();
+                row.PID = (int)pe.th32ProcessID;
+                row.ParentPID = (int)pe.th32ParentProcessID;
+                row.Name = pe.szExeFile ?? "";
+                row.CommandLine = "";
+                if (pe.th32ProcessID != 0) {
+                    IntPtr h = OpenProcess(0x1000, false, pe.th32ProcessID);
+                    if (h != IntPtr.Zero) {
+                        try {
+                            int sz = imgBuf.Capacity;
+                            imgBuf.Length = 0;
+                            if (QueryFullProcessImageNameW(h, 0, imgBuf, ref sz)) row.Image = imgBuf.ToString();
+                            long ct, et, kt, ut;
+                            if (GetProcessTimes(h, out ct, out et, out kt, out ut) && ct > 0)
+                                row.CreatedUtc = DateTime.FromFileTimeUtc(ct).ToString("o");
+                            var pmc = new PROCESS_MEMORY_COUNTERS_EX();
+                            pmc.cb = (uint)Marshal.SizeOf(typeof(PROCESS_MEMORY_COUNTERS_EX));
+                            if (K32GetProcessMemoryInfo(h, out pmc, pmc.cb)) {
+                                row.WorkingSet = (long)pmc.WorkingSetSize.ToUInt64();
+                                row.PrivateBytes = (long)pmc.PrivateUsage.ToUInt64();
+                            }
+                            row.CommandLine = QueryCommandLine(h);
+                        } finally {
+                            CloseHandle(h);
+                        }
+                    }
+                }
+                list.Add(row);
+            } while (Process32NextW(snap, ref pe));
+        } finally {
+            CloseHandle(snap);
+        }
+        return list.ToArray();
+    }
+}
+'@
+    $loaded = $false
+    try {
+        $bytes = [Text.Encoding]::UTF8.GetBytes($src)
+        $sha = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)) -replace '-', '').Substring(0, 12).ToLowerInvariant()
+        $cacheDir = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'IW7Paris\cache'
+        $dll = Join-Path $cacheDir ("IW7FastProc-$sha-$($PSVersionTable.PSVersion.Major).dll")
+        if ([IO.File]::Exists($dll)) {
+            Add-Type -Path $dll
+            $loaded = $true
+        } else {
+            [IO.Directory]::CreateDirectory($cacheDir) | Out-Null
+            $tmp = Join-Path $cacheDir ("IW7FastProc-$sha-$PID.tmp.dll")
+            Add-Type -TypeDefinition $src -OutputAssembly $tmp
+            try { [IO.File]::Move($tmp, $dll) } catch { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+            if ([IO.File]::Exists($dll)) {
+                Add-Type -Path $dll
+                $loaded = $true
+            }
+        }
+    } catch { }
+    if (-not $loaded -and -not ('IW7FastProc' -as [type])) {
+        try { Add-Type -TypeDefinition $src } catch { return $false }
+    }
+    return [bool]('IW7FastProc' -as [type])
+}
+
 function Get-IW7ResourceProcesses {
     # Do not persist command lines: lab commands contain passwords.
+    if (Initialize-IW7FastProc) {
+        try {
+            $rows = [IW7FastProc]::Snapshot()
+            $out = [Collections.Generic.List[object]]::new($rows.Length)
+            foreach ($r in $rows) {
+                $cmd = $r.CommandLine
+                $normalCapacityProbe = Test-IW7NormalCapacityClientProbe $cmd
+                $out.Add([pscustomobject]@{
+                    PID = $r.PID
+                    ParentPID = $r.ParentPID
+                    CreatedUtc = $r.CreatedUtc
+                    Image = $r.Image
+                    Name = $r.Name
+                    Lab = [bool]($normalCapacityProbe -or ($cmd -and $cmd -match '(?:^|\s)-paris-isolated-lab(?:\s|$)'))
+                    BaseClientTest = [bool]($normalCapacityProbe -or ($cmd -and $cmd -match '(?:^|\s)-paris-server-client-test(?:\s|$)' -and $cmd -notmatch '(?:^|\s)-dedicated(?:\s|$)'))
+                    Heavy = [bool]($r.Name -match '^(?:iw7.*|zonetool.*|MSBuild|cl|link|java)\.exe$')
+                    # an MSBuild worker node kept for reuse (/nodemode /nodeReuse:true): it outlives its build by about 15 minutes, idle
+                    IdleNode = [bool]($r.Name -eq 'MSBuild.exe' -and $cmd -and $cmd -match '(?:^|\s)/nodemode:\d' -and $cmd -match '(?:^|\s)/nodeReuse:true')
+                    WorkingSet = $r.WorkingSet
+                    PrivateBytes = $r.PrivateBytes
+                })
+            }
+            return @($out)
+        } catch { }
+    }
     @(Get-CimInstance Win32_Process -OperationTimeoutSec 5 -ErrorAction Stop | ForEach-Object {
         $normalCapacityProbe=Test-IW7NormalCapacityClientProbe $_.CommandLine
         [pscustomobject]@{
