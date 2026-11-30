@@ -6428,6 +6428,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0xB727B0",
+   "manual": true,
+   "text": "Scr_InitGlobalStrings"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0xB7A7D0",
    "manual": true,
    "text": "Dvar_LoadScriptClientData"
@@ -20210,6 +20216,4026 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x5D5AF04",
+   "manual": true,
+   "text": "scr_str_active"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF08",
+   "manual": true,
+   "text": "scr_str_j_helmet"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF0C",
+   "manual": true,
+   "text": "scr_str_j_head"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF14",
+   "manual": true,
+   "text": "scr_str_allies"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF18",
+   "manual": true,
+   "text": "scr_str_angles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF1C",
+   "manual": true,
+   "text": "scr_str_auto_ai"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF20",
+   "manual": true,
+   "text": "scr_str_auto_nonai"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF2C",
+   "manual": true,
+   "text": "scr_str_bad_guys"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF30",
+   "manual": true,
+   "text": "scr_str_bad_path"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF34",
+   "manual": true,
+   "text": "scr_str_badpath"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF38",
+   "manual": true,
+   "text": "scr_str_no_path"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF3C",
+   "manual": true,
+   "text": "scr_str_begin_firing"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF40",
+   "manual": true,
+   "text": "scr_str_begin_firing_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF44",
+   "manual": true,
+   "text": "scr_str_cancel_location"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF48",
+   "manual": true,
+   "text": "scr_str_chest"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF4C",
+   "manual": true,
+   "text": "scr_str_confirm_location"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF50",
+   "manual": true,
+   "text": "scr_str_crouch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF54",
+   "manual": true,
+   "text": "scr_str_current"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF58",
+   "manual": true,
+   "text": "scr_str_damage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF5C",
+   "manual": true,
+   "text": "scr_str_damage_subpart"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF60",
+   "manual": true,
+   "text": "scr_str_damage_subpart_died"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF64",
+   "manual": true,
+   "text": "scr_str_damage_part_died"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF6C",
+   "manual": true,
+   "text": "scr_str_death"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF70",
+   "manual": true,
+   "text": "scr_str_deathshield"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF74",
+   "manual": true,
+   "text": "scr_str_entitydeleted"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF78",
+   "manual": true,
+   "text": "scr_str_detonate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF7C",
+   "manual": true,
+   "text": "scr_str_direct"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF84",
+   "manual": true,
+   "text": "scr_str_empty"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF88",
+   "manual": true,
+   "text": "scr_str_empty_offhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF8C",
+   "manual": true,
+   "text": "scr_str_offhand_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF90",
+   "manual": true,
+   "text": "scr_str_end_firing"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF94",
+   "manual": true,
+   "text": "scr_str_end_firing_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF98",
+   "manual": true,
+   "text": "scr_str_entity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AF9C",
+   "manual": true,
+   "text": "scr_str_equip_deploy_failed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFA0",
+   "manual": true,
+   "text": "scr_str_equip_deploy_succeeded"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFA4",
+   "manual": true,
+   "text": "scr_str_explode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFA8",
+   "manual": true,
+   "text": "scr_str_failed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFAC",
+   "manual": true,
+   "text": "scr_str_finish"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFB0",
+   "manual": true,
+   "text": "scr_str_first_person"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFB4",
+   "manual": true,
+   "text": "scr_str_forward"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFB8",
+   "manual": true,
+   "text": "scr_str_fraction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFC4",
+   "manual": true,
+   "text": "scr_str_goalnode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFC8",
+   "manual": true,
+   "text": "scr_str_goal_changed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFCC",
+   "manual": true,
+   "text": "scr_str_goal_yaw"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFD0",
+   "manual": true,
+   "text": "scr_str_grenade_danger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFD4",
+   "manual": true,
+   "text": "scr_str_grenade_fire"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFD8",
+   "manual": true,
+   "text": "scr_str_grenade_held_on_death"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFDC",
+   "manual": true,
+   "text": "scr_str_glass_destroyed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFE0",
+   "manual": true,
+   "text": "scr_str_missile_fire"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFE4",
+   "manual": true,
+   "text": "scr_str_grenade_pullback"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFE8",
+   "manual": true,
+   "text": "scr_str_missile_stuck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFEC",
+   "manual": true,
+   "text": "scr_str_info_notnull"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFF0",
+   "manual": true,
+   "text": "scr_str_invisible"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5AFF4",
+   "manual": true,
+   "text": "scr_str_invalid_parent"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B000",
+   "manual": true,
+   "text": "scr_str_killanimscript"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B008",
+   "manual": true,
+   "text": "scr_str_light"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B00C",
+   "manual": true,
+   "text": "scr_str_manual"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B010",
+   "manual": true,
+   "text": "scr_str_manual_ai"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B014",
+   "manual": true,
+   "text": "scr_str_movedone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B01C",
+   "manual": true,
+   "text": "scr_str_normal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B020",
+   "manual": true,
+   "text": "scr_str_origin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B024",
+   "manual": true,
+   "text": "scr_str_origin_offset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B028",
+   "manual": true,
+   "text": "scr_str_angles_offset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B02C",
+   "manual": true,
+   "text": "scr_str_other"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B030",
+   "manual": true,
+   "text": "scr_str_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B034",
+   "manual": true,
+   "text": "scr_str_touching_platform"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B038",
+   "manual": true,
+   "text": "scr_str_position"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B03C",
+   "manual": true,
+   "text": "scr_str_projectile_impact"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B040",
+   "manual": true,
+   "text": "scr_str_predicted_projectile_impact"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B044",
+   "manual": true,
+   "text": "scr_str_prone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B048",
+   "manual": true,
+   "text": "scr_str_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B04C",
+   "manual": true,
+   "text": "scr_str_reload"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B050",
+   "manual": true,
+   "text": "scr_str_reload_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B054",
+   "manual": true,
+   "text": "scr_str_result"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B058",
+   "manual": true,
+   "text": "scr_str_reverse"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B05C",
+   "manual": true,
+   "text": "scr_str_rocket"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B060",
+   "manual": true,
+   "text": "scr_str_rotatedone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B064",
+   "manual": true,
+   "text": "scr_str_script_brushmodel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B068",
+   "manual": true,
+   "text": "scr_str_script_goal_changed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B06C",
+   "manual": true,
+   "text": "scr_str_script_model"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B070",
+   "manual": true,
+   "text": "scr_str_script_origin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B074",
+   "manual": true,
+   "text": "scr_str_script_weapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B078",
+   "manual": true,
+   "text": "scr_str_script_coverwall"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B07C",
+   "manual": true,
+   "text": "scr_str_script_impulse_field"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B080",
+   "manual": true,
+   "text": "scr_str_sentry"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B084",
+   "manual": true,
+   "text": "scr_str_sentry_offline"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B088",
+   "manual": true,
+   "text": "scr_str_snd_channelvolprio_holdbreath"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B08C",
+   "manual": true,
+   "text": "scr_str_snd_channelvolprio_pain"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B090",
+   "manual": true,
+   "text": "scr_str_snd_channelvolprio_shellshock"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B094",
+   "manual": true,
+   "text": "scr_str_spawned"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B098",
+   "manual": true,
+   "text": "scr_str_sprint_begin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B09C",
+   "manual": true,
+   "text": "scr_str_sprint_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0A0",
+   "manual": true,
+   "text": "scr_str_scripted_viewmodel_anim"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0A4",
+   "manual": true,
+   "text": "scr_str_stairs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0A8",
+   "manual": true,
+   "text": "scr_str_stand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0AC",
+   "manual": true,
+   "text": "scr_str_suppression"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0B0",
+   "manual": true,
+   "text": "scr_str_suppression_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0B4",
+   "manual": true,
+   "text": "scr_str_surfacetype"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0B8",
+   "manual": true,
+   "text": "scr_str_tag_ai_aim_target"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0BC",
+   "manual": true,
+   "text": "scr_str_tag_aim"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0C0",
+   "manual": true,
+   "text": "scr_str_tag_aim_animated"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0C4",
+   "manual": true,
+   "text": "scr_str_tag_aim_pivot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0C8",
+   "manual": true,
+   "text": "scr_str_unresolved_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0CC",
+   "manual": true,
+   "text": "scr_str_player_pushed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0D0",
+   "manual": true,
+   "text": "scr_str_tag_brass"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0D4",
+   "manual": true,
+   "text": "scr_str_tag_butt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0D8",
+   "manual": true,
+   "text": "scr_str_tag_clip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0DC",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx01"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0E0",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx02"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0E4",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx03"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0E8",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx04"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0EC",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx05"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0F0",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx06"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0F4",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx07"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0F8",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx08"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B0FC",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx09"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B100",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx10"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B104",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx11"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B108",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx12"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B10C",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx13"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B110",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx14"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B114",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx15"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B118",
+   "manual": true,
+   "text": "scr_str_tag_charge_fx16"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B11C",
+   "manual": true,
+   "text": "scr_str_tag_eye"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B120",
+   "manual": true,
+   "text": "scr_str_tag_flash"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B124",
+   "manual": true,
+   "text": "scr_str_tag_flash_silenced"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B128",
+   "manual": true,
+   "text": "scr_str_tag_flash_2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B12C",
+   "manual": true,
+   "text": "scr_str_tag_fx"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B130",
+   "manual": true,
+   "text": "scr_str_tag_inhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B134",
+   "manual": true,
+   "text": "scr_str_tag_knife_fx"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B138",
+   "manual": true,
+   "text": "scr_str_tag_blade_off"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B13C",
+   "manual": true,
+   "text": "scr_str_tag_laser"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B140",
+   "manual": true,
+   "text": "scr_str_tag_origin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B144",
+   "manual": true,
+   "text": "scr_str_tag_weapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B148",
+   "manual": true,
+   "text": "scr_str_tag_lockon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B14C",
+   "manual": true,
+   "text": "scr_str_tag_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B150",
+   "manual": true,
+   "text": "scr_str_tag_ik_target_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B154",
+   "manual": true,
+   "text": "scr_str_tag_ik_target_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B158",
+   "manual": true,
+   "text": "scr_str_tag_cambone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B15C",
+   "manual": true,
+   "text": "scr_str_tag_camera"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B160",
+   "manual": true,
+   "text": "scr_str_tag_weapon_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B164",
+   "manual": true,
+   "text": "scr_str_tag_weapon_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B168",
+   "manual": true,
+   "text": "scr_str_tag_weapon_chest"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B16C",
+   "manual": true,
+   "text": "scr_str_tag_stowed_back"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B170",
+   "manual": true,
+   "text": "scr_str_tag_shield_back"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B174",
+   "manual": true,
+   "text": "scr_str_tag_accessory_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B178",
+   "manual": true,
+   "text": "scr_str_tag_accessory_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B17C",
+   "manual": true,
+   "text": "scr_str_tag_gasmask"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B180",
+   "manual": true,
+   "text": "scr_str_tag_gasmask2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B184",
+   "manual": true,
+   "text": "scr_str_tag_screen_tl"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B188",
+   "manual": true,
+   "text": "scr_str_tag_screen_bl"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B18C",
+   "manual": true,
+   "text": "scr_str_tag_screen_br"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B190",
+   "manual": true,
+   "text": "scr_str_tag_motion_tracker_fx"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B194",
+   "manual": true,
+   "text": "scr_str_tag_reticle_acog"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B198",
+   "manual": true,
+   "text": "scr_str_tag_reticle_red_dot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B19C",
+   "manual": true,
+   "text": "scr_str_tag_reticle_tavor_scope"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1A0",
+   "manual": true,
+   "text": "scr_str_tag_reticle_thermal_scope"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1A4",
+   "manual": true,
+   "text": "scr_str_tag_eotech_reticle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1A8",
+   "manual": true,
+   "text": "scr_str_tag_magnifier_eotech_reticle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1AC",
+   "manual": true,
+   "text": "scr_str_tag_torso"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1B0",
+   "manual": true,
+   "text": "scr_str_tag_flicker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1B4",
+   "manual": true,
+   "text": "scr_str_tag_top_flicker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1B8",
+   "manual": true,
+   "text": "scr_str_tag_scope_stencil"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1BC",
+   "manual": true,
+   "text": "scr_str_tag_scope_occlude"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1C0",
+   "manual": true,
+   "text": "scr_str_tag_zerog_off"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1C4",
+   "manual": true,
+   "text": "scr_str_tag_zerog_off2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1C8",
+   "manual": true,
+   "text": "scr_str_tag_cosmetic"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1D0",
+   "manual": true,
+   "text": "scr_str_axis_allies"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1D4",
+   "manual": true,
+   "text": "scr_str_third_person"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1DC",
+   "manual": true,
+   "text": "scr_str_touch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1E0",
+   "manual": true,
+   "text": "scr_str_trigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1E4",
+   "manual": true,
+   "text": "scr_str_trigger_progress"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1E8",
+   "manual": true,
+   "text": "scr_str_trigger_use"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1EC",
+   "manual": true,
+   "text": "scr_str_trigger_use_touch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1F0",
+   "manual": true,
+   "text": "scr_str_trigger_damage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1F4",
+   "manual": true,
+   "text": "scr_str_trigger_multiple"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1F8",
+   "manual": true,
+   "text": "scr_str_trigger_disk"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B1FC",
+   "manual": true,
+   "text": "scr_str_trigger_hurt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B200",
+   "manual": true,
+   "text": "scr_str_trigger_once"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B204",
+   "manual": true,
+   "text": "scr_str_trigger_radius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B208",
+   "manual": true,
+   "text": "scr_str_info_volume"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B20C",
+   "manual": true,
+   "text": "scr_str_weapon_change"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B210",
+   "manual": true,
+   "text": "scr_str_weapon_model_change"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B214",
+   "manual": true,
+   "text": "scr_str_weapon_fired"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B218",
+   "manual": true,
+   "text": "scr_str_ball_pass"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B21C",
+   "manual": true,
+   "text": "scr_str_melee_fired"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B220",
+   "manual": true,
+   "text": "scr_str_melee_charge_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B224",
+   "manual": true,
+   "text": "scr_str_melee_swipe_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B228",
+   "manual": true,
+   "text": "scr_str_weapon_switch_started"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B22C",
+   "manual": true,
+   "text": "scr_str_weapon_taken"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B230",
+   "manual": true,
+   "text": "scr_str_weapon_dropped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B234",
+   "manual": true,
+   "text": "scr_str_weapon_switch_invalid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B238",
+   "manual": true,
+   "text": "scr_str_worldspawn"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B23C",
+   "manual": true,
+   "text": "scr_str_flashbang"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B240",
+   "manual": true,
+   "text": "scr_str_flash"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B244",
+   "manual": true,
+   "text": "scr_str_smoke"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B24C",
+   "manual": true,
+   "text": "scr_str_throwingknife"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B250",
+   "manual": true,
+   "text": "scr_str_night_vision_on"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B254",
+   "manual": true,
+   "text": "scr_str_night_vision_off"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B258",
+   "manual": true,
+   "text": "scr_str_pathgoalpos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B25C",
+   "manual": true,
+   "text": "scr_str_facemotion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B260",
+   "manual": true,
+   "text": "scr_str_grenadeawareness"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B264",
+   "manual": true,
+   "text": "scr_str_grenadereturnthrowchance"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B268",
+   "manual": true,
+   "text": "scr_str_grenadeweapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B26C",
+   "manual": true,
+   "text": "scr_str_grenadeammo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B270",
+   "manual": true,
+   "text": "scr_str_grenade"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B274",
+   "manual": true,
+   "text": "scr_str_max_time"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B278",
+   "manual": true,
+   "text": "scr_str_min_energy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B27C",
+   "manual": true,
+   "text": "scr_str_min_time"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B280",
+   "manual": true,
+   "text": "scr_str_mantle_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B284",
+   "manual": true,
+   "text": "scr_str_mantle_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B288",
+   "manual": true,
+   "text": "scr_str_view_jostle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B28C",
+   "manual": true,
+   "text": "scr_str_human"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B294",
+   "manual": true,
+   "text": "scr_str_civilian"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B298",
+   "manual": true,
+   "text": "scr_str_alien"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2A0",
+   "manual": true,
+   "text": "scr_str_soldier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2B4",
+   "manual": true,
+   "text": "scr_str_seeker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2B8",
+   "manual": true,
+   "text": "scr_str_unittype"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2BC",
+   "manual": true,
+   "text": "scr_str_MOD_UNKNOWN"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2C0",
+   "manual": true,
+   "text": "scr_str_MOD_PISTOL_BULLET"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2C4",
+   "manual": true,
+   "text": "scr_str_MOD_RIFLE_BULLET"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2C8",
+   "manual": true,
+   "text": "scr_str_MOD_EXPLOSIVE_BULLET"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2CC",
+   "manual": true,
+   "text": "scr_str_MOD_GRENADE"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2D0",
+   "manual": true,
+   "text": "scr_str_MOD_GRENADE_SPLASH"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2D4",
+   "manual": true,
+   "text": "scr_str_MOD_PROJECTILE"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2D8",
+   "manual": true,
+   "text": "scr_str_MOD_PROJECTILE_SPLASH"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2DC",
+   "manual": true,
+   "text": "scr_str_MOD_MELEE"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2E0",
+   "manual": true,
+   "text": "scr_str_MOD_HEAD_SHOT"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2E4",
+   "manual": true,
+   "text": "scr_str_MOD_MELEE_DOG"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2E8",
+   "manual": true,
+   "text": "scr_str_MOD_MELEE_ALIEN"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2EC",
+   "manual": true,
+   "text": "scr_str_MOD_CRUSH"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2F0",
+   "manual": true,
+   "text": "scr_str_MOD_FALLING"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2F4",
+   "manual": true,
+   "text": "scr_str_MOD_SUICIDE"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2F8",
+   "manual": true,
+   "text": "scr_str_MOD_TRIGGER_HURT"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B2FC",
+   "manual": true,
+   "text": "scr_str_MOD_EXPLOSIVE"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B300",
+   "manual": true,
+   "text": "scr_str_MOD_IMPACT"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B304",
+   "manual": true,
+   "text": "scr_str_MOD_SCORESTREAK"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B308",
+   "manual": true,
+   "text": "scr_str_icon_regular"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B30C",
+   "manual": true,
+   "text": "scr_str_icon_large"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B310",
+   "manual": true,
+   "text": "scr_str_script_vehicle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B314",
+   "manual": true,
+   "text": "scr_str_script_vehicle_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B318",
+   "manual": true,
+   "text": "scr_str_script_vehicle_collmap"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B31C",
+   "manual": true,
+   "text": "scr_str_script_vehicle_corpse"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B320",
+   "manual": true,
+   "text": "scr_str_turret_deactivate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B324",
+   "manual": true,
+   "text": "scr_str_turret_fire"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B328",
+   "manual": true,
+   "text": "scr_str_turret_no_vis"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B32C",
+   "manual": true,
+   "text": "scr_str_turret_not_on_target"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B330",
+   "manual": true,
+   "text": "scr_str_turret_on_target"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B334",
+   "manual": true,
+   "text": "scr_str_turret_on_vistarget"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B338",
+   "manual": true,
+   "text": "scr_str_turret_pitch_clamped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B33C",
+   "manual": true,
+   "text": "scr_str_turret_rotate_stopped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B340",
+   "manual": true,
+   "text": "scr_str_turret_yaw_clamped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B344",
+   "manual": true,
+   "text": "scr_str_turretstatechange"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B348",
+   "manual": true,
+   "text": "scr_str_turretownerchange"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B34C",
+   "manual": true,
+   "text": "scr_str_vehicle_turret_fire"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B350",
+   "manual": true,
+   "text": "scr_str_reached_end_node"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B354",
+   "manual": true,
+   "text": "scr_str_reached_wait_node"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B358",
+   "manual": true,
+   "text": "scr_str_reached_wait_speed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B35C",
+   "manual": true,
+   "text": "scr_str_near_goal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B360",
+   "manual": true,
+   "text": "scr_str_tag_wheel_front_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B364",
+   "manual": true,
+   "text": "scr_str_tag_wheel_front_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B368",
+   "manual": true,
+   "text": "scr_str_tag_wheel_back_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B36C",
+   "manual": true,
+   "text": "scr_str_tag_wheel_back_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B370",
+   "manual": true,
+   "text": "scr_str_tag_wheel_middle_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B374",
+   "manual": true,
+   "text": "scr_str_tag_wheel_middle_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B378",
+   "manual": true,
+   "text": "scr_str_bl_rotor1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B37C",
+   "manual": true,
+   "text": "scr_str_bl_rotor2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B380",
+   "manual": true,
+   "text": "scr_str_bl_rotor3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B384",
+   "manual": true,
+   "text": "scr_str_br_rotor1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B388",
+   "manual": true,
+   "text": "scr_str_br_rotor2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B38C",
+   "manual": true,
+   "text": "scr_str_br_rotor3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B390",
+   "manual": true,
+   "text": "scr_str_fl_rotor1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B394",
+   "manual": true,
+   "text": "scr_str_fl_rotor2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B398",
+   "manual": true,
+   "text": "scr_str_fl_rotor3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B39C",
+   "manual": true,
+   "text": "scr_str_fr_rotor1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3A0",
+   "manual": true,
+   "text": "scr_str_fr_rotor2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3A4",
+   "manual": true,
+   "text": "scr_str_fr_rotor3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3A8",
+   "manual": true,
+   "text": "scr_str_tag_gun_pivot_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3AC",
+   "manual": true,
+   "text": "scr_str_tag_gun_pivot_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3B0",
+   "manual": true,
+   "text": "scr_str_tag_fin_rear"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3B4",
+   "manual": true,
+   "text": "scr_str_tag_fin_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3B8",
+   "manual": true,
+   "text": "scr_str_tag_fin_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3BC",
+   "manual": true,
+   "text": "scr_str_tag_detach"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3C0",
+   "manual": true,
+   "text": "scr_str_tag_popout"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3C4",
+   "manual": true,
+   "text": "scr_str_tag_body"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3C8",
+   "manual": true,
+   "text": "scr_str_tag_turret"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3CC",
+   "manual": true,
+   "text": "scr_str_tag_turret_base"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3D0",
+   "manual": true,
+   "text": "scr_str_tag_barrel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3D4",
+   "manual": true,
+   "text": "scr_str_front_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3D8",
+   "manual": true,
+   "text": "scr_str_front_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3DC",
+   "manual": true,
+   "text": "scr_str_back_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3E0",
+   "manual": true,
+   "text": "scr_str_back_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3E4",
+   "manual": true,
+   "text": "scr_str_middle_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3E8",
+   "manual": true,
+   "text": "scr_str_middle_right"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3EC",
+   "manual": true,
+   "text": "scr_str_veh_boatbounce"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3F0",
+   "manual": true,
+   "text": "scr_str_veh_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3F4",
+   "manual": true,
+   "text": "scr_str_veh_predictedcollision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3F8",
+   "manual": true,
+   "text": "scr_str_veh_leftground"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B3FC",
+   "manual": true,
+   "text": "scr_str_veh_landed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B400",
+   "manual": true,
+   "text": "scr_str_veh_jolt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B404",
+   "manual": true,
+   "text": "scr_str_vehicle_mount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B408",
+   "manual": true,
+   "text": "scr_str_vehicle_dismount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B40C",
+   "manual": true,
+   "text": "scr_str_constrained"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B410",
+   "manual": true,
+   "text": "scr_str_follow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B414",
+   "manual": true,
+   "text": "scr_str_j_head_2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B418",
+   "manual": true,
+   "text": "scr_str_j_neck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B41C",
+   "manual": true,
+   "text": "scr_str_j_spine4"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B420",
+   "manual": true,
+   "text": "scr_str_j_spineupper"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B424",
+   "manual": true,
+   "text": "scr_str_j_spinelower"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B428",
+   "manual": true,
+   "text": "scr_str_j_mainroot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B42C",
+   "manual": true,
+   "text": "scr_str_j_gun"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B430",
+   "manual": true,
+   "text": "scr_str_j_clavicle_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B434",
+   "manual": true,
+   "text": "scr_str_j_clavicle_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B438",
+   "manual": true,
+   "text": "scr_str_j_shoulder_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B43C",
+   "manual": true,
+   "text": "scr_str_j_elbow_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B440",
+   "manual": true,
+   "text": "scr_str_j_wrist_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B444",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B448",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le_foregrip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B44C",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le_shotgun"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B450",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le_launcher"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B454",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le_c6"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B458",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_le_akimbo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B45C",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri_akimbo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B460",
+   "manual": true,
+   "text": "scr_str_j_shoulder_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B464",
+   "manual": true,
+   "text": "scr_str_j_elbow_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B468",
+   "manual": true,
+   "text": "scr_str_j_wrist_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B46C",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B470",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri_foregrip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B474",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri_shotgun"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B478",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri_launcher"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B47C",
+   "manual": true,
+   "text": "scr_str_tag_ik_loc_ri_c6"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B480",
+   "manual": true,
+   "text": "scr_str_j_hip_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B484",
+   "manual": true,
+   "text": "scr_str_j_knee_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B488",
+   "manual": true,
+   "text": "scr_str_j_ankle_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B48C",
+   "manual": true,
+   "text": "scr_str_tag_ik_foot_loc_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B490",
+   "manual": true,
+   "text": "scr_str_j_hip_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B494",
+   "manual": true,
+   "text": "scr_str_j_knee_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B498",
+   "manual": true,
+   "text": "scr_str_j_ankle_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B49C",
+   "manual": true,
+   "text": "scr_str_tag_ik_foot_loc_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4A0",
+   "manual": true,
+   "text": "scr_str_fingers_in_start_left_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4A4",
+   "manual": true,
+   "text": "scr_str_fingers_in_end_left_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4A8",
+   "manual": true,
+   "text": "scr_str_fingers_out_start_left_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4AC",
+   "manual": true,
+   "text": "scr_str_fingers_out_end_left_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4B0",
+   "manual": true,
+   "text": "scr_str_fingers_in_start_right_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4B4",
+   "manual": true,
+   "text": "scr_str_fingers_in_end_right_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4B8",
+   "manual": true,
+   "text": "scr_str_fingers_out_start_right_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4BC",
+   "manual": true,
+   "text": "scr_str_fingers_out_end_right_hand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4C0",
+   "manual": true,
+   "text": "scr_str_weapon_charge_update_tag_count"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4C4",
+   "manual": true,
+   "text": "scr_str_gesture_stopped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4C8",
+   "manual": true,
+   "text": "scr_str_gesture_directional_blend"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4CC",
+   "manual": true,
+   "text": "scr_str_gesture_lookaround_blend"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4D0",
+   "manual": true,
+   "text": "scr_str_vieworigin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4D4",
+   "manual": true,
+   "text": "scr_str_viewangles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4D8",
+   "manual": true,
+   "text": "scr_str_targetpos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4DC",
+   "manual": true,
+   "text": "scr_str_directionalsettings"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4E0",
+   "manual": true,
+   "text": "scr_str_lookaroundsettings"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4E4",
+   "manual": true,
+   "text": "scr_str_synctime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4E8",
+   "manual": true,
+   "text": "scr_str_playweaponcheck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4EC",
+   "manual": true,
+   "text": "scr_str_gesture_blend_in"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4F0",
+   "manual": true,
+   "text": "scr_str_gesture_blend_out_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4F4",
+   "manual": true,
+   "text": "scr_str_gesture_blend_out_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B4F8",
+   "manual": true,
+   "text": "scr_str_normal_2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B500",
+   "manual": true,
+   "text": "scr_str_relaxed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B504",
+   "manual": true,
+   "text": "scr_str_ges_demeanor_relaxed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B508",
+   "manual": true,
+   "text": "scr_str_ges_demeanor_safe"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B50C",
+   "manual": true,
+   "text": "scr_str_mayhem_link"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B510",
+   "manual": true,
+   "text": "scr_str_mayhem_name"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B514",
+   "manual": true,
+   "text": "scr_str_mayhem_bone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B518",
+   "manual": true,
+   "text": "scr_str_primary"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B51C",
+   "manual": true,
+   "text": "scr_str_offhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B524",
+   "manual": true,
+   "text": "scr_str_altmode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B528",
+   "manual": true,
+   "text": "scr_str_exclusive"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B52C",
+   "manual": true,
+   "text": "scr_str_scavenger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B530",
+   "manual": true,
+   "text": "scr_str_primaryoffhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B534",
+   "manual": true,
+   "text": "scr_str_secondaryoffhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B538",
+   "manual": true,
+   "text": "scr_str_specialoffhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B53C",
+   "manual": true,
+   "text": "scr_str_scriptoffhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B540",
+   "manual": true,
+   "text": "scr_str_tauntoffhand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B544",
+   "manual": true,
+   "text": "scr_str_actionslot1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B548",
+   "manual": true,
+   "text": "scr_str_actionslot2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B54C",
+   "manual": true,
+   "text": "scr_str_actionslot3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B550",
+   "manual": true,
+   "text": "scr_str_actionslot4"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B554",
+   "manual": true,
+   "text": "scr_str_back_low"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B558",
+   "manual": true,
+   "text": "scr_str_back_mid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B55C",
+   "manual": true,
+   "text": "scr_str_back_up"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B560",
+   "manual": true,
+   "text": "scr_str_pelvis"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B564",
+   "manual": true,
+   "text": "scr_str_count"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B568",
+   "manual": true,
+   "text": "scr_str_luinotifyserver"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B56C",
+   "manual": true,
+   "text": "scr_str_j_shield_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B570",
+   "manual": true,
+   "text": "scr_str_j_shield_2_le"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B574",
+   "manual": true,
+   "text": "scr_str_j_shield_ri"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B578",
+   "manual": true,
+   "text": "scr_str_offhandshield_deploy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B57C",
+   "manual": true,
+   "text": "scr_str_offhandshield_retract"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B580",
+   "manual": true,
+   "text": "scr_str_coverwall_expand_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B584",
+   "manual": true,
+   "text": "scr_str_coverwall_expand_finish"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B588",
+   "manual": true,
+   "text": "scr_str_coverwall_expand_hit_actor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B58C",
+   "manual": true,
+   "text": "scr_str_coverwall_contract_start"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B590",
+   "manual": true,
+   "text": "scr_str_coverwall_contract_finish"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B598",
+   "manual": true,
+   "text": "scr_str_riotshield_damaged"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B59C",
+   "manual": true,
+   "text": "scr_str_tag_sight_on"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5A0",
+   "manual": true,
+   "text": "scr_str_tag_sight_off"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5A4",
+   "manual": true,
+   "text": "scr_str_tag_sight_on2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5A8",
+   "manual": true,
+   "text": "scr_str_tag_sight_off2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5AC",
+   "manual": true,
+   "text": "scr_str_tag_rail"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5B0",
+   "manual": true,
+   "text": "scr_str_tag_foregrip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5B4",
+   "manual": true,
+   "text": "scr_str_tag_bipods"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5B8",
+   "manual": true,
+   "text": "scr_str_tag_tip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5BC",
+   "manual": true,
+   "text": "scr_str_tag_reticle_hamr"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5C0",
+   "manual": true,
+   "text": "scr_str_tag_reticle_on"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5C4",
+   "manual": true,
+   "text": "scr_str_tag_reticle_reflex"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5C8",
+   "manual": true,
+   "text": "scr_str_tag_show_alt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5D0",
+   "manual": true,
+   "text": "scr_str_headicon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5D4",
+   "manual": true,
+   "text": "scr_str_headiconteam"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5D8",
+   "manual": true,
+   "text": "scr_str_maxhealth"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5DC",
+   "manual": true,
+   "text": "scr_str_blade_hide"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5E0",
+   "manual": true,
+   "text": "scr_str_blade_show"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5E4",
+   "manual": true,
+   "text": "scr_str_show_full_magazine"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B5F0",
+   "manual": true,
+   "text": "scr_str_interruptible"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B600",
+   "manual": true,
+   "text": "scr_str_rotation"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B604",
+   "manual": true,
+   "text": "scr_str_fontscale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B60C",
+   "manual": true,
+   "text": "scr_str_alignx"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B610",
+   "manual": true,
+   "text": "scr_str_aligny"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B614",
+   "manual": true,
+   "text": "scr_str_horzalign"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B618",
+   "manual": true,
+   "text": "scr_str_vertalign"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B61C",
+   "manual": true,
+   "text": "scr_str_color"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B620",
+   "manual": true,
+   "text": "scr_str_alpha"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B624",
+   "manual": true,
+   "text": "scr_str_label"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B62C",
+   "manual": true,
+   "text": "scr_str_foreground"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B630",
+   "manual": true,
+   "text": "scr_str_lowresbackground"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B634",
+   "manual": true,
+   "text": "scr_str_hidewhendead"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B638",
+   "manual": true,
+   "text": "scr_str_hidewheninmenu"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B63C",
+   "manual": true,
+   "text": "scr_str_splatter"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B640",
+   "manual": true,
+   "text": "scr_str_glowcolor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B644",
+   "manual": true,
+   "text": "scr_str_glowalpha"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B648",
+   "manual": true,
+   "text": "scr_str_archived"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B64C",
+   "manual": true,
+   "text": "scr_str_showinkillcam"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B650",
+   "manual": true,
+   "text": "scr_str_hidein3rdperson"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B654",
+   "manual": true,
+   "text": "scr_str_hidewhenindemo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B658",
+   "manual": true,
+   "text": "scr_str_enablehudlighting"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B65C",
+   "manual": true,
+   "text": "scr_str_code_classname"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B660",
+   "manual": true,
+   "text": "scr_str_classname"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B664",
+   "manual": true,
+   "text": "scr_str_model"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B668",
+   "manual": true,
+   "text": "scr_str_spawnflags"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B66C",
+   "manual": true,
+   "text": "scr_str_notarget"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B670",
+   "manual": true,
+   "text": "scr_str_target"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B674",
+   "manual": true,
+   "text": "scr_str_targetname"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B678",
+   "manual": true,
+   "text": "scr_str_parentname"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B67C",
+   "manual": true,
+   "text": "scr_str_parentindex"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B680",
+   "manual": true,
+   "text": "scr_str_health"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B688",
+   "manual": true,
+   "text": "scr_str_birthtime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B68C",
+   "manual": true,
+   "text": "scr_str_script_linkname"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B690",
+   "manual": true,
+   "text": "scr_str_slidevelocity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B694",
+   "manual": true,
+   "text": "scr_str_script_noteworthy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B698",
+   "manual": true,
+   "text": "scr_str_speed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B69C",
+   "manual": true,
+   "text": "scr_str_lookahead"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6A0",
+   "manual": true,
+   "text": "scr_str_veh_speed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6A4",
+   "manual": true,
+   "text": "scr_str_veh_pathspeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6A8",
+   "manual": true,
+   "text": "scr_str_veh_transmission"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6AC",
+   "manual": true,
+   "text": "scr_str_veh_pathdir"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6B0",
+   "manual": true,
+   "text": "scr_str_veh_pathtype"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6B4",
+   "manual": true,
+   "text": "scr_str_veh_topspeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6B8",
+   "manual": true,
+   "text": "scr_str_veh_brake"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6BC",
+   "manual": true,
+   "text": "scr_str_veh_throttle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6C0",
+   "manual": true,
+   "text": "scr_str_veh_boost_activated"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6C4",
+   "manual": true,
+   "text": "scr_str_veh_boost_deactivated"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6C8",
+   "manual": true,
+   "text": "scr_str_spaceship_vel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6CC",
+   "manual": true,
+   "text": "scr_str_spaceship_rotvel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6D0",
+   "manual": true,
+   "text": "scr_str_spaceship_accel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6D4",
+   "manual": true,
+   "text": "scr_str_spaceship_rotaccel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6D8",
+   "manual": true,
+   "text": "scr_str_spaceship_mode_switch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6DC",
+   "manual": true,
+   "text": "scr_str_spaceship_mode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6E0",
+   "manual": true,
+   "text": "scr_str_spaceship_boosting"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6E4",
+   "manual": true,
+   "text": "scr_str_spaceship_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6E8",
+   "manual": true,
+   "text": "scr_str_spaceship_juking"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6EC",
+   "manual": true,
+   "text": "scr_str_spaceship_thrusting"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6F4",
+   "manual": true,
+   "text": "scr_str_hover"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6F8",
+   "manual": true,
+   "text": "scr_str_moveto"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B6FC",
+   "manual": true,
+   "text": "scr_str_lookat"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B700",
+   "manual": true,
+   "text": "scr_str_orient"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B704",
+   "manual": true,
+   "text": "scr_str_absolute"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B708",
+   "manual": true,
+   "text": "scr_str_absolute_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B70C",
+   "manual": true,
+   "text": "scr_str_desires"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B710",
+   "manual": true,
+   "text": "scr_str_desires_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B714",
+   "manual": true,
+   "text": "scr_str_time_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B718",
+   "manual": true,
+   "text": "scr_str_blendout"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B71C",
+   "manual": true,
+   "text": "scr_str_disable_lockon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B720",
+   "manual": true,
+   "text": "scr_str_disable_boost"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B724",
+   "manual": true,
+   "text": "scr_str_disable_mode_switching"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B728",
+   "manual": true,
+   "text": "scr_str_disable_juke"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B72C",
+   "manual": true,
+   "text": "scr_str_disable_guns"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B730",
+   "manual": true,
+   "text": "scr_str_auto_boost_on"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B734",
+   "manual": true,
+   "text": "scr_str_disable_ads"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B738",
+   "manual": true,
+   "text": "scr_str_disable_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B73C",
+   "manual": true,
+   "text": "scr_str_unlimited_boost"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B740",
+   "manual": true,
+   "text": "scr_str_disable_pilot_aim_assist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B744",
+   "manual": true,
+   "text": "scr_str_disable_pilot_move_assist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B750",
+   "manual": true,
+   "text": "scr_str_spline"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B754",
+   "manual": true,
+   "text": "scr_str_splinenode_label"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B758",
+   "manual": true,
+   "text": "scr_str_tag_center_hover_disc"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B75C",
+   "manual": true,
+   "text": "scr_str_tag_left_hover_disc_01"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B760",
+   "manual": true,
+   "text": "scr_str_tag_left_hover_disc_02"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B764",
+   "manual": true,
+   "text": "scr_str_tag_left_hover_disc_03"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B768",
+   "manual": true,
+   "text": "scr_str_tag_left_hover_disc_04"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B76C",
+   "manual": true,
+   "text": "scr_str_tag_right_hover_disc_01"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B770",
+   "manual": true,
+   "text": "scr_str_tag_right_hover_disc_02"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B774",
+   "manual": true,
+   "text": "scr_str_tag_right_hover_disc_03"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B778",
+   "manual": true,
+   "text": "scr_str_tag_right_hover_disc_04"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B77C",
+   "manual": true,
+   "text": "scr_str_tag_back_hover_disc_01"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B780",
+   "manual": true,
+   "text": "scr_str_tag_back_hover_disc_02"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B784",
+   "manual": true,
+   "text": "scr_str_tag_back_hover_disc_03"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B788",
+   "manual": true,
+   "text": "scr_str_tag_back_hover_disc_04"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B78C",
+   "manual": true,
+   "text": "scr_str_on_player_update"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B790",
+   "manual": true,
+   "text": "scr_str_spaceship_weapon_state_change"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B794",
+   "manual": true,
+   "text": "scr_str_weapon_idle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B798",
+   "manual": true,
+   "text": "scr_str_weapon_switch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B79C",
+   "manual": true,
+   "text": "scr_str_weapon_drop"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7A0",
+   "manual": true,
+   "text": "scr_str_weapon_raise"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7A4",
+   "manual": true,
+   "text": "scr_str_spacejump_movertakeoff"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7A8",
+   "manual": true,
+   "text": "scr_str_spacejump_takeoff"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7AC",
+   "manual": true,
+   "text": "scr_str_spacejump_land"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7B0",
+   "manual": true,
+   "text": "scr_str_spacejump_fail"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7B4",
+   "manual": true,
+   "text": "scr_str_spacejump_moverfail"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7B8",
+   "manual": true,
+   "text": "scr_str_invalid_surface"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7BC",
+   "manual": true,
+   "text": "scr_str_cover_test"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7C0",
+   "manual": true,
+   "text": "scr_str_could_not_fit"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7C4",
+   "manual": true,
+   "text": "scr_str_spacegrapple_cancel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7C8",
+   "manual": true,
+   "text": "scr_str_ai_events"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7CC",
+   "manual": true,
+   "text": "scr_str_ai_notify"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7D0",
+   "manual": true,
+   "text": "scr_str_animscript"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7D4",
+   "manual": true,
+   "text": "scr_str_attackeraccuracy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7D8",
+   "manual": true,
+   "text": "scr_str_blockfriendlies"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7DC",
+   "manual": true,
+   "text": "scr_str_dodamagetoall"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7E0",
+   "manual": true,
+   "text": "scr_str_enemy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7E4",
+   "manual": true,
+   "text": "scr_str_enemy_visible"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7E8",
+   "manual": true,
+   "text": "scr_str_footstep"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7EC",
+   "manual": true,
+   "text": "scr_str_footstep_walk"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7F0",
+   "manual": true,
+   "text": "scr_str_footstep_sprint"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7F4",
+   "manual": true,
+   "text": "scr_str_gunshot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7F8",
+   "manual": true,
+   "text": "scr_str_gunshot_teammate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B7FC",
+   "manual": true,
+   "text": "scr_str_ignoreall"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B800",
+   "manual": true,
+   "text": "scr_str_ignoreme"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B804",
+   "manual": true,
+   "text": "scr_str_ignorerandombulletdamage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B808",
+   "manual": true,
+   "text": "scr_str_onlytakedamagefromplayer"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B80C",
+   "manual": true,
+   "text": "scr_str_known_event"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B810",
+   "manual": true,
+   "text": "scr_str_lastattacker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B814",
+   "manual": true,
+   "text": "scr_str_maxvisibledist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B818",
+   "manual": true,
+   "text": "scr_str_minusedistsq"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B81C",
+   "manual": true,
+   "text": "scr_str_neutral"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B824",
+   "manual": true,
+   "text": "scr_str_node_relinquished"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B828",
+   "manual": true,
+   "text": "scr_str_onlygoodnearestnodes"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B830",
+   "manual": true,
+   "text": "scr_str_owner"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B834",
+   "manual": true,
+   "text": "scr_str_prevnode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B838",
+   "manual": true,
+   "text": "scr_str_radius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B83C",
+   "manual": true,
+   "text": "scr_str_silenced_shot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B840",
+   "manual": true,
+   "text": "scr_str_surprisedbymedistsq"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B844",
+   "manual": true,
+   "text": "scr_str_syncedmeleetarget"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B848",
+   "manual": true,
+   "text": "scr_str_team3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B850",
+   "manual": true,
+   "text": "scr_str_threatbias"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B854",
+   "manual": true,
+   "text": "scr_str_threatbiasgroup"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B858",
+   "manual": true,
+   "text": "scr_str_turretinvulnerability"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B860",
+   "manual": true,
+   "text": "scr_str_disableplayeradsloscheck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B864",
+   "manual": true,
+   "text": "scr_str_path_enemy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B868",
+   "manual": true,
+   "text": "scr_str_maxsightdistsqrd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B86C",
+   "manual": true,
+   "text": "scr_str_ignoreclosefoliage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B870",
+   "manual": true,
+   "text": "scr_str_hindlegstraceoffset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B874",
+   "manual": true,
+   "text": "scr_str_bulletwhizby"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B878",
+   "manual": true,
+   "text": "scr_str_weapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B87C",
+   "manual": true,
+   "text": "scr_str_reticle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B880",
+   "manual": true,
+   "text": "scr_str_variantID"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B884",
+   "manual": true,
+   "text": "scr_str_usingnavmesh"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B888",
+   "manual": true,
+   "text": "scr_str_enemy_sighted"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B88C",
+   "manual": true,
+   "text": "scr_str_enemy_sighted_lost"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B890",
+   "manual": true,
+   "text": "scr_str_ledge"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B894",
+   "manual": true,
+   "text": "scr_str_falling"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B898",
+   "manual": true,
+   "text": "scr_str_contact"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B89C",
+   "manual": true,
+   "text": "scr_str_return_pitch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8A4",
+   "manual": true,
+   "text": "scr_str_start_blend"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8A8",
+   "manual": true,
+   "text": "scr_str_start_ragdoll"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8AC",
+   "manual": true,
+   "text": "scr_str_ragdollblendinit"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8B0",
+   "manual": true,
+   "text": "scr_str_ragdollblendstart"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8B4",
+   "manual": true,
+   "text": "scr_str_ragdollblendend"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8B8",
+   "manual": true,
+   "text": "scr_str_ragdollblendrootanim"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8BC",
+   "manual": true,
+   "text": "scr_str_ragdollblendrootragdoll"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8C0",
+   "manual": true,
+   "text": "scr_str_mag_eject"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8C4",
+   "manual": true,
+   "text": "scr_str_mag_eject_left"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8C8",
+   "manual": true,
+   "text": "scr_str_custom_attach_00"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8CC",
+   "manual": true,
+   "text": "scr_str_custom_attach_01"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8D0",
+   "manual": true,
+   "text": "scr_str_custom_attach_02"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8D4",
+   "manual": true,
+   "text": "scr_str_custom_attach_03"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8D8",
+   "manual": true,
+   "text": "scr_str_custom_attach_04"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8DC",
+   "manual": true,
+   "text": "scr_str_custom_attach_05"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8E0",
+   "manual": true,
+   "text": "scr_str_custom_attach_06"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8E4",
+   "manual": true,
+   "text": "scr_str_custom_attach_07"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8E8",
+   "manual": true,
+   "text": "scr_str_custom_attach_08"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8EC",
+   "manual": true,
+   "text": "scr_str_custom_attach_09"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8F0",
+   "manual": true,
+   "text": "scr_str_custom_attach_10"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8F4",
+   "manual": true,
+   "text": "scr_str_custom_attach_11"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8F8",
+   "manual": true,
+   "text": "scr_str_custom_attach_12"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B8FC",
+   "manual": true,
+   "text": "scr_str_custom_attach_13"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B900",
+   "manual": true,
+   "text": "scr_str_custom_attach_14"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B904",
+   "manual": true,
+   "text": "scr_str_custom_attach_15"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B908",
+   "manual": true,
+   "text": "scr_str_tag_lense"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B90C",
+   "manual": true,
+   "text": "scr_str_tag_lense_top"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B910",
+   "manual": true,
+   "text": "scr_str_tag_lense_hide"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B914",
+   "manual": true,
+   "text": "scr_str_tag_ads_scope"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B918",
+   "manual": true,
+   "text": "scr_str_tag_silencer"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B91C",
+   "manual": true,
+   "text": "scr_str_tag_ads_gun"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B920",
+   "manual": true,
+   "text": "scr_str_tag_laser_attach"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B924",
+   "manual": true,
+   "text": "scr_str_tag_glass_hip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B928",
+   "manual": true,
+   "text": "scr_str_tag_glass_hip2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B92C",
+   "manual": true,
+   "text": "scr_str_tag_glass_ads"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B930",
+   "manual": true,
+   "text": "scr_str_tag_glass_ads2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B934",
+   "manual": true,
+   "text": "scr_str_j_grenade_l"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B938",
+   "manual": true,
+   "text": "scr_str_scriptable"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B93C",
+   "manual": true,
+   "text": "scr_str_body_animate_jnt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B940",
+   "manual": true,
+   "text": "scr_str_only_sky"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B944",
+   "manual": true,
+   "text": "scr_str_ladder_up"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B948",
+   "manual": true,
+   "text": "scr_str_ladder_down"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B94C",
+   "manual": true,
+   "text": "scr_str_manual_target"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B950",
+   "manual": true,
+   "text": "scr_str_state_changed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B954",
+   "manual": true,
+   "text": "scr_str_playerConnectionHistory"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B958",
+   "manual": true,
+   "text": "scr_str_nonMigrateableQuits"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B95C",
+   "manual": true,
+   "text": "scr_str_migrateableQuits"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B960",
+   "manual": true,
+   "text": "scr_str_gameCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B964",
+   "manual": true,
+   "text": "scr_str_deviceConnectionHistory"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B968",
+   "manual": true,
+   "text": "scr_str_device_id_high"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B96C",
+   "manual": true,
+   "text": "scr_str_device_id_low"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B970",
+   "manual": true,
+   "text": "scr_str_deviceUseFrequency"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B974",
+   "manual": true,
+   "text": "scr_str_bandwidthTestCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B978",
+   "manual": true,
+   "text": "scr_str_bandwidthDown"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B97C",
+   "manual": true,
+   "text": "scr_str_bandwidthUp"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B980",
+   "manual": true,
+   "text": "scr_str_suckedAsHost"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B984",
+   "manual": true,
+   "text": "scr_str_onWifi"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B988",
+   "manual": true,
+   "text": "scr_str_newEntitlement"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B98C",
+   "manual": true,
+   "text": "scr_str_xp_multiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B990",
+   "manual": true,
+   "text": "scr_str_xpMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B994",
+   "manual": true,
+   "text": "scr_str_xpMaxMultiplierTimePlayed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B998",
+   "manual": true,
+   "text": "scr_str_partyID"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B99C",
+   "manual": true,
+   "text": "scr_str_gamertag"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9A0",
+   "manual": true,
+   "text": "scr_str_sprint_slide_begin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9A4",
+   "manual": true,
+   "text": "scr_str_sprint_slide_end"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9A8",
+   "manual": true,
+   "text": "scr_str_tag_rider"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9AC",
+   "manual": true,
+   "text": "scr_str_firstPlayedSPTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9B0",
+   "manual": true,
+   "text": "scr_str_isPrivatePartyOpen"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9B4",
+   "manual": true,
+   "text": "scr_str_ai_loadout"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9B8",
+   "manual": true,
+   "text": "scr_str_matchMakingSettingsVersion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9BC",
+   "manual": true,
+   "text": "scr_str_mp_announcer_type"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9C0",
+   "manual": true,
+   "text": "scr_str_isbad_preview"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9C4",
+   "manual": true,
+   "text": "scr_str_dataCenterId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9C8",
+   "manual": true,
+   "text": "scr_str_dmlCountryCode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9CC",
+   "manual": true,
+   "text": "scr_str_dmlRegion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9D0",
+   "manual": true,
+   "text": "scr_str_dmlCity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9D4",
+   "manual": true,
+   "text": "scr_str_dmlTimezone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9D8",
+   "manual": true,
+   "text": "scr_str_dmlLatitude"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9DC",
+   "manual": true,
+   "text": "scr_str_dmlLongitude"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9E0",
+   "manual": true,
+   "text": "scr_str_dmlASN"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9E4",
+   "manual": true,
+   "text": "scr_str_common_mounted_dlc_bits"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9E8",
+   "manual": true,
+   "text": "scr_str_common_read_news_articles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9EC",
+   "manual": true,
+   "text": "scr_str_bonus_pool_deadline"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9F0",
+   "manual": true,
+   "text": "scr_str_bonus_pool_size"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9F4",
+   "manual": true,
+   "text": "scr_str_extinction_tokens"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9F8",
+   "manual": true,
+   "text": "scr_str_clanTag"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5B9FC",
+   "manual": true,
+   "text": "scr_str_useEliteClanTag"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA00",
+   "manual": true,
+   "text": "scr_str_eliteClanTag"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA04",
+   "manual": true,
+   "text": "scr_str_eliteClanLevel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA08",
+   "manual": true,
+   "text": "scr_str_player_dodge"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA0C",
+   "manual": true,
+   "text": "scr_str_energy_replenished"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA10",
+   "manual": true,
+   "text": "scr_str_energy_depleted"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA14",
+   "manual": true,
+   "text": "scr_str_surfaceflags"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA18",
+   "manual": true,
+   "text": "scr_str_distance"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x5D5BA1C",
    "manual": true,
    "text": "scr_physCastType0"
@@ -20225,6 +24251,1482 @@
    "address": "0x5D5BA24",
    "manual": true,
    "text": "scr_physCastType2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA28",
+   "manual": true,
+   "text": "scr_str_physicscontents_solid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA2C",
+   "manual": true,
+   "text": "scr_str_physicscontents_foliage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA30",
+   "manual": true,
+   "text": "scr_str_physicscontents_aiavoid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA34",
+   "manual": true,
+   "text": "scr_str_physicscontents_vehicletrigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA38",
+   "manual": true,
+   "text": "scr_str_physicscontents_glass"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA3C",
+   "manual": true,
+   "text": "scr_str_physicscontents_water"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA40",
+   "manual": true,
+   "text": "scr_str_physicscontents_canshootclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA44",
+   "manual": true,
+   "text": "scr_str_physicscontents_missileclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA48",
+   "manual": true,
+   "text": "scr_str_physicscontents_item"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA4C",
+   "manual": true,
+   "text": "scr_str_physicscontents_vehicleclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA50",
+   "manual": true,
+   "text": "scr_str_physicscontents_itemclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA54",
+   "manual": true,
+   "text": "scr_str_physicscontents_sky"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA58",
+   "manual": true,
+   "text": "scr_str_physicscontents_ainosight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA5C",
+   "manual": true,
+   "text": "scr_str_physicscontents_clipshot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA60",
+   "manual": true,
+   "text": "scr_str_physicscontents_actor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA64",
+   "manual": true,
+   "text": "scr_str_physicscontents_corpseclipshot"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA68",
+   "manual": true,
+   "text": "scr_str_physicscontents_playerclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA6C",
+   "manual": true,
+   "text": "scr_str_physicscontents_monsterclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA70",
+   "manual": true,
+   "text": "scr_str_physicscontents_sentienttrigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA74",
+   "manual": true,
+   "text": "scr_str_physicscontents_teamtrigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA78",
+   "manual": true,
+   "text": "scr_str_physicscontents_fakeactor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA7C",
+   "manual": true,
+   "text": "scr_str_physicscontents_use"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA80",
+   "manual": true,
+   "text": "scr_str_physicscontents_nonsentienttrigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA84",
+   "manual": true,
+   "text": "scr_str_physicscontents_vehicle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA88",
+   "manual": true,
+   "text": "scr_str_physicscontents_mantle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA8C",
+   "manual": true,
+   "text": "scr_str_physicscontents_player"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA90",
+   "manual": true,
+   "text": "scr_str_physicscontents_corpse"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA94",
+   "manual": true,
+   "text": "scr_str_physicscontents_detail"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA98",
+   "manual": true,
+   "text": "scr_str_physicscontents_structural"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BA9C",
+   "manual": true,
+   "text": "scr_str_physicscontents_translucent"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAA0",
+   "manual": true,
+   "text": "scr_str_physicscontents_playertrigger"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAA4",
+   "manual": true,
+   "text": "scr_str_physicscontents_nodrop"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAA8",
+   "manual": true,
+   "text": "scr_str_surftype_none"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAAC",
+   "manual": true,
+   "text": "scr_str_surftype_bark"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAB0",
+   "manual": true,
+   "text": "scr_str_surftype_brick"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAB4",
+   "manual": true,
+   "text": "scr_str_surftype_carpet_solid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAB8",
+   "manual": true,
+   "text": "scr_str_surftype_cloth"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BABC",
+   "manual": true,
+   "text": "scr_str_surftype_concrete_dry"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAC0",
+   "manual": true,
+   "text": "scr_str_surftype_dirt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAC4",
+   "manual": true,
+   "text": "scr_str_surftype_flesh"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAC8",
+   "manual": true,
+   "text": "scr_str_surftype_foliage_dry"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BACC",
+   "manual": true,
+   "text": "scr_str_surftype_glass_pane"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAD0",
+   "manual": true,
+   "text": "scr_str_surftype_grass_short"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAD4",
+   "manual": true,
+   "text": "scr_str_surftype_gravel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAD8",
+   "manual": true,
+   "text": "scr_str_surftype_ice_solid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BADC",
+   "manual": true,
+   "text": "scr_str_surftype_metal_thick"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAE0",
+   "manual": true,
+   "text": "scr_str_surftype_metal_grate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAE4",
+   "manual": true,
+   "text": "scr_str_surftype_mud"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAE8",
+   "manual": true,
+   "text": "scr_str_surftype_paper"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAEC",
+   "manual": true,
+   "text": "scr_str_surftype_plaster"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAF0",
+   "manual": true,
+   "text": "scr_str_surftype_rock"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAF4",
+   "manual": true,
+   "text": "scr_str_surftype_sand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAF8",
+   "manual": true,
+   "text": "scr_str_surftype_snow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BAFC",
+   "manual": true,
+   "text": "scr_str_surftype_water"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB00",
+   "manual": true,
+   "text": "scr_str_surftype_wood_solid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB04",
+   "manual": true,
+   "text": "scr_str_surftype_asphalt_dry"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB08",
+   "manual": true,
+   "text": "scr_str_surftype_ceramic"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB0C",
+   "manual": true,
+   "text": "scr_str_surftype_plastic"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB10",
+   "manual": true,
+   "text": "scr_str_surftype_rubber"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB14",
+   "manual": true,
+   "text": "scr_str_surftype_fruit"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB18",
+   "manual": true,
+   "text": "scr_str_surftype_metal_painted"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB1C",
+   "manual": true,
+   "text": "scr_str_surftype_riotshield"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB20",
+   "manual": true,
+   "text": "scr_str_surftype_slush"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB24",
+   "manual": true,
+   "text": "scr_str_surftype_asphalt_wet"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB28",
+   "manual": true,
+   "text": "scr_str_surftype_carpet_wood"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB2C",
+   "manual": true,
+   "text": "scr_str_surftype_carpet_metal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB30",
+   "manual": true,
+   "text": "scr_str_surftype_concrete_wet"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB34",
+   "manual": true,
+   "text": "scr_str_surftype_cushion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB38",
+   "manual": true,
+   "text": "scr_str_surftype_default"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB3C",
+   "manual": true,
+   "text": "scr_str_surftype_foliage_wet"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB40",
+   "manual": true,
+   "text": "scr_str_surftype_glass_broken"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB44",
+   "manual": true,
+   "text": "scr_str_surftype_glass_solid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB48",
+   "manual": true,
+   "text": "scr_str_surftype_glass_vehicle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB4C",
+   "manual": true,
+   "text": "scr_str_surftype_grass_tall"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB50",
+   "manual": true,
+   "text": "scr_str_surftype_ice_thin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB54",
+   "manual": true,
+   "text": "scr_str_surftype_metal_thin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB58",
+   "manual": true,
+   "text": "scr_str_surftype_robot_head"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB5C",
+   "manual": true,
+   "text": "scr_str_surftype_robot_torso"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB60",
+   "manual": true,
+   "text": "scr_str_surftype_robot_limb"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB64",
+   "manual": true,
+   "text": "scr_str_surftype_robot_armor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB68",
+   "manual": true,
+   "text": "scr_str_surftype_big_robot_head"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB6C",
+   "manual": true,
+   "text": "scr_str_surftype_big_robot_limb"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB70",
+   "manual": true,
+   "text": "scr_str_surftype_water_knee"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB74",
+   "manual": true,
+   "text": "scr_str_surftype_water_waist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB78",
+   "manual": true,
+   "text": "scr_str_surftype_wood_floor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB7C",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain1"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB80",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB84",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain3"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB88",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain4"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB8C",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain5"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB90",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain6"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB94",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain7"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB98",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain8"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BB9C",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain9"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBA0",
+   "manual": true,
+   "text": "scr_str_surftype_user_terrain10"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBA4",
+   "manual": true,
+   "text": "scr_str_surftype_code_reserved"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBA8",
+   "manual": true,
+   "text": "scr_str_unscaled"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBAC",
+   "manual": true,
+   "text": "scr_str_scaled"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBB0",
+   "manual": true,
+   "text": "scr_str_scaled_dynamic"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBBC",
+   "manual": true,
+   "text": "scr_str_index"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBC0",
+   "manual": true,
+   "text": "scr_str_contact_normal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBC4",
+   "manual": true,
+   "text": "scr_str_shape_position"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBC8",
+   "manual": true,
+   "text": "scr_str_hittype"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBCC",
+   "manual": true,
+   "text": "scr_str_hittype_world"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBD0",
+   "manual": true,
+   "text": "scr_str_hittype_entity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBD4",
+   "manual": true,
+   "text": "scr_str_half_height"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBD8",
+   "manual": true,
+   "text": "scr_str_dogfight_disengaged"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBDC",
+   "manual": true,
+   "text": "scr_str_dogfight_blocked"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBE0",
+   "manual": true,
+   "text": "scr_str_menuresponse"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBE4",
+   "manual": true,
+   "text": "scr_str_path_set"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBE8",
+   "manual": true,
+   "text": "scr_str_face_enemy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBEC",
+   "manual": true,
+   "text": "scr_str_face_enemy_or_motion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBF0",
+   "manual": true,
+   "text": "scr_str_face_motion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBF4",
+   "manual": true,
+   "text": "scr_str_gravity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBF8",
+   "manual": true,
+   "text": "scr_str_noclip"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BBFC",
+   "manual": true,
+   "text": "scr_str_stop_soon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC00",
+   "manual": true,
+   "text": "scr_str_offhand_fired"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC04",
+   "manual": true,
+   "text": "scr_str_offhand_pullback"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC08",
+   "manual": true,
+   "text": "scr_str_special_weapon_fired"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC0C",
+   "manual": true,
+   "text": "scr_str_challengeState"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC10",
+   "manual": true,
+   "text": "scr_str_challengeProgress"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC14",
+   "manual": true,
+   "text": "scr_str_ch_prestige"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC18",
+   "manual": true,
+   "text": "scr_str_ch_prestige_10"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC1C",
+   "manual": true,
+   "text": "scr_str_weaponRank"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC20",
+   "manual": true,
+   "text": "scr_str_playerXuidLow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC24",
+   "manual": true,
+   "text": "scr_str_playerXuidHigh"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC28",
+   "manual": true,
+   "text": "scr_str_experience"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC30",
+   "manual": true,
+   "text": "scr_str_progression"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC34",
+   "manual": true,
+   "text": "scr_str_playerLevel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC38",
+   "manual": true,
+   "text": "scr_str_prestige"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC3C",
+   "manual": true,
+   "text": "scr_str_prestigeLevel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC40",
+   "manual": true,
+   "text": "scr_str_escaped"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC44",
+   "manual": true,
+   "text": "scr_str_headShots"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC48",
+   "manual": true,
+   "text": "scr_str_doorsOpened"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC50",
+   "manual": true,
+   "text": "scr_str_revives"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC54",
+   "manual": true,
+   "text": "scr_str_prestigeShopTokens"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC5C",
+   "manual": true,
+   "text": "scr_str_hostFailures"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC60",
+   "manual": true,
+   "text": "scr_str_hostQuits"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC64",
+   "manual": true,
+   "text": "scr_str_hostSuccesses"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC68",
+   "manual": true,
+   "text": "scr_str_lastPlayedTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC6C",
+   "manual": true,
+   "text": "scr_str_connectionIDChunkLow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC70",
+   "manual": true,
+   "text": "scr_str_connectionIDChunkHigh"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC74",
+   "manual": true,
+   "text": "scr_str_consoleIDChunkLow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC78",
+   "manual": true,
+   "text": "scr_str_consoleIDChunkHigh"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC7C",
+   "manual": true,
+   "text": "scr_str_srcDDLVersion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC80",
+   "manual": true,
+   "text": "scr_str_titleID"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC84",
+   "manual": true,
+   "text": "scr_str_squadMembers"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC88",
+   "manual": true,
+   "text": "scr_str_archetype"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC8C",
+   "manual": true,
+   "text": "scr_str_loadouts"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC90",
+   "manual": true,
+   "text": "scr_str_perks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BC94",
+   "manual": true,
+   "text": "scr_str_weaponSetups"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCA0",
+   "manual": true,
+   "text": "scr_str_attachment"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCA4",
+   "manual": true,
+   "text": "scr_str_meleervn"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCA8",
+   "manual": true,
+   "text": "scr_str_vrscope"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCAC",
+   "manual": true,
+   "text": "scr_str_vrlscope"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCB0",
+   "manual": true,
+   "text": "scr_str_assaultStreaks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCB4",
+   "manual": true,
+   "text": "scr_str_supportStreaks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCB8",
+   "manual": true,
+   "text": "scr_str_defenseStreaks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCBC",
+   "manual": true,
+   "text": "scr_str_specialistStreaks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCC0",
+   "manual": true,
+   "text": "scr_str_specialistBonusStreaks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCC4",
+   "manual": true,
+   "text": "scr_str_abilitiesPicked"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCCC",
+   "manual": true,
+   "text": "scr_str_helmet"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCD4",
+   "manual": true,
+   "text": "scr_str_patch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCD8",
+   "manual": true,
+   "text": "scr_str_patchbacking"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCDC",
+   "manual": true,
+   "text": "scr_str_background"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCE0",
+   "manual": true,
+   "text": "scr_str_timePlayedTotal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCE4",
+   "manual": true,
+   "text": "scr_str_bestWeaponIndex"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCE8",
+   "manual": true,
+   "text": "scr_str_kdRatio"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCEC",
+   "manual": true,
+   "text": "scr_str_currentWinStreak"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCF0",
+   "manual": true,
+   "text": "scr_str_gamesPlayed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCF4",
+   "manual": true,
+   "text": "scr_str_winLossRatio"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCF8",
+   "manual": true,
+   "text": "scr_str_currentMissionGroupInstanceId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BCFC",
+   "manual": true,
+   "text": "scr_str_attackerWeapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD00",
+   "manual": true,
+   "text": "scr_str_attackerWeaponAttachments"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD04",
+   "manual": true,
+   "text": "scr_str_attackerWeaponAltmode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD08",
+   "manual": true,
+   "text": "scr_str_victimCurrentWeapon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD0C",
+   "manual": true,
+   "text": "scr_str_victimCurrentWeaponAttachments"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD10",
+   "manual": true,
+   "text": "scr_str_victimCurrentWeaponAltmode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD14",
+   "manual": true,
+   "text": "scr_str_attackerWasADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD18",
+   "manual": true,
+   "text": "scr_str_victimWasADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD1C",
+   "manual": true,
+   "text": "scr_str_attackerWasInVictimFOV"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD20",
+   "manual": true,
+   "text": "scr_str_victimWasInAttackerFOV"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD24",
+   "manual": true,
+   "text": "scr_str_attackerCurrentLifeIndex"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD28",
+   "manual": true,
+   "text": "scr_str_attackerAngles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD2C",
+   "manual": true,
+   "text": "scr_str_victimMotionState"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD30",
+   "manual": true,
+   "text": "scr_str_attackerMotionState"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD34",
+   "manual": true,
+   "text": "scr_str_motionState"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD38",
+   "manual": true,
+   "text": "scr_str_codeClientNum"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD3C",
+   "manual": true,
+   "text": "scr_str_playerBreadcrumbs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD40",
+   "manual": true,
+   "text": "scr_str_breadcrumbData"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD44",
+   "manual": true,
+   "text": "scr_str_lifeIndexYawADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD48",
+   "manual": true,
+   "text": "scr_str_primaryWeaponSetup"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD4C",
+   "manual": true,
+   "text": "scr_str_secondaryWeaponSetup"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD50",
+   "manual": true,
+   "text": "scr_str_powerSetups"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD54",
+   "manual": true,
+   "text": "scr_str_power"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD58",
+   "manual": true,
+   "text": "scr_str_loadoutPerks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD5C",
+   "manual": true,
+   "text": "scr_str_extraPerks"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD60",
+   "manual": true,
+   "text": "scr_str_super"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD64",
+   "manual": true,
+   "text": "scr_str_trait"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD68",
+   "manual": true,
+   "text": "scr_str_codESportsRules"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD6C",
+   "manual": true,
+   "text": "scr_str_playlistVersion"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD70",
+   "manual": true,
+   "text": "scr_str_playlistID"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD74",
+   "manual": true,
+   "text": "scr_str_playlistName"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD78",
+   "manual": true,
+   "text": "scr_str_alienPlayerStats"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD7C",
+   "manual": true,
+   "text": "scr_str_weeklyChallengeId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD80",
+   "manual": true,
+   "text": "scr_str_dailyChallengeId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD84",
+   "manual": true,
+   "text": "scr_str_selector"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD88",
+   "manual": true,
+   "text": "scr_str_sequence"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD8C",
+   "manual": true,
+   "text": "scr_str_active_selector"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD90",
+   "manual": true,
+   "text": "scr_str_active_sequence"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD94",
+   "manual": true,
+   "text": "scr_str_parallel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD98",
+   "manual": true,
+   "text": "scr_str_action"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BD9C",
+   "manual": true,
+   "text": "scr_str_negate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDA0",
+   "manual": true,
+   "text": "scr_str_suppressionmeter"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDA4",
+   "manual": true,
+   "text": "scr_str_fixednode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDA8",
+   "manual": true,
+   "text": "scr_str_fixednodesaferadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDAC",
+   "manual": true,
+   "text": "scr_str_keepclaimednode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDB0",
+   "manual": true,
+   "text": "scr_str_keepclaimednodeifvalid"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDB4",
+   "manual": true,
+   "text": "scr_str_doingambush"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDB8",
+   "manual": true,
+   "text": "scr_str_combatmode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDBC",
+   "manual": true,
+   "text": "scr_str_ragdoll_constraint"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDC0",
+   "manual": true,
+   "text": "scr_str_rating"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDC4",
+   "manual": true,
+   "text": "scr_str_tag_reticle_attach"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDC8",
+   "manual": true,
+   "text": "scr_str_tag_reticle_attach2"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BDCC",
+   "manual": true,
+   "text": "scr_str_tag_ammo_display"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BF4C",
+   "manual": true,
+   "text": "scr_str_favoriteenemy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BF70",
+   "manual": true,
+   "text": "scr_str_providecoveringfire"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BF9C",
+   "manual": true,
+   "text": "scr_str_goalradius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFA0",
+   "manual": true,
+   "text": "scr_str_goalheight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFA4",
+   "manual": true,
+   "text": "scr_str_goalpos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFA8",
+   "manual": true,
+   "text": "scr_str_btgoalradius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFAC",
+   "manual": true,
+   "text": "scr_str_btgoalheight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFB0",
+   "manual": true,
+   "text": "scr_str_nodeoffsetpos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFC4",
+   "manual": true,
+   "text": "scr_str_lastenemysightpos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFE4",
+   "manual": true,
+   "text": "scr_str_dangerreactduration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5BFFC",
+   "manual": true,
+   "text": "scr_str_damageshield"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C000",
+   "manual": true,
+   "text": "scr_str_nogrenadereturnthrow"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C004",
+   "manual": true,
+   "text": "scr_str_noattackeraccuracymod"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C008",
+   "manual": true,
+   "text": "scr_str_frontshieldanglecos"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C020",
+   "manual": true,
+   "text": "scr_str_exposedduration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C030",
+   "manual": true,
+   "text": "scr_str_engagemindist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C034",
+   "manual": true,
+   "text": "scr_str_engageminfalloffdist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C038",
+   "manual": true,
+   "text": "scr_str_engagemaxdist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C03C",
+   "manual": true,
+   "text": "scr_str_engagemaxfalloffdist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C040",
+   "manual": true,
+   "text": "scr_str_finalaccuracy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C0F4",
+   "manual": true,
+   "text": "scr_str_coversearchinterval"
   },
   {
    "module": "iw7_ship.exe",
@@ -20249,6 +25751,84 @@
    "address": "0x5D5C49C",
    "manual": true,
    "text": "scr_str_attacker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C530",
+   "manual": true,
+   "text": "scr_str_doubleJumpBegin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C534",
+   "manual": true,
+   "text": "scr_str_doubleJumpEnd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C538",
+   "manual": true,
+   "text": "scr_str_doubleJumpBoostBegin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C53C",
+   "manual": true,
+   "text": "scr_str_doubleJumpBoostEnd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C540",
+   "manual": true,
+   "text": "scr_str_dodgeBegin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C544",
+   "manual": true,
+   "text": "scr_str_dodgeEnd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C548",
+   "manual": true,
+   "text": "scr_str_groundPoundBegin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C54C",
+   "manual": true,
+   "text": "scr_str_groundPoundLand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C554",
+   "manual": true,
+   "text": "scr_str_bullChargeBegin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C558",
+   "manual": true,
+   "text": "scr_str_bullChargeEnd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C55C",
+   "manual": true,
+   "text": "scr_str_collided"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C560",
+   "manual": true,
+   "text": "scr_str_collision"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C564",
+   "manual": true,
+   "text": "scr_str_impulse"
   },
   {
    "module": "iw7_ship.exe",
