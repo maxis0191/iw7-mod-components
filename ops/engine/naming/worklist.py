@@ -14,6 +14,7 @@ def main():
     p.add_argument("--min-size", type=int, default=60)
     p.add_argument("--mode", choices=["strings", "callers"], default="strings")
     p.add_argument("--prefix", default="b")
+    p.add_argument("--keep-noise", action="store_true")
     p.add_argument("--max-addr", type=lambda x: int(x, 16), default=0x14B2B4000)
     p.add_argument("--min-addr", type=lambda x: int(x, 16), default=0)
     p.add_argument("--start", type=int, default=1)
@@ -42,13 +43,25 @@ def main():
             "select f.addr, f.size, coalesce(n.n,0) from functions f join sref s on s.f=f.addr left join ncall n on n.f=f.addr "
             "where f.name like 'FUN_%' and f.size>=? and f.addr<? order by coalesce(n.n,0) desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
     else:
-        c.execute("create temp table gcall as select k.dst f, count(distinct k.src_func) n from calls k join functions s on s.addr=k.src_func "
-                  "where s.name glob 'G_*' or s.name glob 'SV_*' or s.name glob 'Scr_*' or s.name glob 'GScr_*' or s.name glob 'PlayerCmd_*' or s.name glob 'BG_*' or s.name glob 'CG_*' group by k.dst")
+        gp = ("G_", "SV_", "Scr_", "BG_", "CG_", "Player_", "Weapon_", "Agent_", "Bot_", "Ent_", "Vehicle_", "Anim_", "Nav_", "AI_", "Turret_", "Target_", "Game_")
+        c.execute("create temp table gsrc(f integer primary key)")
+        c.executemany("insert or ignore into gsrc values (?)", [(r[0],) for r in c.execute(
+            "select addr from functions where name glob 'G_*' or name glob 'SV_*' or name glob 'Scr_*' or name glob 'GScr_*' or name glob 'PlayerCmd_*' or name glob 'BG_*' or name glob 'CG_*'")])
+        if os.path.exists(a.knowledge):
+            c.executemany("insert or ignore into gsrc values (?)", [(int(e["address"], 16),) for e in json.load(open(a.knowledge, encoding="utf-8"))["names"] if e["name"].startswith(gp)])
+        c.execute("create temp table gcall as select k.dst f, count(distinct k.src_func) n from calls k join gsrc s on s.f=k.src_func group by k.dst")
         rows = c.execute(
             "select f.addr, f.size, g.n from functions f join gcall g on g.f=f.addr "
             "where f.name like 'FUN_%' and f.size>=? and f.addr<? and f.addr not in (select f from sref where f is not null) order by g.n desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
     rows = [r for r in rows if r[0] not in done and a.min_addr <= r[0] < a.max_addr][a.skip:a.skip + a.limit]
     os.makedirs(a.out, exist_ok=True)
+    if a.mode == "strings" and not a.keep_noise:
+        import re
+        noise = re.compile(r"^(hk|bfx|tt|havok|_hk)", re.I)
+        def quiet(addr):
+            ss = [t for (t,) in c.execute("select distinct s.text from refs r join strings s on s.addr=r.dst where r.src_func=? and length(s.text)>=8 and s.text glob '*[a-z]*'", (addr,))]
+            return bool(ss) and all(noise.match(t) for t in ss)
+        rows = [r for r in rows if not quiet(r[0])]
     for bi in range(0, len(rows), a.batch):
         items = []
         for addr, size, ncallers in rows[bi:bi + a.batch]:

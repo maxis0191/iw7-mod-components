@@ -18,6 +18,1582 @@
    "evidence": "Loads nvapi64.dll or nvpowerapi.dll and binds its interface, freeing the module on failure. | string 1415714B8; string 141571498"
   },
   {
+   "address": "140005AB0",
+   "name": "Phys_RegisterHavokPhysicsAsset",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsAsset type with the asset database, passing its size and property list. | string 1414A2638"
+  },
+  {
+   "address": "140005B10",
+   "name": "Phys_RegisterHavokPhysicsBodyQualityList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsBodyQualityList type with the asset database, with its bodyQualitys property list. | string 1414A2868"
+  },
+  {
+   "address": "140005B70",
+   "name": "Phys_RegisterHavokPhysicsMaterialList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsMaterialList type with the asset database, with its materials property list. | string 1414A2A68"
+  },
+  {
+   "address": "140005BD0",
+   "name": "Phys_RegisterHavokPhysicsMotionPropertiesList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsMotionPropertiesList type with the asset database, with its motionProperties list. | string 1414A2CB8"
+  },
+  {
+   "address": "140005C30",
+   "name": "Phys_RegisterHavokPhysicsShapeList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsShapeList type with the asset database, with its shapes property list. | string 1414A31B8"
+  },
+  {
+   "address": "140005CA0",
+   "name": "Phys_RegisterHavokPhysicsShapeListShapeTagData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsShapeListShapeTagData type with the asset database, with its collisionFilterInfo field. | string 1414A30C8"
+  },
+  {
+   "address": "140005D00",
+   "name": "Phys_RegisterHavokPhysicsVehicleInstance",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsVehicleInstance type with the asset database, with its vehicleId field. | string 1414A34C0"
+  },
+  {
+   "address": "140005D70",
+   "name": "Phys_InitHavokPhysicsVehicleInstanceClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpVehicleInstance type: its name, debug name and function pointers. | string 1414A34C0; string 1414A34E0"
+  },
+  {
+   "address": "140005E20",
+   "name": "Phys_RegisterHavokPhysicsVehiclePathConstraintDataAtoms",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsVehiclePathConstraintDataAtoms type with the asset database, with its transforms list. | string 1414A3540"
+  },
+  {
+   "address": "140005E80",
+   "name": "Phys_RegisterHavokPhysicsVehiclePathConstraintData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsVehiclePathConstraintData type with the asset database, with its atoms list. | string 1414A35A8"
+  },
+  {
+   "address": "140005EF0",
+   "name": "Phys_InitHavokPhysicsVehiclePathConstraintDataClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the path constraint data type: its name, debug name and function pointers. | string 1414A35A8; string 1414A35D0"
+  },
+  {
+   "address": "140005F80",
+   "name": "Phys_RegisterHavokPhysicsXModelLOD",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the HavokPhysicsXModelLOD type with the asset database, with its shapes list. | string 1414A3888"
+  },
+  {
+   "address": "140005FE0",
+   "name": "Phys_RegisterHavokPhysicsXModelLODXModelCollisionTagData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the XModelCollisionTagData type under HavokPhysicsXModelLOD, with its surfaceFlags list. | string 1414A3818"
+  },
+  {
+   "address": "14001BB60",
+   "name": "Bfx_InitBoolSettingEnableHtimers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the enable_htimers bfx BoolSetting and registers its atexit destructor. | string 141572E50; callee atexit"
+  },
+  {
+   "address": "14001BBC0",
+   "name": "Bfx_InitBoolSettingEnableDrawingEvenWithNoSimulate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the enable_drawing_even_with_no_simulate bfx BoolSetting and registers its atexit destructor. | string 141573030; callee atexit"
+  },
+  {
+   "address": "14001BC20",
+   "name": "Bfx_InitBoolSettingWarnOnReplayDivergence",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the warn_on_replay_divergence bfx BoolSetting and registers its atexit destructor. | string 141573010; callee atexit"
+  },
+  {
+   "address": "14001BCF0",
+   "name": "Bfx_InitBoolSettingDrawPolylinePathsInReplay",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the draw_polyline_paths_in_replay bfx BoolSetting and registers its atexit destructor. | string 1415730C0; callee atexit"
+  },
+  {
+   "address": "14001BF60",
+   "name": "Bfx_InitBoolSettingAreaObstacleLists",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the area_obstacle_lists bfx BoolSetting and registers its atexit destructor. | string 1415733E0; callee atexit"
+  },
+  {
+   "address": "14001BFC0",
+   "name": "Bfx_InitBoolSettingAreaPtrs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the area_ptrs bfx BoolSetting and registers its atexit destructor. | string 1415733F8; callee atexit"
+  },
+  {
+   "address": "14001C020",
+   "name": "Bfx_InitBoolSettingPlannerRefcount",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the planner_refcount bfx BoolSetting and registers its atexit destructor. | string 1415733C8; callee atexit"
+  },
+  {
+   "address": "14001C080",
+   "name": "Bfx_InitBoolSettingIslandGraph",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the island_graph bfx BoolSetting and registers its atexit destructor. | string 141573408; callee atexit"
+  },
+  {
+   "address": "14001C0E0",
+   "name": "Bfx_InitBoolSettingIslandStats",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the island_stats bfx BoolSetting and registers its atexit destructor. | string 141573418; callee atexit"
+  },
+  {
+   "address": "14001C140",
+   "name": "Bfx_InitBoolSettingPlannerIslands",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the planner_islands bfx BoolSetting and registers its atexit destructor. | string 1415733B8; callee atexit"
+  },
+  {
+   "address": "14001C260",
+   "name": "Bfx_InitBoolSettingDrawCollisionRejected",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the draw_collision_rejected bfx BoolSetting and registers its atexit destructor. | string 141573458; callee atexit"
+  },
+  {
+   "address": "14001C2C0",
+   "name": "Bfx_InitBoolSettingDrawDetourRatioRejected",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that sets up the draw_detour_ratio_rejected bfx BoolSetting and registers its atexit destructor. | string 141573470; callee atexit"
+  },
+  {
+   "address": "14001C320",
+   "name": "Bfx_ConstructBoolSetting_PrintLinkAutogenTiming",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named print_link_autogen_timing, destructor at exit. | string 141573490; callee atexit"
+  },
+  {
+   "address": "14001C380",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDisplayPathRebuildWarnings",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_display_path_rebuild_warnings. | string 141573598; callee atexit"
+  },
+  {
+   "address": "14001C3E0",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDrawAreas",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_draw_areas. | string 1415735C8; callee atexit"
+  },
+  {
+   "address": "14001C440",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDrawCorners",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_draw_corners. | string 141573658; callee atexit"
+  },
+  {
+   "address": "14001C4A0",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDrawGlobalAreaExits",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_draw_global_area_exits. | string 1415735E0; callee atexit"
+  },
+  {
+   "address": "14001C500",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDrawInteriorVertices",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_draw_interior_vertices. | string 141573630; callee atexit"
+  },
+  {
+   "address": "14001C560",
+   "name": "Bfx_ConstructBoolSetting_SmartPathDrawUnwrappedAreaExits",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named smart_path_draw_unwrapped_area_exits. | string 141573608; callee atexit"
+  },
+  {
+   "address": "14001C730",
+   "name": "Bfx_ConstructBoolSetting_PlannerVolumeIslands",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named planner_volume_islands. | string 1415737F0; callee atexit"
+  },
+  {
+   "address": "14001C7B0",
+   "name": "Bfx_ConstructBoolSetting_DrawRepulsorIds",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_repulsor_ids. | string 141573900; callee atexit"
+  },
+  {
+   "address": "14001C810",
+   "name": "Bfx_ConstructBoolSetting_DrawRepulsorNbody",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_repulsor_nbody. | string 1415738E8; callee atexit"
+  },
+  {
+   "address": "14001C890",
+   "name": "Bfx_ConstructBoolSetting_DrawNavigatorCorners",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_navigator_corners. | string 1415739F0; callee atexit"
+  },
+  {
+   "address": "14001C8F0",
+   "name": "Bfx_ConstructBoolSetting_DrawNavigatorFreeWedges",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_navigator_free_wedges. | string 1415739D0; callee atexit"
+  },
+  {
+   "address": "14001C950",
+   "name": "Bfx_ConstructBoolSetting_DrawNavigatorIds",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_navigator_ids. | string 141573A08; callee atexit"
+  },
+  {
+   "address": "14001C9B0",
+   "name": "Bfx_ConstructBoolSetting_DrawNavigatorTrails",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static init of a bfx BoolSetting named draw_navigator_trails. | string 141573A20; callee atexit"
+  },
+  {
+   "address": "14001CA80",
+   "name": "Hk_CompleteClassDesc_hkBaseObject",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the hkBaseObject class descriptor fields (names, function pointers, size 0x10). | string 1415743C8"
+  },
+  {
+   "address": "14001CBE0",
+   "name": "Hk_InitClassDesc_hkBitField",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkBitField class descriptor with its name and parent layout. | string 1415745C0"
+  },
+  {
+   "address": "14001CC40",
+   "name": "Hk_InitClassDesc_hkBitFieldStorage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkBitFieldStorage class descriptor instance. | string 141574740"
+  },
+  {
+   "address": "14001CCA0",
+   "name": "Hk_InitClassDesc_hkOffsetBitField",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkOffsetBitField class descriptor. | string 1415747C8"
+  },
+  {
+   "address": "14001CD00",
+   "name": "Hk_InitClassDesc_hkOffsetBitFieldStorage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkOffsetBitFieldStorage class descriptor instance. | string 141574800"
+  },
+  {
+   "address": "14001CD60",
+   "name": "Hk_InitClassDesc_hkLocalFrame",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkLocalFrame class descriptor, size 0x10. | string 141574A78"
+  },
+  {
+   "address": "14001CDC0",
+   "name": "Hk_InitClassDesc_hkLocalFrameGroup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkLocalFrameGroup class descriptor, size 0x18. | string 141574A88"
+  },
+  {
+   "address": "14001CE30",
+   "name": "Hk_CompleteClassDesc_hkLocalFrameGroup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the hkLocalFrameGroup descriptor fields after registration (names, function pointers, size 0x18). | string 141574A88"
+  },
+  {
+   "address": "14001CE90",
+   "name": "Hk_InitClassDesc_hkSimpleLocalFrame",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers hkSimpleLocalFrame as a subclass of hkLocalFrame, size 0x80. | string 141574AB8"
+  },
+  {
+   "address": "14001CF00",
+   "name": "Phys_InitHkSimpleLocalFrameInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the static type record of hkSimpleLocalFrame: name pair, two callbacks and size 0x80. | string 141574AB8"
+  },
+  {
+   "address": "14001CF60",
+   "name": "Phys_DefineHkRefCountedPropertiesClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkRefCountedProperties class descriptor with its reference-count and entries members. | string 141574C78"
+  },
+  {
+   "address": "14001CFD0",
+   "name": "Phys_DefineHkRefCountedPropertiesEntryClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkRefCountedPropertiesEntry class descriptor, size 0x10, with one object member. | string 141574C38"
+  },
+  {
+   "address": "14001D030",
+   "name": "Phys_DefineHkAabb16Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkAabb16 class descriptor, size 0x10, with four members. | string 141574D50"
+  },
+  {
+   "address": "14001D0F0",
+   "name": "Phys_DefineHkBaseObjectClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the root hkBaseObject class descriptor, size 8, with no parent. | string 1415743C8"
+  },
+  {
+   "address": "14001D150",
+   "name": "Phys_DefineHkReferencedObjectClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines hkReferencedObject as a child of hkBaseObject, size 0x10, with a memSizeAndRefCount member. | string 141574DC8"
+  },
+  {
+   "address": "14001D1C0",
+   "name": "Phys_InitHkReferencedObjectInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the static type record of hkReferencedObject: name pair, two callbacks and size 0x10. | string 141574DC8"
+  },
+  {
+   "address": "14001D280",
+   "name": "Phys_DefineHkAabbUint32Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkAabbUint32 class descriptor, size 0x20, with six members. | string 141575090"
+  },
+  {
+   "address": "14001D2E0",
+   "name": "Phys_DefineHkUFloat8Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkUFloat8 class descriptor, size 1, with a value member. | string 1415750D8"
+  },
+  {
+   "address": "14001D370",
+   "name": "Phys_DefineHkClassMemberClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkClassMember class descriptor, size 0x28, with three members. | string 141575848"
+  },
+  {
+   "address": "14001D3E0",
+   "name": "Phys_DefineHkGeometryClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkGeometry class descriptor, size 0x30, as a child of hkReferencedObject. | string 141575A40"
+  },
+  {
+   "address": "14001D450",
+   "name": "Phys_DefineHkGeometryTriangleClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkGeometryTriangle class descriptor, size 0x10, with four members. | string 141575A10"
+  },
+  {
+   "address": "14001D4B0",
+   "name": "Phys_InitHkGeometryInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the static type record of hkGeometry: name pair, two callbacks and size 0x30. | string 141575A40"
+  },
+  {
+   "address": "14001D510",
+   "name": "Phys_DefineHkStringObjectClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkStringObject class descriptor, size 0x18, as a child of hkReferencedObject. | string 141575AB0"
+  },
+  {
+   "address": "14001D580",
+   "name": "Phys_InitHkStringObjectInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the static type record of hkStringObject: name pair, two callbacks and size 0x18. | string 141575AB0"
+  },
+  {
+   "address": "14001D650",
+   "name": "Phys_DefineHkUuidObjectClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkUuidObject class descriptor, size 0x20, as a child of hkReferencedObject. | string 141575B38"
+  },
+  {
+   "address": "14001D6C0",
+   "name": "Phys_InitHkUuidObjectInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the static type record of hkUuidObject: name pair, two callbacks and size 0x20. | string 141575B38"
+  },
+  {
+   "address": "14001D780",
+   "name": "Phys_DefineHkAabbHalfClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkAabbHalf class descriptor, size 0x10, with one member and a flag. | string 141575CF8"
+  },
+  {
+   "address": "14001D7F0",
+   "name": "Phys_DefineHkArrayTypeAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkArrayTypeAttribute reflection attribute class, size 1, with an ArrayType member. | string 1415763A8"
+  },
+  {
+   "address": "14001D870",
+   "name": "Phys_DefineHkAttributeHideCriteriaClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkAttributeHideCriteria reflection attribute class, size 1, with a Types member. | string 1415763D8"
+  },
+  {
+   "address": "14001D8D0",
+   "name": "Phys_DefineHkDataObjectTypeAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkDataObjectTypeAttribute reflection attribute class, size 8, with a typeName member. | string 141576410"
+  },
+  {
+   "address": "14001D930",
+   "name": "Phys_DefineHkDescriptionAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkDescriptionAttribute reflection attribute class, size 8, with one string member. | string 141576450"
+  },
+  {
+   "address": "14001D990",
+   "name": "Phys_DefineHkDocumentationAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkDocumentationAttribute reflection attribute class, size 8, with a docs-section member. | string 141576480"
+  },
+  {
+   "address": "14001DA00",
+   "name": "Phys_DefineHkGizmoAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Defines the hkGizmoAttribute reflection attribute class, size 0x18, with a GizmoType and a visible member. | string 1415764C0"
+  },
+  {
+   "address": "14001DA80",
+   "name": "Phys_InitHkLinkAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkLinkAttribute. | string 1415764F0"
+  },
+  {
+   "address": "14001DB00",
+   "name": "Phys_InitHkModelerNodeTypeAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkModelerNodeTypeAttribute. | string 141576518"
+  },
+  {
+   "address": "14001DB80",
+   "name": "Phys_InitHkPostFinishAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkPostFinishAttribute. | string 141576558"
+  },
+  {
+   "address": "14001DBE0",
+   "name": "Phys_InitHkRangeInt32AttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkRangeInt32Attribute. | string 141576588"
+  },
+  {
+   "address": "14001DC40",
+   "name": "Phys_InitHkRangeRealAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkRangeRealAttribute. | string 1415765B8"
+  },
+  {
+   "address": "14001DCA0",
+   "name": "Phys_InitHkScriptableAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkScriptableAttribute. | string 1415765E8"
+  },
+  {
+   "address": "14001DD00",
+   "name": "Phys_InitHkSemanticsAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkSemanticsAttribute. | string 141576618"
+  },
+  {
+   "address": "14001DD80",
+   "name": "Phys_InitHkUiAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkUiAttribute. | string 141576690"
+  },
+  {
+   "address": "14001DE90",
+   "name": "Phys_InitHkClassEnumClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkClassEnum. | string 1415768B8"
+  },
+  {
+   "address": "14001DF00",
+   "name": "Phys_InitHkClassEnumItemClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkClassEnumItem. | string 141576890"
+  },
+  {
+   "address": "14001DF60",
+   "name": "Phys_InitHkContactPointClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkContactPoint. | string 141576948"
+  },
+  {
+   "address": "14001DFC0",
+   "name": "Phys_InitHkContactPointMaterialClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkContactPointMaterial. | string 141576B58"
+  },
+  {
+   "address": "14001E040",
+   "name": "Phys_InitHkCustomAttributesAttributeClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkCustomAttributesAttribute. | string 141576C10"
+  },
+  {
+   "address": "14001E0A0",
+   "name": "Phys_InitHkCustomAttributesClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkCustomAttributes. | string 141576C50"
+  },
+  {
+   "address": "14001E100",
+   "name": "Phys_InitHkFloat16Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkFloat16. | string 141576D80"
+  },
+  {
+   "address": "14001E160",
+   "name": "Phys_InitHkFloat16TransformClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkFloat16Transform. | string 141576DD8"
+  },
+  {
+   "address": "14001E1C0",
+   "name": "Phys_InitHkFourTransposedPointsfClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkFourTransposedPointsf. | string 141576F40"
+  },
+  {
+   "address": "14001E220",
+   "name": "Phys_InitHkIntRealPairClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkIntRealPair. | string 1415770D0"
+  },
+  {
+   "address": "14001E280",
+   "name": "Phys_InitHkSetIntFloatPairClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSetIntFloatPair set type. | string 1415770F0"
+  },
+  {
+   "address": "14001E2E0",
+   "name": "Phys_InitHkSetUint32Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSetUint32 set type. | string 141577120"
+  },
+  {
+   "address": "14001E340",
+   "name": "Phys_InitHkSetUint64Class",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSetUint64 set type. | string 141577140"
+  },
+  {
+   "address": "14001E3A0",
+   "name": "Phys_InitHkSetIntRealPairClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSet of hkIntRealPair template instance. | string 141577160"
+  },
+  {
+   "address": "14001E400",
+   "name": "Phys_InitHkSetUnsignedIntClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSet of unsigned int template instance. | string 141577210"
+  },
+  {
+   "address": "14001E460",
+   "name": "Phys_InitHkSetUnsignedLongLongClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for the hkSet of unsigned long long template instance. | string 1415772B0"
+  },
+  {
+   "address": "14001E4C0",
+   "name": "Phys_InitHkMotionStateClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok class descriptor for hkMotionState. | string 141577598"
+  },
+  {
+   "address": "14001E530",
+   "name": "Hk_InitClassDesc_hkMultiThreadCheck",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkMultiThreadCheck class descriptor with its name, size and member table. | string 1415777C0"
+  },
+  {
+   "address": "14001E5A0",
+   "name": "Hk_InitClassDesc_hkPackedVector3",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkPackedVector3 class descriptor with its name, size and member table. | string 141577848"
+  },
+  {
+   "address": "14001E600",
+   "name": "Hk_InitClassDesc_hkPackedVector8_3",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkPackedVector8_3 class descriptor with its name, size and member table. | string 141577870"
+  },
+  {
+   "address": "14001E660",
+   "name": "Hk_InitClassDesc_hkQTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkQTransform class descriptor with its parent, size and member table. | string 1415778A0"
+  },
+  {
+   "address": "14001E6C0",
+   "name": "Hk_InitClassDesc_hkQTransformf",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkQTransformf class descriptor with its name, size and member table. | string 141577920"
+  },
+  {
+   "address": "14001E720",
+   "name": "Hk_InitClassDesc_hkSimpleProperty",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkSimpleProperty class descriptor with its name, size and member table. | string 1415779F8"
+  },
+  {
+   "address": "14001E790",
+   "name": "Hk_InitClassDesc_hkSimplePropertyValue",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkSimplePropertyValue class descriptor with its name, size and member table. | string 141577A28"
+  },
+  {
+   "address": "14001E800",
+   "name": "Hk_InitClassDesc_hkSphere",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkSphere class descriptor with its name, size and member table. | string 141577A88"
+  },
+  {
+   "address": "14001E860",
+   "name": "Hk_InitClassDesc_hkSweptTransformf",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkSweptTransformf class descriptor with its name, size and member table. | string 141577BD0"
+  },
+  {
+   "address": "14001E8C0",
+   "name": "Hk_InitClassDesc_hkTraceStreamTitle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkTraceStreamTitle class descriptor with its name, size and member table. | string 141577C28"
+  },
+  {
+   "address": "14001E930",
+   "name": "Hk_InitClassDesc_hkOstream",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkOstream class descriptor with its name, size and member table. | string 141577DB8"
+  },
+  {
+   "address": "14001EAD0",
+   "name": "Hk_InitClassDesc_hkArrayStreamWriter",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkArrayStreamWriter class descriptor with its name and size. | string 1415793A8"
+  },
+  {
+   "address": "14001EB30",
+   "name": "Hk_InitClassDesc_hkBufferedStreamWriter",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkBufferedStreamWriter class descriptor with its name and size. | string 141579420"
+  },
+  {
+   "address": "14001EBE0",
+   "name": "Hk_InitClassDesc_hkMemoryResourceContainer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkMemoryResourceContainer class descriptor with its parent, size and member table. | string 14157A8C8"
+  },
+  {
+   "address": "14001EC50",
+   "name": "Hk_InitResourceInfo_hkMemoryResourceContainer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the hkMemoryResourceContainer resource-type record: name, negated name, two callbacks and size. | string 14157A8C8; string 14157A8E8"
+  },
+  {
+   "address": "14001ECB0",
+   "name": "Hk_InitClassDesc_hkMemoryResourceHandle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkMemoryResourceHandle class descriptor with its parent, size and member table. | string 14157A958"
+  },
+  {
+   "address": "14001ED20",
+   "name": "Hk_InitClassDesc_hkMemoryResourceHandleExternalLink",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkMemoryResourceHandleExternalLink class descriptor with its size and member table. | string 14157A908"
+  },
+  {
+   "address": "14001ED90",
+   "name": "Hk_InitResourceInfo_hkMemoryResourceHandle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the hkMemoryResourceHandle resource-type record: name, negated name, two callbacks and size. | string 14157A958; string 14157A970"
+  },
+  {
+   "address": "14001EDF0",
+   "name": "Hk_InitClassDesc_hkResourceBase",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkResourceBase class descriptor with its parent, size and member table. | string 14157A988"
+  },
+  {
+   "address": "14001EE50",
+   "name": "Hk_InitClassDesc_hkResourceContainer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkResourceContainer class descriptor with its parent and size. | string 14157A998"
+  },
+  {
+   "address": "14001EEB0",
+   "name": "Hk_InitClassDesc_hkResourceHandle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkResourceHandle class descriptor with its parent and size. | string 14157A9B0"
+  },
+  {
+   "address": "14001EF10",
+   "name": "Hk_InitClassDesc_hkPackfileHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkPackfileHeader class descriptor with its size and member table. | string 14157ACC8"
+  },
+  {
+   "address": "14001EF80",
+   "name": "Hk_InitClassDesc_hkPackfileSectionHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkPackfileSectionHeader class descriptor with its size and member table. | string 14157AF40"
+  },
+  {
+   "address": "14001EFF0",
+   "name": "Hk_InitClassDesc_hkRootLevelContainer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkRootLevelContainer class descriptor with its size and member table. | string 14157B090"
+  },
+  {
+   "address": "14001F050",
+   "name": "Hk_InitClassDesc_hkRootLevelContainerNamedVariant",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hkRootLevelContainerNamedVariant class descriptor with its size and member table. | string 14157B040"
+  },
+  {
+   "address": "14001FDE0",
+   "name": "Phys_SetHkcdSimdTreeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdSimdTree: name, bang name, two callbacks and size. | string 14157E3F8"
+  },
+  {
+   "address": "140020C70",
+   "name": "Phys_SetHkcdDynamicAabbTreeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdDynamicAabbTree: name, bang name, two callbacks and size. | string 141580180"
+  },
+  {
+   "address": "140020D40",
+   "name": "Phys_SetHkcdStaticAabbTreeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdStaticAabbTree: name, bang name, two callbacks and size. | string 141580200"
+  },
+  {
+   "address": "140021020",
+   "name": "Phys_SetHkcdPlanarCsgOperandTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarCsgOperand: name, bang name, two callbacks and size. | string 141581EF8"
+  },
+  {
+   "address": "1400210F0",
+   "name": "Phys_SetHkcdPlanarEntityTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarEntity: name, bang name, two callbacks and size. | string 1415820E0"
+  },
+  {
+   "address": "1400211C0",
+   "name": "Phys_SetHkcdPlanarGeometryTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarGeometry: name, bang name, two callbacks and size. | string 1415822E0"
+  },
+  {
+   "address": "140021290",
+   "name": "Phys_SetHkcdPlanarGeometryPlanesCollectionTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarGeometryPlanesCollection: name, callbacks, size. | string 141582630"
+  },
+  {
+   "address": "1400213C0",
+   "name": "Phys_SetHkcdPlanarGeometryPolygonCollectionTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarGeometryPolygonCollection: name, callbacks, size. | string 141582850"
+  },
+  {
+   "address": "140021490",
+   "name": "Phys_SetHkcdPlanarGeometryPrimitivesCollection28TypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarGeometryPrimitivesCollection28: name, callbacks, size. | string 141582AA8"
+  },
+  {
+   "address": "140021640",
+   "name": "Phys_SetHkcdPlanarSolidNodeStorageTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarSolidNodeStorage: name, bang name, callbacks, size. | string 141583138"
+  },
+  {
+   "address": "1400216A0",
+   "name": "Phys_SetHkcdPlanarSolidTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdPlanarSolid: name, bang name, two callbacks and size. | string 1415831A8"
+  },
+  {
+   "address": "1400218B0",
+   "name": "Phys_SetHkcdShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkcdShape: name, bang name, two callbacks and size. | string 141583860"
+  },
+  {
+   "address": "140021FE0",
+   "name": "Phys_SetHkStorageSkinnedMeshShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkStorageSkinnedMeshShape: name, bang name, two callbacks and size. | string 1415861C8"
+  },
+  {
+   "address": "1400220B0",
+   "name": "Phys_SetHkIndexedTransformSetTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkIndexedTransformSet: name, bang name, two callbacks and size. | string 141586398"
+  },
+  {
+   "address": "1400221E0",
+   "name": "Phys_SetHkMemoryMeshBodyTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMemoryMeshBody: name, bang name, two callbacks and size. | string 1415864E8"
+  },
+  {
+   "address": "1400222B0",
+   "name": "Phys_SetHkMemoryMeshMaterialTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMemoryMeshMaterial: name, bang name, two callbacks and size. | string 141586718"
+  },
+  {
+   "address": "1400223E0",
+   "name": "Phys_SetHkMemoryMeshShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMemoryMeshShape: name, bang name, two callbacks and size. | string 141586868"
+  },
+  {
+   "address": "140022500",
+   "name": "Phys_SetHkMemoryMeshTextureTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMemoryMeshTexture: name, bang name, two callbacks and size. | string 1415869A0"
+  },
+  {
+   "address": "1400225D0",
+   "name": "Phys_SetHkMemoryMeshVertexBufferTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMemoryMeshVertexBuffer: name, bang name, two callbacks and size. | string 141586B58"
+  },
+  {
+   "address": "140022760",
+   "name": "Phys_SetHkMultipleVertexBufferTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkMultipleVertexBuffer: name, bang name, two callbacks and size. | string 141587180"
+  },
+  {
+   "address": "140022890",
+   "name": "Phys_SetHkSkinBindingTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkSkinBinding: name, bang name, two callbacks and size. | string 141587258"
+  },
+  {
+   "address": "140022960",
+   "name": "Phys_SetHkSkinnedRefMeshShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hkSkinnedRefMeshShape: name, bang name, two callbacks and size. | string 141587358"
+  },
+  {
+   "address": "140022B00",
+   "name": "Phys_SetHknpCompoundShapeInternalsKeyMaskTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hknpCompoundShapeInternalsKeyMask: name, bang name, callbacks, size. | string 141588BF0"
+  },
+  {
+   "address": "140022BD0",
+   "name": "Phys_SetHknpDynamicCompoundShapeDataTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hknpDynamicCompoundShapeData: name, bang name, callbacks, size. | string 141588C50"
+  },
+  {
+   "address": "140022D00",
+   "name": "Phys_SetHknpStaticCompoundShapeDataTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the type record of hknpStaticCompoundShapeData: name, bang name, callbacks, size. | string 141588CD0"
+  },
+  {
+   "address": "140022E30",
+   "name": "Phys_InitHknpCompressedMeshShapeDataClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCompressedMeshShapeData type: its name, debug name, callbacks and size. | string 141588FC8"
+  },
+  {
+   "address": "140022F00",
+   "name": "Phys_InitHknpCompressedMeshShapeInternalsKeyMaskClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCompressedMeshShapeInternalsKeyMask type: its name, debug name, callbacks and size. | string 141589008"
+  },
+  {
+   "address": "1400230E0",
+   "name": "Phys_InitHknpDynamicCompoundShapeKeyMaskClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpDynamicCompoundShapeKeyMask type: its name, debug name, callbacks and size. | string 141589200"
+  },
+  {
+   "address": "1400231B0",
+   "name": "Phys_InitHknpExternMeshShapeDataClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpExternMeshShapeData type: its name, debug name, callbacks and size. | string 1415893F8"
+  },
+  {
+   "address": "140023270",
+   "name": "Phys_InitHknpStaticCompoundShapeKeyMaskClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpStaticCompoundShapeKeyMask type: its name, debug name, callbacks and size. | string 141589568"
+  },
+  {
+   "address": "140023480",
+   "name": "Phys_InitHknpScaledConvexShapeBaseClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpScaledConvexShapeBase type: its name, debug name, callbacks and size. | string 14158CB78"
+  },
+  {
+   "address": "140023550",
+   "name": "Phys_InitHknpScaledConvexShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpScaledConvexShape type: its name, debug name, callbacks and size. | string 14158CA38"
+  },
+  {
+   "address": "1400236F0",
+   "name": "Phys_InitHknpConvexPolytopeShapeConnectivityClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpConvexPolytopeShapeConnectivity type: its name, debug name, callbacks and size. | string 14158CE78"
+  },
+  {
+   "address": "1400237B0",
+   "name": "Phys_InitHknpConvexPolytopeShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpConvexPolytopeShape type: its name, debug name, callbacks and size. | string 14158CED0"
+  },
+  {
+   "address": "140023880",
+   "name": "Phys_InitHknpConvexShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpConvexShape type: its name, debug name, callbacks and size. | string 14158CF30"
+  },
+  {
+   "address": "140023BD0",
+   "name": "Phys_InitHknpDefaultBroadPhaseConfigClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpDefaultBroadPhaseConfig type: its name, debug name, callbacks and size. | string 14158D220"
+  },
+  {
+   "address": "140023E50",
+   "name": "Phys_InitHknpExternMeshShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpExternMeshShape type: its name, debug name, callbacks and size. | string 14158D560"
+  },
+  {
+   "address": "140024510",
+   "name": "Phys_InitHknpBallGunClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpBallGun type: its name, debug name, callbacks and size. | string 14158E2A8"
+  },
+  {
+   "address": "140024600",
+   "name": "Phys_InitHknpFirstPersonGunClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpFirstPersonGun type: its name, debug name, callbacks and size. | string 14158E530"
+  },
+  {
+   "address": "1400246D0",
+   "name": "Phys_InitHknpProjectileGunClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpProjectileGun type: its name, debug name, callbacks and size. | string 14158E850"
+  },
+  {
+   "address": "1400247A0",
+   "name": "Phys_InitHknpBodyQualityLibraryClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpBodyQualityLibrary type: its name, debug name, callbacks and size. | string 14158E8F8"
+  },
+  {
+   "address": "140024870",
+   "name": "Phys_InitHknpBodyReferenceClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpBodyReference type: its name, debug name, callbacks and size. | string 14158E950"
+  },
+  {
+   "address": "140024940",
+   "name": "Phys_InitHknpBreakableConstraintDataClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpBreakableConstraintData type: its name, debug name, callbacks and size. | string 14158E9E0"
+  },
+  {
+   "address": "140024A10",
+   "name": "Phys_InitHknpCapsuleShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCapsuleShape type: its name, debug name, callbacks and size. | string 14158EA70"
+  },
+  {
+   "address": "140024AE0",
+   "name": "Phys_InitHknpCharacterProxyCinfoClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCharacterProxyCinfo type: its name, debug name, callbacks and size. | string 1415905B8"
+  },
+  {
+   "address": "140024BB0",
+   "name": "Phys_InitHknpCharacterRigidBodyCinfoClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCharacterRigidBodyCinfo type: its name, debug name, callbacks and size. | string 141590FC0"
+  },
+  {
+   "address": "140024C80",
+   "name": "Phys_InitHknpCircularSurfaceVelocityClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCircularSurfaceVelocity type: its name, debug name, callbacks and size. | string 1415910C8"
+  },
+  {
+   "address": "140024D50",
+   "name": "Phys_InitHknpCompositeShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCompositeShape type: its name, debug name, callbacks and size. | string 141591130"
+  },
+  {
+   "address": "140024E20",
+   "name": "Phys_InitHknpCompressedHeightFieldShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCompressedHeightFieldShape type: its name, debug name, callbacks and size. | string 141591298"
+  },
+  {
+   "address": "140024EF0",
+   "name": "Phys_InitHknpCompressedMeshShapeClassInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the class info of the hknpCompressedMeshShape type: its name, debug name, callbacks and size. | string 1415913F0"
+  },
+  {
+   "address": "140024FC0",
+   "name": "Phys_InithknpConstraintCollisionFilterTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpConstraintCollisionFilter (names, two procs, size). | string 141591460; string 141591480"
+  },
+  {
+   "address": "140025090",
+   "name": "Phys_InithknpDecoratorShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDecoratorShape (names, two procs, size). | string 1415914D8; string 1415914F0"
+  },
+  {
+   "address": "140025160",
+   "name": "Phys_InithknpDefaultExternMeshShapeGeometryTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDefaultExternMeshShapeGeometry (names, two procs, size). | string 141591578; string 1415915A0"
+  },
+  {
+   "address": "140025230",
+   "name": "Phys_InithknpDestructionShapePropertiesTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDestructionShapeProperties (names, two procs, size). | string 1415916C0; string 1415916E0"
+  },
+  {
+   "address": "1400252F0",
+   "name": "Phys_InithknpDisableCollisionFilterTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDisableCollisionFilter (names, two procs, size). | string 141591750; string 141591770"
+  },
+  {
+   "address": "1400253C0",
+   "name": "Phys_InithknpDummyShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDummyShape (names, two procs, size). | string 1415917E8; string 1415917F8"
+  },
+  {
+   "address": "140025490",
+   "name": "Phys_InithknpDynamicCompoundShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpDynamicCompoundShape (names, two procs, size). | string 141591860; string 141591880"
+  },
+  {
+   "address": "140025560",
+   "name": "Phys_InithknpGroupCollisionFilterBaseTypesConfigTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpGroupCollisionFilterBaseTypesConfig (names, two procs, size). | string 141591A00; string 141591A50"
+  },
+  {
+   "address": "140025620",
+   "name": "Phys_InithknpGroupCollisionFilterTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpGroupCollisionFilter (names, two procs, size). | string 141591940; string 141591960"
+  },
+  {
+   "address": "140025710",
+   "name": "Phys_InithknpLinearSurfaceVelocityTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpLinearSurfaceVelocity (names, two procs, size). | string 141591B98; string 141591BB8"
+  },
+  {
+   "address": "140025840",
+   "name": "Phys_InithknpLodShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpLodShape (names, two procs, size). | string 141591D58; string 141591D68"
+  },
+  {
+   "address": "140025980",
+   "name": "Phys_InithknpMalleableConstraintDataTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMalleableConstraintData (names, two procs, size). | string 141591F10; string 141591F30"
+  },
+  {
+   "address": "140025AC0",
+   "name": "Phys_InithknpMaskedShapeMaskWrapperTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMaskedShapeMaskWrapper (names, two procs, size). | string 141592030; string 141592050"
+  },
+  {
+   "address": "140025B20",
+   "name": "Phys_InithknpMaskedShapeTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMaskedShape (names, two procs, size). | string 141592088; string 141592098"
+  },
+  {
+   "address": "140025BF0",
+   "name": "Phys_InithknpMaterialLibraryTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMaterialLibrary (names, two procs, size). | string 141592198; string 1415921B0"
+  },
+  {
+   "address": "140025CC0",
+   "name": "Phys_InithknpMaterialPaletteTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMaterialPalette (names, two procs, size). | string 141592240; string 141592258"
+  },
+  {
+   "address": "140025D90",
+   "name": "Phys_InithknpMotionPropertiesLibraryTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMotionPropertiesLibrary (names, two procs, size). | string 1415922B8; string 1415922D8"
+  },
+  {
+   "address": "140025E60",
+   "name": "Phys_InithknpMountedBallGunTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpMountedBallGun (names, two procs, size). | string 141592448; string 141592460"
+  },
+  {
+   "address": "140025F90",
+   "name": "Phys_InithknpPairCollisionFilterTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpPairCollisionFilter (names, two procs, size). | string 1415925E8; string 141592600"
+  },
+  {
+   "address": "140026060",
+   "name": "Phys_InithknpPhysicsSceneDataTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpPhysicsSceneData (names, two procs, size). | string 141592640; string 141592658"
+  },
+  {
+   "address": "140026130",
+   "name": "Phys_InithknpRefWorldCinfoTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpRefWorldCinfo (names, two procs, size). | string 1415926F8; string 141592710"
+  },
+  {
+   "address": "140026200",
+   "name": "Phys_InithknpPhysicsSystemDataTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpPhysicsSystemData (names, two procs, size). | string 1415928B8; string 1415928D0"
+  },
+  {
+   "address": "140026330",
+   "name": "Phys_InithknpRefMassDistributionTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpRefMassDistribution (names, two procs, size). | string 1415929D8; string 1415929F0"
+  },
+  {
+   "address": "140026510",
+   "name": "Phys_InithknpRefMaterialTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpRefMaterial (names, two procs, size). | string 141592F30; string 141592F40"
+  },
+  {
+   "address": "140026670",
+   "name": "Phys_InithknpShapeMassPropertiesTypeInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Static initializer that fills the Havok type-info record of hknpShapeMassProperties (names, two procs, size). | string 141593380; string 141593398"
+  },
+  {
    "address": "14002E100",
    "name": "Com_VsprintfChecked",
    "kind": "function",
