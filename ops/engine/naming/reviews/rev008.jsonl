@@ -1,0 +1,26 @@
+{"address":"14054F490","verdict":"agree","note":"Writes centre and normal from a physics body call, both scaled by 32; name matches."}
+{"address":"14054F540","verdict":"agree","note":"Writes one body centre-of-mass vector from the physics call, scaled by 32."}
+{"address":"140567350","verdict":"agree","note":"Recursive walk that pushes each AABB node onto the free list at offset 0x1400."}
+{"address":"1405EDFF0","verdict":"unsure","note":"Sets anim slot bits and anim pointer; no enable or disable flag shown in code.","better":"Anim_SetAgentAnimSlot"}
+{"address":"1405EE6E0","verdict":"agree","note":"16-slot per-client ring buffer insert with optional duplicate skip by key."}
+{"address":"1407337A0","verdict":"disagree","note":"Compares one name with I_stricmp against a single string, not a set; caches last hit.","better":"Weapon_FindByCompleteName"}
+{"address":"140739150","verdict":"unsure","note":"Returns byte at attachment+0x38; hybrid scope meaning is not shown in the code."}
+{"address":"14073AA30","verdict":"agree","note":"Base value overridden by first attachment with a field set, as the name says."}
+{"address":"14073D0F0","verdict":"agree","note":"Base fire time, attachment multipliers, and a 50 ms floor all present."}
+{"address":"140748B60","verdict":"unsure","note":"Weapon byte at 0xb82 with attachment override; impaling meaning comes only from script name."}
+{"address":"140749360","verdict":"agree","note":"Weapon type 4 or attachment shield byte gives the flag, as the name says."}
+{"address":"14074A890","verdict":"unsure","note":"Scaled ammo from one field and attachment override; code does not show it is max ammo."}
+{"address":"14074EFA0","verdict":"unsure","note":"Scaled ammo from a neighbouring field; code does not show it is start ammo."}
+{"address":"140751460","verdict":"unsure","note":"Fuse time with attachment override at 0xd8; 'AI' variant not shown in code."}
+{"address":"140752E40","verdict":"agree","note":"Returns weapon-def fuse time at 0xbb8, overridden by attachment value at 0xd4 when set."}
+{"address":"140AE26E0","verdict":"agree","note":"Maps an angle with offset to a nearest 45-degree bin index."}
+{"address":"140AE27B0","verdict":"agree","note":"Writes up to three direction bins touched by the angle and returns count."}
+{"address":"140AEA650","verdict":"agree","note":"Queries nodes in radius, optionally sorts, then pushes filtered nodes to script."}
+{"address":"140AEF610","verdict":"agree","note":"Gathers nodes in range of an origin; min and max are plain distances squared inside."}
+{"address":"140AF71F0","verdict":"agree","note":"Scans active sentient entries for the first matching mask bit, else null."}
+{"address":"140AF8590","verdict":"agree","note":"Continues the sentient mask scan after a given entry, returns next match or null."}
+{"address":"140AF8640","verdict":"agree","note":"Sets or clears entity target with target counter and timers, as the name says."}
+{"address":"140B09830","verdict":"agree","note":"Pushes complete names of loadout weapons whose class matches, or all for class 6."}
+{"address":"140B09B10","verdict":"agree","note":"Pushes current weapon name, or primary when flagged, else empty string."}
+{"address":"140B0A3B0","verdict":"agree","note":"Looks up weapon by name and stores slot 1 to 3 in the loadout entry."}
+{"address":"140B0A4B0","verdict":"agree","note":"Resolves weapon by name, handles alt_ prefix, switches player and returns result."}
