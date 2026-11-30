@@ -1,0 +1,2 @@
+{"address":"144013C44","name":"r_selectedAdapterIndex","evidence":[{"func":"1404B5040"},{"func":"1404B2E50"}],"reason":"Index of the display adapter record matched by name; R_InitDisplayAdapter reads it to select the adapter's 0x100-byte record."}
+{"address":"1451CADA8","name":"lui_whiteMaterial","evidence":[{"func":"140615090"},{"func":"1400F6690"}],"reason":"Material handle registered as white_nocull_2d in LUI_CoD_Init; other LUI functions (for example 1400F6690) read it back as a handle."}

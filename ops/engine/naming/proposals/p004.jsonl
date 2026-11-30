@@ -1,0 +1,3 @@
+{"address":"143C986D4","name":"g_frameCount","evidence":[{"func":"14048A7F0"},{"func":"140B213F0"}],"reason":"Incremented once per game frame next to gameTime advance in both frame steps; a frame counter."}
+{"address":"143C9D8DC","name":"g_actorSlotCount","evidence":[{"func":"14044ED70"},{"func":"140457C60"}],"reason":"Counts used slots of a 38-entry actor pool: allocation increments it, spawn failure decrements it; checked against pool size."}
+{"address":"1441E7730","name":"stream_actionCount","evidence":[{"func":"1404B8EC0"},{"func":"1404B9620"}],"reason":"Queue length of stream actions, capped at 256 with overrun message streamActionCount; writers add and drain entries."}

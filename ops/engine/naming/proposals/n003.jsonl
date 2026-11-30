@@ -1,0 +1,4 @@
+{"address":"1453E1E08","name":"g_streamSavedPos","evidence":[{"func":"1409FD090"},{"func":"140A36510"}],"reason":"Saved and restored around stream sub-allocations: set to g_streamPos, used as the address, then put back."}
+{"address":"145D5BA1C","name":"scr_physCastType0","evidence":[{"func":"1405602B0"},{"func":"140561560"}],"reason":"Script type-id constant compared against the cast shape argument in physics raycast and spherecast; written once at init."}
+{"address":"145D5BA20","name":"scr_physCastType1","evidence":[{"func":"1405602B0"},{"func":"140561560"}],"reason":"Second of three consecutive type-id constants compared in physics cast functions; written once at init."}
+{"address":"145D5BA24","name":"scr_physCastType2","evidence":[{"func":"1405602B0"},{"func":"140561560"}],"reason":"Third of three consecutive type-id constants compared in physics cast functions; written once at init."}
