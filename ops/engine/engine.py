@@ -610,6 +610,15 @@ def cmd_struct(e, a):
         if k.get("kind") == "struct" and re.fullmatch(a.name.replace("%", ".*"), k["name"], re.I):
             res.append({"name": k["name"], "source": "knowledge", "kind": "struct", "size": k.get("size"),
                         "fields": k.get("fields", []), "note": k.get("note")})
+    for fl in e.kn["data"].get("fields", []):
+        if re.fullmatch(a.name.replace("%", ".*"), fl["struct"], re.I):
+            for s in res:
+                if s["name"].lower() == fl["struct"].lower():
+                    break
+            else:
+                s = {"name": fl["struct"], "source": "knowledge fields", "kind": "struct", "size": None, "fields": []}
+                res.append(s)
+            s.setdefault("learned", []).append(fl)
     lines = []
     for s in res:
         lines.append(f"{s['kind']} {s['name']}  size {s['size']}  ({s['source']})" + (f"  note: {s['note']}" if s.get("note") else ""))
@@ -617,6 +626,8 @@ def cmd_struct(e, a):
             off = fl.get("offset")
             lines.append(f"  +{off:#06x}  {fl.get('type', '')} {fl.get('name')}" if isinstance(off, int) else
                          f"  +?       {fl.get('type', '')} {fl.get('name')}")
+        for fl in sorted(s.get("learned", []), key=lambda f: int(f["offset"], 16)):
+            lines.append(f"  +{int(fl['offset'], 16):#06x}  {fl['type']} {fl['name']}   (learned: {fl['evidence'][:90]})")
     out(a, res, lines or ["no structure by that name"])
 
 

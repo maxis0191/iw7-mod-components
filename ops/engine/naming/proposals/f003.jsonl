@@ -1,0 +1,4 @@
+{"struct":"gentity_s","offset":"0x14C","name":"currentOrigin","type":"vec3_t","evidence":[{"func":"140C21B50","disp":"0x14C"}],"reason":"Origin vec3 of this entity; compared with the other entity's origin in a dot-product view test."}
+{"struct":"gentity_s","offset":"0x158","name":"currentAngles","type":"vec3_t","evidence":[{"func":"140C21B50","disp":"0x158"}],"reason":"Angles vec3 fed to AngleVectors for the view direction when there is no parent entity."}
+{"struct":"gentity_s","offset":"0x164","name":"parentNum","type":"unsigned __int16","evidence":[{"func":"140C21B50","disp":"0x164"}],"reason":"1-based entity index of the parent entity; 0 means none, and the parent's own angles are used instead."}
+{"struct":"gentity_s","offset":"0x1D8","name":"ownerNum","type":"unsigned __int16","evidence":[{"func":"140B27A50","disp":"0x1D8"}],"reason":"1-based index of another entity (owner, inferred), resolved to g_entities and passed to a trace; 0 means none."}

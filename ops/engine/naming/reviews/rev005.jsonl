@@ -1,0 +1,26 @@
+{"address":"1403DB340","verdict":"agree","note":"Binary-tree lookup by int key returning stored value at +0x28, or 0 when absent."}
+{"address":"1403DCC50","verdict":"agree","note":"Inserts a keyed node into the instance tree and resolves its asset via DB_FindXAssetHeader."}
+{"address":"1403DD1B0","verdict":"agree","note":"Loads the tree asset header once and appends it to the tree asset list if not yet known."}
+{"address":"1403E00B0","verdict":"agree","note":"Normalizes angle pair and writes aim limits of +/-45 degrees, or defaults when pointer is null."}
+{"address":"1403E50B0","verdict":"agree","note":"Returns 1 while one of four suppression timestamps is inside the wait window."}
+{"address":"1403E6EE0","verdict":"agree","note":"Evaluates per-mode accuracy curve at distance/4000 (clamped); Com_Error on missing weapon data."}
+{"address":"1403E7420","verdict":"agree","note":"Samples visibility at 0.25, 0.5, 0.75 and end of segment, returns 0.5..1.0 fraction."}
+{"address":"1403E7E80","verdict":"agree","note":"Builds melee trace from eye point along aim or target direction up to range; returns hit entity."}
+{"address":"1403E8A80","verdict":"agree","note":"Once per gameTime resolves current weapon, builds fire params and calls shared fire routine FUN_1403e8fa0."}
+{"address":"1403E8BE0","verdict":"agree","note":"Once per gameTime resolves weapon, builds aim and fires a blank-shot event (id 0x25)."}
+{"address":"1403EA2F0","verdict":"agree","note":"Returns 0 if a living entity (health > 0) lies within radius of point, default radius 128 plus stored value."}
+{"address":"1403F4800","verdict":"agree","note":"Binds a tag into the first free of seven slots; reason wrongly says the position copy runs when no slot is free."}
+{"address":"1403FCDC0","verdict":"unsure","note":"Forwards to a trace hook with a fixed global mask; the mask is not shown to be a bullet mask."}
+{"address":"1403FCE90","verdict":"unsure","note":"Forwards to a trace with a fixed global mask and an extra arg; the bullet and passed-entity meaning is not shown."}
+{"address":"140401740","verdict":"agree","note":"Takes a node from the free list, links it into the active repulsor list and tags entity and value."}
+{"address":"140402310","verdict":"agree","note":"Finds the active repulsor bound to the entity, unlinks it and returns it to the free list."}
+{"address":"14040A9D0","verdict":"agree","note":"Converts three float channels from sRGB to linear with 0.03928 threshold and 2.4 gamma."}
+{"address":"14040B820","verdict":"agree","note":"Converts four float channels 0..1 to clamped, rounded bytes."}
+{"address":"14040BEF0","verdict":"agree","note":"Clears the target slot holding the entity, decrements count and clears its config string."}
+{"address":"14040DA30","verdict":"agree","note":"Sets or clears visibility bits chosen by type and pushes the flags to the config string."}
+{"address":"14040E080","verdict":"agree","note":"Returns existing slot for the entity or finds a free slot in the 64-entry target table and initialises it."}
+{"address":"14040EED0","verdict":"agree","note":"Returns whether the turret is not disabled and its ready time and weapon state allow fire."}
+{"address":"140411B30","verdict":"agree","note":"Fires at the stored target entity, or at the world entity when none is stored."}
+{"address":"140411B80","verdict":"agree","note":"Aims at the target entity after an aim check and sets player view angles to match."}
+{"address":"140411DA0","verdict":"agree","note":"Ends remote control if this player is the turret user and clears the turret control flag."}
+{"address":"140412080","verdict":"agree","note":"Takes a free turret slot and initialises it from the weapon definition on the given entity (does not create the entity)."}
