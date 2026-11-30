@@ -2752,7 +2752,7 @@ Names come from helper agents; a checker verified every piece of evidence a name
 
 - `scriptableMap` 0x145D5F9D8
 
-## Globals (123 named by reading, plus 2577 console-variable handles named `dvar_<name>`, see ENGINE-DVARS.md, and 1419 script string ids named `scr_str_<text>`)
+## Globals (123 named by reading, plus 2577 console-variable handles named `dvar_<name>`, see ENGINE-DVARS.md, and 0 script string ids named `scr_str_<text>`)
 
 - `g_fileIoProvider` 0x1439F6CC8
 - `g_poolReaderCount` 0x143A104F0

@@ -5,6 +5,7 @@ import argparse, datetime, json, os, re, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(os.environ.get("USERPROFILE", ""), "Documents", "IW7-RE-Lab", "engine")
+GENERATED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge", "engine-knowledge-generated.json")
 KNOWLEDGE = os.environ.get("IW7_ENGINE_KNOWLEDGE") or os.path.join(HERE, "..", "knowledge", "engine-knowledge.json")
 PREFIXES = ("G_", "SV_", "CG_", "CL_", "BG_", "Scr_", "Com_", "R_", "Sys_", "NET_", "MSG_", "SND_", "DB_", "Dvar_", "Cmd_", "FS_", "UI_",
             "LUI_", "AI_", "Actor_", "Agent_", "Anim_", "Sentient_", "Weapon_", "Vehicle_", "Phys_", "Nav_", "Path_", "Mem_", "Cm_", "Hunk_",
@@ -35,6 +36,9 @@ def main():
     used = {e["name"] for e in kn["names"]}
     kname = {e["name"]: int(e["address"], 16) for e in kn["names"]}
     byaddr = {int(e["address"], 16) for e in kn["names"]}
+    if os.path.exists(GENERATED):
+        for e in json.load(open(GENERATED, encoding="utf-8"))["names"]:
+            used.add(e["name"]); byaddr.add(int(e["address"], 16))
     seen = {}
     res = {"grounded": [], "semantic": [], "rejected": []}
     for fn in a.files:

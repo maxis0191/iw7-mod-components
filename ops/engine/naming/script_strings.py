@@ -12,6 +12,7 @@ import kjson
 
 LAB = os.path.join(os.environ.get("USERPROFILE", ""), "Documents", "IW7-RE-Lab", "engine")
 KN = os.path.join(HERE, "..", "knowledge", "engine-knowledge.json")
+GEN = os.path.join(HERE, "..", "knowledge", "engine-knowledge-generated.json")
 LINE = re.compile(r"_?DAT_([0-9a-fA-F]{8,9}) = Scr_AllocGlobalString\((?:\"((?:[^\"\\]|\\.)*)\"|&DAT_([0-9a-fA-F]{8,9}))\)")
 
 
@@ -23,6 +24,8 @@ def main():
     row = db.execute("select code from decomp where addr=?", (int(a.func, 16),)).fetchone()
     code = zlib.decompress(row[0]).decode("utf-8", "replace")
     kn = json.load(open(KN, encoding="utf-8"))
+    gen = json.load(open(GEN, encoding="utf-8")) if os.path.exists(GEN) else {"schema": "iw7.engine-knowledge-generated/1", "names": [], "notes": []}
+    kn["names"] = kn["names"] + gen["names"]
     used = {e["name"] for e in kn["names"]}
     byaddr = {int(e["address"], 16) for e in kn["names"]}
     today = datetime.date.today().isoformat()
@@ -50,8 +53,8 @@ def main():
         kn["names"].append({"address": f"{addr:X}", "name": nm, "kind": "data", "by": "script-string-init", "date": today,
                             "evidence": f"assigned Scr_AllocGlobalString of the string in {a.func.upper()}"})
         added += 1
-    kn["names"].sort(key=lambda e: int(e["address"], 16))
-    kjson.dump(kn, KN)
+    gen["names"] = sorted((e for e in kn["names"] if e.get("by") in ("script-string-init", "asset-init")), key=lambda e: int(e["address"], 16))
+    kjson.dump(gen, GEN)
     print(f"{added} script string globals named, {unresolved} unresolved")
 
 

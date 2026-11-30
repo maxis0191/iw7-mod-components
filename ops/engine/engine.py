@@ -182,6 +182,13 @@ def load_knowledge():
     data = {"schema": "iw7.engine-knowledge/1", "names": [], "notes": []}
     if os.path.exists(KNOWLEDGE):
         data = json.load(open(KNOWLEDGE, encoding="utf-8"))
+    gen_path = os.path.join(os.path.dirname(KNOWLEDGE), "engine-knowledge-generated.json")
+    if os.path.exists(gen_path):
+        have = {int(e["address"], 16) for e in data.get("names", [])}
+        for e in json.load(open(gen_path, encoding="utf-8")).get("names", []):
+            if int(e["address"], 16) not in have:
+                e["derived"] = True
+                data["names"].append(e)
     by = {}
     for e in data.get("names", []):
         by[int(e["address"], 16)] = e
