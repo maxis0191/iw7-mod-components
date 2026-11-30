@@ -8957,11 +8957,19 @@
   },
   {
    "address": "140C0A2E0",
-   "name": "Scr_PushEntity",
+   "name": "Scr_AddConstString",
    "kind": "function",
-   "by": "haiku",
+   "by": "agent",
    "date": "2026-11-30",
-   "evidence": "Pushes an entity-typed value (type 2) and bumps the entity reference count in the entity array. | string 14150DF88; callee Scr_ClearOutParams"
+   "evidence": "decomp: stack type 2 and increments the string table refcount at id*0x14 (SL entry), same table Scr_AddString fills"
+  },
+  {
+   "address": "140C0A410",
+   "name": "Scr_AddFloat",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "decomp: pushes value with stack type 5 after the overflow check; same shape as Scr_AddInt (type 6)"
   },
   {
    "address": "140C0A480",
@@ -8989,19 +8997,27 @@
   },
   {
    "address": "140C0A750",
-   "name": "Scr_PushUndefined",
+   "name": "Scr_AddUndefined",
    "kind": "function",
-   "by": "haiku",
+   "by": "agent",
    "date": "2026-11-30",
-   "evidence": "Pushes a type-0 (undefined) value onto the script stack with the stack-overflow check. | string 14150DF88; callee Scr_ClearOutParams"
+   "evidence": "decomp: pushes stack type 0 after the overflow check"
   },
   {
    "address": "140C0A820",
-   "name": "Scr_PushVector",
+   "name": "Scr_AddVector",
    "kind": "function",
-   "by": "haiku",
+   "by": "agent",
    "date": "2026-11-30",
-   "evidence": "Pushes a type-4 value onto the script stack, allocating it with Scr_AllocVector after the stack check. | string 14150DF88; callee Scr_AllocVector"
+   "evidence": "decomp: pushes stack type 4 (vector) after allocating it, same shape as Scr_AddInt (type 6) and Scr_AddFloat (type 5)"
+  },
+  {
+   "address": "140C0B270",
+   "name": "Scr_GetConstIString",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_const_istring)"
   },
   {
    "address": "140C0B320",
@@ -9011,6 +9027,14 @@
    "date": "2026-11-30",
    "evidence": "Converts a script parameter to a string, lowercases it and interns the result as the new script string. | callee tolower; callee SL_GetString",
    "review": "agree"
+  },
+  {
+   "address": "140C0B4C0",
+   "name": "Scr_GetConstString",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_const_string)"
   },
   {
    "address": "140C0B5B0",
@@ -9030,6 +9054,62 @@
    "review": "agree"
   },
   {
+   "address": "140C0B7E0",
+   "name": "Scr_GetFloat",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_float)"
+  },
+  {
+   "address": "140C0BA00",
+   "name": "Scr_GetNumParam",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "decomp: returns the parameter count global read by every Scr_Get bound check"
+  },
+  {
+   "address": "140C0BA10",
+   "name": "Scr_GetObject",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_object)"
+  },
+  {
+   "address": "140C0BC00",
+   "name": "Scr_GetPointerType",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_pointer_type)"
+  },
+  {
+   "address": "140C0BCC0",
+   "name": "Scr_GetString",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "decomp: Scr_GetConstString then SL_ConvertToString; 764 builtins call it"
+  },
+  {
+   "address": "140C0BDE0",
+   "name": "Scr_GetType",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_type)"
+  },
+  {
+   "address": "140C0BE50",
+   "name": "Scr_GetTypeName",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_type_name)"
+  },
+  {
    "address": "140C0BED0",
    "name": "Scr_GetVariableEntry",
    "kind": "function",
@@ -9037,6 +9117,22 @@
    "date": "2026-11-30",
    "evidence": "Bounds-checks a script variable index and returns the address of its 16-byte entry, else raises a script error. | caller GScr_getnextarraykey; callee longjmp",
    "review": "agree"
+  },
+  {
+   "address": "140C0BF40",
+   "name": "Scr_GetVector",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "fork hook table in script_error.cpp names it (scr_get_vector)"
+  },
+  {
+   "address": "140C0C1D0",
+   "name": "Scr_AddNewObject",
+   "kind": "function",
+   "by": "agent",
+   "date": "2026-11-30",
+   "evidence": "decomp: pushes stack type 1 with a freshly allocated id from FUN_140c068b0"
   },
   {
    "address": "140C0C240",

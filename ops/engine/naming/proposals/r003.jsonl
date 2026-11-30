@@ -1,0 +1,3 @@
+{"address":"140B50A80","name":"Omnvar_ParseScriptValue","evidence":[{"kind":"callee","name":"Scr_GetInt"},{"kind":"caller","name":"GScr_setomnvar"}],"reason":"Reads a script argument by omnvar value type (int, time, error-checked range) and stores it in the omnvar slot."}
+{"address":"14073BCE0","name":"Weapon_ValidateWeaponRef","evidence":[{"kind":"caller","name":"PlayerCmd_getweaponslist"}],"reason":"Returns the weapon reference when its weapon and variant index are valid, otherwise a fallback entry."}
+{"address":"140749BA0","name":"Weapon_CanBeGiven","evidence":[{"kind":"caller","name":"GScr_weaponcandrop"}],"reason":"Checks a weapon reference against weapon-def limits and slot counts, returning whether it may be given."}

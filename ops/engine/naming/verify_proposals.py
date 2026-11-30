@@ -30,6 +30,7 @@ def main():
     c = sqlite3.connect("file:" + a.db + "?mode=ro", uri=True)
     kn = json.load(open(KNOWLEDGE, encoding="utf-8"))
     used = {e["name"] for e in kn["names"]}
+    kname = {e["name"]: int(e["address"], 16) for e in kn["names"]}
     byaddr = {int(e["address"], 16) for e in kn["names"]}
     seen = {}
     res = {"grounded": [], "semantic": [], "rejected": []}
@@ -72,11 +73,17 @@ def main():
                         bad = f"string {e['addr']} is not referenced by the function"; break
                     toks |= tokens(t[0]); ok += 1
                 elif k in ("callee", "caller"):
-                    q = ("select 1 from calls k join functions f on f.addr=k.dst where k.src_func=? and f.name=? limit 1" if k == "callee"
-                         else "select 1 from calls k join functions f on f.addr=k.src_func where k.dst=? and f.name=? limit 1")
-                    if not c.execute(q, (addr, e["name"])).fetchone():
-                        bad = f"{k} {e['name']} not found in the call table"; break
-                    toks |= tokens(e["name"]); ok += 1
+                    nm = e["name"]
+                    peers = {r[0] for r in c.execute("select addr from functions where name=?", (nm,))}
+                    if nm in kname:
+                        peers.add(kname[nm])
+                    if k == "callee":
+                        ok_ = any(c.execute("select 1 from calls where src_func=? and dst=? limit 1", (addr, x)).fetchone() for x in peers)
+                    else:
+                        ok_ = any(c.execute("select 1 from calls where src_func=? and dst=? limit 1", (x, addr)).fetchone() for x in peers)
+                    if not ok_:
+                        bad = f"{k} {nm} not found in the call table"; break
+                    toks |= tokens(nm); ok += 1
                 else:
                     bad = f"evidence kind {k!r} not checkable"; break
             if bad:

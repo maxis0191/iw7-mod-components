@@ -1,0 +1,3 @@
+{"address": "1404179D0", "name": "Vehicle_AllocSlot", "evidence": [{"kind": "callee", "name": "Com_Error"}], "reason": "Takes the first free 0x910-byte vehicle slot from a 64-entry pool, zeroes it, errors when full."}
+{"address": "14041ECA0", "name": "Vehicle_ApplyTypeFromName", "evidence": [{"kind": "callee", "name": "SL_ConvertToString"}], "reason": "Looks up a vehicle type by its script string name and applies that type to the vehicle."}
+{"address": "1403FAF30", "name": "G_SyncCoverWallOrigin", "evidence": [{"kind": "callee", "name": "memcmp"}], "reason": "Copies the stored origin and angles into the entity when they differ, and syncs its time field."}

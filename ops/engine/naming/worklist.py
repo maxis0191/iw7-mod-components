@@ -14,6 +14,7 @@ def main():
     p.add_argument("--min-size", type=int, default=60)
     p.add_argument("--mode", choices=["strings", "callers"], default="strings")
     p.add_argument("--prefix", default="b")
+    p.add_argument("--addresses", help="file with one hex address per line: use exactly these functions")
     p.add_argument("--keep-noise", action="store_true")
     p.add_argument("--max-addr", type=lambda x: int(x, 16), default=0x14B2B4000)
     p.add_argument("--min-addr", type=lambda x: int(x, 16), default=0)
@@ -53,7 +54,21 @@ def main():
         rows = c.execute(
             "select f.addr, f.size, g.n from functions f join gcall g on g.f=f.addr "
             "where f.name like 'FUN_%' and f.size>=? and f.addr<? and f.addr not in (select f from sref where f is not null) order by g.n desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
-    rows = [r for r in rows if r[0] not in done and a.min_addr <= r[0] < a.max_addr][a.skip:a.skip + a.limit]
+    if a.addresses:
+        want = [int(x, 16) for x in open(a.addresses).read().split()]
+        kdone = set()
+        if os.path.exists(a.knowledge):
+            kdone = {int(e["address"], 16) for e in json.load(open(a.knowledge, encoding="utf-8"))["names"]}
+        rows = []
+        for ad in want:
+            if ad in kdone:
+                continue
+            r = c.execute("select size from functions where addr=?", (ad,)).fetchone()
+            if r:
+                rows.append((ad, r[0], (c.execute("select count(distinct src_func) from calls where dst=?", (ad,)).fetchone() or [0])[0]))
+        rows = rows[a.skip:a.skip + a.limit]
+    else:
+        rows = [r for r in rows if r[0] not in done and a.min_addr <= r[0] < a.max_addr][a.skip:a.skip + a.limit]
     os.makedirs(a.out, exist_ok=True)
     if a.mode == "strings" and not a.keep_noise:
         import re

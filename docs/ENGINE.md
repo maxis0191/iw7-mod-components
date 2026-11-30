@@ -61,8 +61,25 @@ evidence that is not in the `refs` or `calls` tables. `grounded` means the name 
 means the evidence is true but the name rests on reading the code (spot-read these). The proposals folder holds names,
 addresses and evidence addresses only, no game text. Batch files (with string texts) are made in a scratch folder.
 
-Measured 30 Nov 2026 (Haiku 5.5 workers, one batch of 25 each, about 70 s and 115 k tokens per batch): 20 batches, 500
-functions read, 300 proposals, 295 accepted, 5 refused. 3,524 unnamed functions with a readable string exist; 500 are done.
+Measured 30 Nov 2026 (Haiku 5.5 workers, one batch of 25 functions each, about 60 s and 110 k tokens per batch): about 150 naming batches
+and 40 reviewer batches ran. The knowledge file went from 35 to about 1,750 names; a second, independent reviewer judged the code-read
+names: 94% agree, 5% unsure, 1% disagree (those were renamed or removed). The yield per batch falls from 20 names (functions with an error
+string) to 3 (helpers with no string): what is left needs a person or a stronger model. Havok reflection registrations (about 1,400
+functions) are filtered out of the worklists on purpose.
+
+Lanes beside plain naming (same pattern: worklist, helper proposals, checker, merge):
+
+| Lane | Tool | Output |
+| --- | --- | --- |
+| Reviewer | `apply_reviews.py` over `reviews/*.jsonl` | `review: agree/unsure` on each name; `disagree` renames or removes it |
+| Structure fields | `fieldlist.py`, `verify_fields.py --min-evidence 2` | `fields` in the knowledge file; `engine.py struct gentity_s` prints them. A field needs two different functions that index entities by 0x3F8 and use that displacement |
+| Capacity limits | `limits_tool.py` | `docs/ENGINE-LIMITS.md` (166 limits, value checked against the guard constants) |
+| Script natives | `ops/engine/script_api.py` | `docs/SCRIPT-API.md` (argument and result kinds of 2,155 natives, 1,581 with a recovered signature) |
+| Name index | `names_index.py` | `docs/ENGINE-NAMES.md` |
+
+The checker resolves names given as evidence through the knowledge file too (a name that is only in the knowledge file is not in the
+database). Known faults of this method: a name is a reading of the code, not proof; only the evidence it cites is checked. Names inside
+`PlayerCmd_`, `GScr_`, `LUI_CoD_LuaCall_` are reserved for the real script and Lua entry points and refused for helpers.
 
 ## MCP tools for agents
 
