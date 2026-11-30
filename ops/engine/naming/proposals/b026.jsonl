@@ -1,0 +1,21 @@
+{"address":"141079AB0","name":"Phys_WorldConstruct","evidence":[{"kind":"string","addr":"14158BCF8"}],"reason":"Constructor that sets the hknpWorld vtable and initialises the world body and cache arrays."}
+{"address":"14107C280","name":"Phys_BuildCollideTasks","evidence":[{"kind":"string","addr":"14158BF30"}],"reason":"Builds the collide task pair for the collision step and queues its body jobs."}
+{"address":"141083A40","name":"Phys_PreCollideMaintenance","evidence":[{"kind":"string","addr":"14158BE88"}],"reason":"Maintenance pass before collision that adds bodies and updates shape and material caches."}
+{"address":"1410848F0","name":"Phys_BuildSolveTasks","evidence":[{"kind":"string","addr":"14158BFE8"}],"reason":"Builds the solve task pair and queues the body and constraint solve jobs."}
+{"address":"14109BA50","name":"Phys_BodyBufferAlloc","evidence":[{"kind":"string","addr":"141599820"}],"reason":"Takes a free body slot from the body buffer and initialises it, failing when the buffer is full."}
+{"address":"1410A04E0","name":"Phys_WorldQueryAabb","evidence":[{"kind":"string","addr":"141599B18"}],"reason":"World task that runs an axis-aligned bounding box query over the world bodies."}
+{"address":"1410A0CD0","name":"Phys_WorldCastRay","evidence":[{"kind":"string","addr":"141599AC0"}],"reason":"World task that casts a ray through the world and returns the hit."}
+{"address":"1410A5BB0","name":"Phys_GetClosestPoints","evidence":[{"kind":"string","addr":"1414A0100"}],"reason":"World task that computes the closest points between two shapes."}
+{"address":"1410B58B0","name":"Phys_UpdateBeforeCD","evidence":[{"kind":"string","addr":"14159A5F0"}],"reason":"Profiled update step run before collision detection, named by its task label."}
+{"address":"1410B5C60","name":"Phys_ApplyVehicleForces","evidence":[{"kind":"string","addr":"14159A620"}],"reason":"Vehicle task that applies the forces of vehicle bodies."}
+{"address":"1410B6470","name":"Phys_SimulateVehicle","evidence":[{"kind":"string","addr":"14159A608"}],"reason":"Vehicle simulation task that steps the vehicle state."}
+{"address":"1410D16F0","name":"Phys_PreSolve","evidence":[{"kind":"string","addr":"14158BFB0"}],"reason":"Pre-solve task of the step, profiled under its own task label."}
+{"address":"1410D1BE0","name":"Phys_PostSolve","evidence":[{"kind":"string","addr":"14158C018"}],"reason":"Post-solve task that runs deactivation and island updates after the solver."}
+{"address":"1410F1930","name":"Phys_PrepareSecondRoundNarrowPhase","evidence":[{"kind":"string","addr":"14159E248"}],"reason":"Prepares the second-round narrow phase, activation and constraint setup for the step."}
+{"address":"1411260E0","name":"Phys_FxAcquireBody","evidence":[{"kind":"string","addr":"1415B32C0"}],"reason":"Claims a free body slot from the Fx allocator pools and asserts when the bodies array is invalid."}
+{"address":"14112B9F0","name":"Phys_UpdateAllocatedBodyIndices","evidence":[{"kind":"string","addr":"1415B3EF0"}],"reason":"Updates the list of allocated body indices for the Fx allocator."}
+{"address":"141135CC0","name":"Phys_FxResolveEffect","evidence":[{"kind":"string","addr":"1415B3CB0"}],"reason":"Looks up the required Fx effect in the pipeline and stores it, raising an error when it is missing."}
+{"address":"141150700","name":"Phys_FxUpdateDeactivationGroups","evidence":[{"kind":"string","addr":"1415B4DD0"}],"reason":"Fx task that updates deactivation groups, named by its profiler label."}
+{"address":"141169300","name":"Phys_FxValidateLicense","evidence":[{"kind":"string","addr":"1415B6560"}],"reason":"Checks the Havok Fx product key and reports when it is invalid or expired."}
+{"address":"1411CB6D0","name":"Hks_FileClose","evidence":[{"kind":"string","addr":"1415D1258"}],"reason":"Lua file close helper that errors on an already closed file and closes std streams."}
+{"address":"1411D1840","name":"Hks_LexNextElement","evidence":[{"kind":"string","addr":"1415D2978"}],"reason":"Lexer step that fetches the next element and raises an error when the element is too long."}

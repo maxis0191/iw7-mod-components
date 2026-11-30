@@ -12,6 +12,8 @@ def main():
     p.add_argument("--limit", type=int, default=400)
     p.add_argument("--skip", type=int, default=0)
     p.add_argument("--min-size", type=int, default=60)
+    p.add_argument("--mode", choices=["strings", "callers"], default="strings")
+    p.add_argument("--prefix", default="b")
     p.add_argument("--known", help="proposals folder; addresses already proposed are skipped")
     a = p.parse_args()
     c = sqlite3.connect("file:" + a.db + "?mode=ro", uri=True)
@@ -26,9 +28,16 @@ def main():
     c.execute("create temp table sref as select r.src_func f, count(distinct r.dst) n from refs r join strings s on s.addr=r.dst "
               "where length(s.text)>=8 and s.text glob '*[a-z]*' group by r.src_func")
     c.execute("create temp table ncall as select dst f, count(distinct src_func) n from calls group by dst")
-    rows = c.execute(
-        "select f.addr, f.size, coalesce(n.n,0) from functions f join sref s on s.f=f.addr left join ncall n on n.f=f.addr "
-        "where f.name like 'FUN_%' and f.size>=? and f.addr<? order by coalesce(n.n,0) desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
+    if a.mode == "strings":
+        rows = c.execute(
+            "select f.addr, f.size, coalesce(n.n,0) from functions f join sref s on s.f=f.addr left join ncall n on n.f=f.addr "
+            "where f.name like 'FUN_%' and f.size>=? and f.addr<? order by coalesce(n.n,0) desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
+    else:
+        c.execute("create temp table gcall as select k.dst f, count(distinct k.src_func) n from calls k join functions s on s.addr=k.src_func "
+                  "where s.name glob 'G_*' or s.name glob 'SV_*' or s.name glob 'Scr_*' or s.name glob 'GScr_*' or s.name glob 'PlayerCmd_*' or s.name glob 'BG_*' or s.name glob 'CG_*' group by k.dst")
+        rows = c.execute(
+            "select f.addr, f.size, g.n from functions f join gcall g on g.f=f.addr "
+            "where f.name like 'FUN_%' and f.size>=? and f.addr<? and f.addr not in (select f from sref where f is not null) order by g.n desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
     rows = [r for r in rows if r[0] not in done][a.skip:a.skip + a.limit]
     os.makedirs(a.out, exist_ok=True)
     for bi in range(0, len(rows), a.batch):
@@ -40,7 +49,7 @@ def main():
             callees = [n for (n,) in c.execute("select distinct f.name from calls k join functions f on f.addr=k.dst where k.src_func=? and f.name not like 'FUN_%' and f.name not like 'thunk_%' limit 6", (addr,))]
             items.append({"address": f"{addr:X}", "size": size, "callers_total": ncallers, "string_addrs": sa,
                           "strings": [s[:100] for s in strs], "named_callers": callers, "named_callees": callees})
-        json.dump(items, open(os.path.join(a.out, f"b{(bi // a.batch) + 1 + a.skip // a.batch:03d}.json"), "w", encoding="utf-8"), indent=1)
+        json.dump(items, open(os.path.join(a.out, f"{a.prefix}{(bi // a.batch) + 1 + a.skip // a.batch:03d}.json"), "w", encoding="utf-8"), indent=1)
     print(f"{len(rows)} functions in {(len(rows) + a.batch - 1) // a.batch} batches -> {a.out}")
 
 
