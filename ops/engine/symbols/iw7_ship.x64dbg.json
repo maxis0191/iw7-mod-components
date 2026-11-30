@@ -14222,9 +14222,33 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x4013BD0",
+   "manual": true,
+   "text": "r_adapterTable"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x4013BD8",
+   "manual": true,
+   "text": "r_adapterCount"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x4013BE8",
    "manual": true,
    "text": "r_monitorEntries"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x4013BF0",
+   "manual": true,
+   "text": "r_monitorEntryCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x4013C40",
+   "manual": true,
+   "text": "r_displayModeIndex"
   },
   {
    "module": "iw7_ship.exe",
@@ -15254,6 +15278,18 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x4BFF60C",
+   "manual": true,
+   "text": "com_frontEndLastUpdateMs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x4C6F200",
+   "manual": true,
+   "text": "com_activeGameMode"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x4C6F208",
    "manual": true,
    "text": "g_maxCharacters"
@@ -15269,6 +15305,12 @@
    "address": "0x4C6F210",
    "manual": true,
    "text": "g_firstMapEntity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x4C6F230",
+   "manual": true,
+   "text": "g_partyStepState"
   },
   {
    "module": "iw7_ship.exe",
@@ -15530,6 +15572,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x4E3A898",
+   "manual": true,
+   "text": "g_listedObjectCount"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x4E4F4B2",
    "manual": true,
    "text": "nav_volumeListHead"
@@ -15758,15 +15806,33 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x52089D0",
+   "manual": true,
+   "text": "dvar_sprintLeap_height"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x52089D8",
    "manual": true,
    "text": "dvar_spaceshipTerrainModeRejukeTime"
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x52089E0",
+   "manual": true,
+   "text": "dvar_sprintLeap_forwardVelocityScale"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x52089E8",
    "manual": true,
    "text": "dvar_spaceshipHackServerToClientDobj"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52089F0",
+   "manual": true,
+   "text": "dvar_sprintLeap_minSprintTimeMs"
   },
   {
    "module": "iw7_ship.exe",
@@ -15845,6 +15911,1734 @@
    "address": "0x5208A58",
    "manual": true,
    "text": "dvar_spaceshipAccessibleADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A60",
+   "manual": true,
+   "text": "dvar_groundPound_buttonHoldTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A68",
+   "manual": true,
+   "text": "dvar_groundPound_landedImmobileTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A70",
+   "manual": true,
+   "text": "dvar_groundPound_hoverTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A78",
+   "manual": true,
+   "text": "dvar_groundPound_horizontalAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A80",
+   "manual": true,
+   "text": "dvar_groundPound_horizontalSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A88",
+   "manual": true,
+   "text": "dvar_groundPound_forwardBias"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A90",
+   "manual": true,
+   "text": "dvar_groundPound_verticalAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208A98",
+   "manual": true,
+   "text": "dvar_groundPound_verticalSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AA0",
+   "manual": true,
+   "text": "dvar_groundPound_verticalInitialSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AA8",
+   "manual": true,
+   "text": "dvar_groundPound_viewDipScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AB0",
+   "manual": true,
+   "text": "dvar_groundPound_minActivateHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AB8",
+   "manual": true,
+   "text": "dvar_groundPound_disableAfterWallRunTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AC0",
+   "manual": true,
+   "text": "dvar_offhandShield_toggles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AC8",
+   "manual": true,
+   "text": "dvar_offhandShield_useCustomShader"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AD0",
+   "manual": true,
+   "text": "dvar_offhandShield_outlineMode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AD8",
+   "manual": true,
+   "text": "dvar_mantle_enable"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AE0",
+   "manual": true,
+   "text": "dvar_teleport_ledgePushMaxHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AE8",
+   "manual": true,
+   "text": "dvar_teleport_distanceMin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AF0",
+   "manual": true,
+   "text": "dvar_teleport_distanceMax"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208AF8",
+   "manual": true,
+   "text": "dvar_teleport_pitchAngle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B00",
+   "manual": true,
+   "text": "dvar_teleport_maxLedgeHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B08",
+   "manual": true,
+   "text": "dvar_teleport_collisionWithdrawDistance"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B18",
+   "manual": true,
+   "text": "dvar_teleport_startBlurTarget"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B20",
+   "manual": true,
+   "text": "dvar_teleport_startBlurDurationMs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B28",
+   "manual": true,
+   "text": "dvar_teleport_endBlurTarget"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B30",
+   "manual": true,
+   "text": "dvar_teleport_endBlurDurationMs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B38",
+   "manual": true,
+   "text": "dvar_perk_weapSpreadMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B40",
+   "manual": true,
+   "text": "dvar_perk_weapReloadMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B48",
+   "manual": true,
+   "text": "dvar_teleport_minDistance"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B50",
+   "manual": true,
+   "text": "dvar_perk_weapReloadMultiplierEmpty"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B58",
+   "manual": true,
+   "text": "dvar_teleport_mantleCollisionFix"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B60",
+   "manual": true,
+   "text": "dvar_perk_weapReloadMultiplierEmptyOnLowAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B68",
+   "manual": true,
+   "text": "dvar_perk_extraBreath"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B70",
+   "manual": true,
+   "text": "dvar_perk_improvedExtraBreath"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B78",
+   "manual": true,
+   "text": "dvar_perk_bulletPenetrationMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B80",
+   "manual": true,
+   "text": "dvar_perk_parabolicRadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B88",
+   "manual": true,
+   "text": "dvar_perk_parabolicAngle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B90",
+   "manual": true,
+   "text": "dvar_perk_parabolicIcon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208B98",
+   "manual": true,
+   "text": "dvar_perk_sprintMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BA0",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsRifleAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BA8",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsSniperAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BB0",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsMGAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BB8",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsSMGAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BC0",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsSpreadAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BC8",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsPistolAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BD0",
+   "manual": true,
+   "text": "dvar_perk_extendedMagsBeamAmmo"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BD8",
+   "manual": true,
+   "text": "dvar_perk_lightWeightViewBobScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BE0",
+   "manual": true,
+   "text": "dvar_perk_quickDrawSpeedScaleSP"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BE8",
+   "manual": true,
+   "text": "dvar_perk_quickDrawSpeedScaleSniperSP"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BF0",
+   "manual": true,
+   "text": "dvar_perk_fastSnipeScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208BF8",
+   "manual": true,
+   "text": "dvar_perk_sprintRecoveryMultiplierActual"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C00",
+   "manual": true,
+   "text": "dvar_perk_sprintRecoveryMultiplierVisual"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C08",
+   "manual": true,
+   "text": "dvar_perk_footstepVolumePlayer"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C10",
+   "manual": true,
+   "text": "dvar_perk_footstepVolumeAlly"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C18",
+   "manual": true,
+   "text": "dvar_perk_footstepVolumeEnemy"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C20",
+   "manual": true,
+   "text": "dvar_perk_footstepVolumeSelectiveHearingMin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C28",
+   "manual": true,
+   "text": "dvar_perk_longerTeleportMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C30",
+   "manual": true,
+   "text": "dvar_perk_explosiveArmorMultiplier"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C38",
+   "manual": true,
+   "text": "dvar_perk_marksmanNameDistanceScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C40",
+   "manual": true,
+   "text": "dvar_perk_marksmanNameAngleScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C48",
+   "manual": true,
+   "text": "dvar_friction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C50",
+   "manual": true,
+   "text": "dvar_targetAssist_targetMissiles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C58",
+   "manual": true,
+   "text": "dvar_targetAssist_shieldMaxAngle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C68",
+   "manual": true,
+   "text": "dvar_bg_fallDamageMaxHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C70",
+   "manual": true,
+   "text": "dvar_scriptable_debug_memory"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C78",
+   "manual": true,
+   "text": "dvar_scriptable_debug_reserved"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C80",
+   "manual": true,
+   "text": "dvar_scriptable_debug_defs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C88",
+   "manual": true,
+   "text": "dvar_scriptable_debug_defId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C90",
+   "manual": true,
+   "text": "dvar_scriptable_debug_instances"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208C98",
+   "manual": true,
+   "text": "dvar_scriptable_debug_instanceId"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CA0",
+   "manual": true,
+   "text": "dvar_scriptable_debugDisplayOffsetX"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CA8",
+   "manual": true,
+   "text": "dvar_scriptable_debugDisplayOffsetY"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CB0",
+   "manual": true,
+   "text": "dvar_scriptable_debugLinking"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CB8",
+   "manual": true,
+   "text": "dvar_scriptable_debugReservedCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CC0",
+   "manual": true,
+   "text": "dvar_sentry_placement_debug"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CC8",
+   "manual": true,
+   "text": "dvar_sentry_placement_feet_offset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CD0",
+   "manual": true,
+   "text": "dvar_sentry_placement_feet_trace_dist_z"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CD8",
+   "manual": true,
+   "text": "dvar_sentry_placement_trace_radius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CE0",
+   "manual": true,
+   "text": "dvar_sentry_placement_trace_radius_canon_safety"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CE8",
+   "manual": true,
+   "text": "dvar_sentry_placement_trace_dist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CF0",
+   "manual": true,
+   "text": "dvar_sentry_placement_trace_pitch"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208CF8",
+   "manual": true,
+   "text": "dvar_sentry_placement_trace_min_normal"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D00",
+   "manual": true,
+   "text": "dvar_turret_draw_locations"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D08",
+   "manual": true,
+   "text": "dvar_grapple_max_distance"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D10",
+   "manual": true,
+   "text": "dvar_grapple_min_distance"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D18",
+   "manual": true,
+   "text": "dvar_grapple_enemy_radius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D20",
+   "manual": true,
+   "text": "dvar_grapple_enemy_dist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D28",
+   "manual": true,
+   "text": "dvar_grapple_enemy_lerp"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D30",
+   "manual": true,
+   "text": "dvar_grapple_reject_ground_edge"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D38",
+   "manual": true,
+   "text": "dvar_grapple_indicator"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D40",
+   "manual": true,
+   "text": "dvar_grapple_indicator_clamp"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D48",
+   "manual": true,
+   "text": "dvar_player_sprintUnlimited"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D50",
+   "manual": true,
+   "text": "dvar_grapple_no_orient"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D58",
+   "manual": true,
+   "text": "dvar_g_coverWall_coverHealth"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D60",
+   "manual": true,
+   "text": "dvar_player_useLegacyFootstepParsing"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D68",
+   "manual": true,
+   "text": "dvar_g_coverWall_deathFxChanceToPlay"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D70",
+   "manual": true,
+   "text": "dvar_player_altAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D78",
+   "manual": true,
+   "text": "dvar_player_globalAccelScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D80",
+   "manual": true,
+   "text": "dvar_playerCharacterCollisionFriendlySoftPush"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208D90",
+   "manual": true,
+   "text": "dvar_player_limitedMovementLeftStickInputScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DA8",
+   "manual": true,
+   "text": "dvar_animscript_debug"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DB0",
+   "manual": true,
+   "text": "dvar_anim_aim_debug"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DB8",
+   "manual": true,
+   "text": "dvar_anim_aim_debug_factor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DC0",
+   "manual": true,
+   "text": "dvar_anim_debugSpeeds"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DC8",
+   "manual": true,
+   "text": "dvar_anim_disableSpeedScaledTransitions"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DD0",
+   "manual": true,
+   "text": "dvar_sv_rewindFilterUnsentPositions"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DD8",
+   "manual": true,
+   "text": "dvar_animDebug"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DE0",
+   "manual": true,
+   "text": "dvar_sv_rewindPoseArchive"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DE8",
+   "manual": true,
+   "text": "dvar_sv_testValue"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DF0",
+   "manual": true,
+   "text": "dvar_antilagAllowHighDetailBroadphaseArchive"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208DF8",
+   "manual": true,
+   "text": "dvar_antilagArchiveCap"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E00",
+   "manual": true,
+   "text": "dvar_antilagZeroG"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E08",
+   "manual": true,
+   "text": "dvar_player_adsResetFraction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E10",
+   "manual": true,
+   "text": "dvar_missileMacross"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E18",
+   "manual": true,
+   "text": "dvar_viewmodelGesturesResetForKillcam"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E20",
+   "manual": true,
+   "text": "dvar_gesture_use_priority_system"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E28",
+   "manual": true,
+   "text": "dvar_rewind_snapPositionVectors"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E30",
+   "manual": true,
+   "text": "dvar_rewind_dontStoreMantlePoints"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E38",
+   "manual": true,
+   "text": "dvar_rewind_failsafePositions"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E40",
+   "manual": true,
+   "text": "dvar_rewind_failsafePositionsForCP"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E48",
+   "manual": true,
+   "text": "dvar_rewind_enableStanceBugFix"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E50",
+   "manual": true,
+   "text": "dvar_offhandGestureBlendTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E58",
+   "manual": true,
+   "text": "dvar_bullet_penetration_damage"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E60",
+   "manual": true,
+   "text": "dvar_bullet_penetrationHitsClients"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E68",
+   "manual": true,
+   "text": "dvar_bullet_penetrationActorHitsActors"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E70",
+   "manual": true,
+   "text": "dvar_bg_sprintLoopTimeScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E78",
+   "manual": true,
+   "text": "dvar_bg_allowMeleeDuringWeaponRaise"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E80",
+   "manual": true,
+   "text": "dvar_bg_enable_stowed_weapons"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E88",
+   "manual": true,
+   "text": "dvar_bg_quickWeaponSwitchSpeedScaleSP"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E90",
+   "manual": true,
+   "text": "dvar_bg_disableWeaponFirstRaiseAnims"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208E98",
+   "manual": true,
+   "text": "dvar_bg_iw7JitterFix"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EA0",
+   "manual": true,
+   "text": "dvar_bg_iw7ReloadSprintFix"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EA8",
+   "manual": true,
+   "text": "dvar_bg_allowMeleeComboInterrupts"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EB0",
+   "manual": true,
+   "text": "dvar_bg_timeRequiredInMeleeBeforeInterrupt"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EB8",
+   "manual": true,
+   "text": "dvar_hifi_data_method"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EC0",
+   "manual": true,
+   "text": "dvar_hifi_data_optimize_epsilon"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EC8",
+   "manual": true,
+   "text": "dvar_bg_viewKickScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208ED0",
+   "manual": true,
+   "text": "dvar_bg_viewKickMax"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208ED8",
+   "manual": true,
+   "text": "dvar_bg_viewKickMin"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EE0",
+   "manual": true,
+   "text": "dvar_spaceJumpMinTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EE8",
+   "manual": true,
+   "text": "dvar_bg_viewKickScaleNonADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EF0",
+   "manual": true,
+   "text": "dvar_spaceJumpSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208EF8",
+   "manual": true,
+   "text": "dvar_spaceJumpDebug"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F00",
+   "manual": true,
+   "text": "dvar_bg_viewKickMaxNonADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F08",
+   "manual": true,
+   "text": "dvar_spaceJumpTimerTakeoff"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F10",
+   "manual": true,
+   "text": "dvar_spaceJumpTimerLand"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F18",
+   "manual": true,
+   "text": "dvar_spaceJumpTimerFail"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F20",
+   "manual": true,
+   "text": "dvar_bg_viewKickMinNonADS"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F28",
+   "manual": true,
+   "text": "dvar_spaceJumpTimerTakeoffUseAnimTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F30",
+   "manual": true,
+   "text": "dvar_spaceJumpDeathAngularVelocity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F38",
+   "manual": true,
+   "text": "dvar_player_view_pitch_up"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F40",
+   "manual": true,
+   "text": "dvar_spaceJumpDeathLinearVelocity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F48",
+   "manual": true,
+   "text": "dvar_spaceJumpDeathAngularLerpStrength"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F50",
+   "manual": true,
+   "text": "dvar_player_view_pitch_down"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F58",
+   "manual": true,
+   "text": "dvar_spaceJumpCoverTraceRadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F60",
+   "manual": true,
+   "text": "dvar_spaceJumpCoverTraceOffset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F68",
+   "manual": true,
+   "text": "dvar_bg_viewBobMax"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F70",
+   "manual": true,
+   "text": "dvar_spaceJumpCoverTraceDist"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F78",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeSprinting"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F80",
+   "manual": true,
+   "text": "dvar_spaceJumpFlatNormalCheck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F88",
+   "manual": true,
+   "text": "dvar_spaceJumpFlatDistCheck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F90",
+   "manual": true,
+   "text": "dvar_spaceJumpHeightCheck"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208F98",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeCharging"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FA0",
+   "manual": true,
+   "text": "dvar_spaceJumpCurveTimeVignette"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FA8",
+   "manual": true,
+   "text": "dvar_spaceJumpCurveTimeCombat"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FB0",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeStanding"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FB8",
+   "manual": true,
+   "text": "dvar_spaceJumpGrappleAccelTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FC0",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeStandingAds"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FC8",
+   "manual": true,
+   "text": "dvar_spaceJumpGrappleTimerCancel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FD0",
+   "manual": true,
+   "text": "dvar_spaceJumpGrappleViewRange"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FD8",
+   "manual": true,
+   "text": "dvar_spaceJumpGrappleLandPitchDown"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FE0",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeDucked"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FE8",
+   "manual": true,
+   "text": "dvar_spaceJumpGrappleLandPitchMover"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FF0",
+   "manual": true,
+   "text": "dvar_spaceJumpVignetteType"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5208FF8",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeDuckedAds"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209000",
+   "manual": true,
+   "text": "dvar_spaceJumpVignetteUnlinkWithTagOriginAngles"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209008",
+   "manual": true,
+   "text": "dvar_bg_viewBobAmplitudeProne"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209010",
+   "manual": true,
+   "text": "dvar_spaceJumpAllowAILandings"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209018",
+   "manual": true,
+   "text": "dvar_spaceJumpSpringCamActive"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209020",
+   "manual": true,
+   "text": "dvar_bg_viewBobTransTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209028",
+   "manual": true,
+   "text": "dvar_spaceJumpSpringCamMaxAngle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209030",
+   "manual": true,
+   "text": "dvar_spaceJumpSpringCamStrength"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209038",
+   "manual": true,
+   "text": "dvar_spaceJumpLandGestureTimeOffset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209040",
+   "manual": true,
+   "text": "dvar_bg_viewBobConstantAmplitude"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209048",
+   "manual": true,
+   "text": "dvar_bg_viewIdleMoveZeroGrav"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209050",
+   "manual": true,
+   "text": "dvar_bg_weaponIdleMoveZeroGrav"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209058",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeBase"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209060",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeSprinting"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209068",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeStanding"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209070",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeDucked"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209078",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeProne"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209080",
+   "manual": true,
+   "text": "dvar_bg_weaponBobAmplitudeRoll"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209088",
+   "manual": true,
+   "text": "dvar_player_sprintSpeedScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209090",
+   "manual": true,
+   "text": "dvar_player_meleeDoComplexCheckIfHitNonPlayer"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209098",
+   "manual": true,
+   "text": "dvar_player_swimSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090A0",
+   "manual": true,
+   "text": "dvar_player_swimAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090A8",
+   "manual": true,
+   "text": "dvar_player_swimFriction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090B0",
+   "manual": true,
+   "text": "dvar_player_swimVerticalSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090B8",
+   "manual": true,
+   "text": "dvar_player_swimVerticalAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090C0",
+   "manual": true,
+   "text": "dvar_player_swimVerticalFriction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090C8",
+   "manual": true,
+   "text": "dvar_player_swimWaterCurrent"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090D0",
+   "manual": true,
+   "text": "dvar_player_swimForwardSettleTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090D8",
+   "manual": true,
+   "text": "dvar_player_spaceViewHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090E0",
+   "manual": true,
+   "text": "dvar_player_spaceCapsuleHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090E8",
+   "manual": true,
+   "text": "dvar_actor_spaceLightingOffset"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090F0",
+   "manual": true,
+   "text": "dvar_player_spaceEnabled"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52090F8",
+   "manual": true,
+   "text": "dvar_player_viewmodelMoveAnimScale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209100",
+   "manual": true,
+   "text": "dvar_player_viewmodelNoWeaponSprintCycleMs"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209108",
+   "manual": true,
+   "text": "dvar_player_zeroGravSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209110",
+   "manual": true,
+   "text": "dvar_player_zeroGravAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209120",
+   "manual": true,
+   "text": "dvar_player_zeroGravBoostScalar"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209128",
+   "manual": true,
+   "text": "dvar_player_zeroGravRollAcceleration"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209130",
+   "manual": true,
+   "text": "dvar_player_zeroGravRollVelocityMax"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209138",
+   "manual": true,
+   "text": "dvar_player_zeroGravRollFriction"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209140",
+   "manual": true,
+   "text": "dvar_player_zeroGravDisableWalk"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209148",
+   "manual": true,
+   "text": "dvar_player_zeroGravWorldUp"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209150",
+   "manual": true,
+   "text": "dvar_player_zeroGravWorldUpRate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209158",
+   "manual": true,
+   "text": "dvar_player_zeroGravForceDir"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209160",
+   "manual": true,
+   "text": "dvar_player_zeroGravAutoLevel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209168",
+   "manual": true,
+   "text": "dvar_player_zeroGravAutoLevelDeadZone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209170",
+   "manual": true,
+   "text": "dvar_bg_viewKickRandom"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209178",
+   "manual": true,
+   "text": "dvar_bg_swingSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209180",
+   "manual": true,
+   "text": "dvar_bg_fastSwingSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209188",
+   "manual": true,
+   "text": "dvar_bg_torsoSwingSpeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209190",
+   "manual": true,
+   "text": "dvar_bg_torsoSwingSpeedCameraIndependentMovement"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209198",
+   "manual": true,
+   "text": "dvar_bg_bulletExplDmgFactor"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091A0",
+   "manual": true,
+   "text": "dvar_bg_alienBulletExplRadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091A8",
+   "manual": true,
+   "text": "dvar_bg_bulletExplRadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091B0",
+   "manual": true,
+   "text": "dvar_player_breath_snd_lerp"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091B8",
+   "manual": true,
+   "text": "dvar_player_breath_snd_delay"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091C0",
+   "manual": true,
+   "text": "dvar_bg_ground_thrown_off_min_anims"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091C8",
+   "manual": true,
+   "text": "dvar_bg_shock_soundLoop"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091D0",
+   "manual": true,
+   "text": "dvar_bg_shock_soundLoopSilent"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091D8",
+   "manual": true,
+   "text": "dvar_bg_shock_soundEnd"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091E0",
+   "manual": true,
+   "text": "dvar_bg_shock_soundEndAbort"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091E8",
+   "manual": true,
+   "text": "dvar_bg_shock_screenType"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091F0",
+   "manual": true,
+   "text": "dvar_bg_shock_screenBlurBlendTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52091F8",
+   "manual": true,
+   "text": "dvar_bg_shock_screenBlurBlendFadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209200",
+   "manual": true,
+   "text": "dvar_bg_shock_screenFlashWhiteFadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209208",
+   "manual": true,
+   "text": "dvar_bg_shock_screenFlashShotFadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209210",
+   "manual": true,
+   "text": "dvar_bg_shock_viewKickPeriod"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209218",
+   "manual": true,
+   "text": "dvar_bg_shock_viewKickRadius"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209220",
+   "manual": true,
+   "text": "dvar_bg_shock_viewKickFadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209228",
+   "manual": true,
+   "text": "dvar_bg_shock_sound"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209230",
+   "manual": true,
+   "text": "dvar_bg_shock_soundFadeInTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209238",
+   "manual": true,
+   "text": "dvar_bg_shock_soundFadeOutTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209240",
+   "manual": true,
+   "text": "dvar_bg_shock_soundLoopFadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209248",
+   "manual": true,
+   "text": "dvar_bg_shock_soundLoopEndDelay"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209250",
+   "manual": true,
+   "text": "dvar_bg_shock_soundAudioZone"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209258",
+   "manual": true,
+   "text": "dvar_bg_shock_soundModEndDelay"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209260",
+   "manual": true,
+   "text": "dvar_bg_shock_lookControl"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209268",
+   "manual": true,
+   "text": "dvar_bg_shock_lookControl_maxpitchspeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209270",
+   "manual": true,
+   "text": "dvar_bg_shock_lookControl_maxyawspeed"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209278",
+   "manual": true,
+   "text": "dvar_bg_shock_lookControl_mousesensitivityscale"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209280",
+   "manual": true,
+   "text": "dvar_bg_shock_lookControl_fadeTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209288",
+   "manual": true,
+   "text": "dvar_bg_shock_movement"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209298",
+   "manual": true,
+   "text": "dvar_useTagFlashSilenced"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092A0",
+   "manual": true,
+   "text": "dvar_bg_shieldHitEncodeWidthWorld"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092A8",
+   "manual": true,
+   "text": "dvar_bg_shieldHitEncodeHeightWorld"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092B0",
+   "manual": true,
+   "text": "dvar_bg_shieldHitEncodeWidthVM"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092B8",
+   "manual": true,
+   "text": "dvar_bg_shieldHitEncodeHeightVM"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092C0",
+   "manual": true,
+   "text": "dvar_missileRemoteSteerPitchRange"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092C8",
+   "manual": true,
+   "text": "dvar_missileRemoteFOV"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092D0",
+   "manual": true,
+   "text": "dvar_missileRemoteSteerPitchRate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092D8",
+   "manual": true,
+   "text": "dvar_missileRemoteSteerYawRate"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092E0",
+   "manual": true,
+   "text": "dvar_ai_debugEntIndex"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092E8",
+   "manual": true,
+   "text": "dvar_bg_useNewAnimOverrideAlgorithm"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092F0",
+   "manual": true,
+   "text": "dvar_bg_underbarrelWeaponEnabled"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x52092F8",
+   "manual": true,
+   "text": "dvar_eventSystemDumpLargest"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209300",
+   "manual": true,
+   "text": "dvar_bg_cinematicFullscreen"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209308",
+   "manual": true,
+   "text": "dvar_bg_cinematicAboveUI"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209310",
+   "manual": true,
+   "text": "dvar_turret_adsEnabled"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209318",
+   "manual": true,
+   "text": "dvar_turret_adsTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209320",
+   "manual": true,
+   "text": "dvar_ai_debugOverlay"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209330",
+   "manual": true,
+   "text": "dvar_clientSideEffects"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209338",
+   "manual": true,
+   "text": "dvar_bg_enableHoldWeapNextToToggleAltMode"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209340",
+   "manual": true,
+   "text": "dvar_sprint_allowRestore"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209348",
+   "manual": true,
+   "text": "dvar_sprint_allowReload"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209350",
+   "manual": true,
+   "text": "dvar_bg_minimizedPromptFadeInDistanceMult"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209358",
+   "manual": true,
+   "text": "dvar_bg_useholdtime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209360",
+   "manual": true,
+   "text": "dvar_bg_keyboarduseholdtime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209368",
+   "manual": true,
+   "text": "dvar_cursorHintControlLockSnapVelocity"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209370",
+   "manual": true,
+   "text": "dvar_pmove_snap_world_up"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209378",
+   "manual": true,
+   "text": "dvar_player_isInZeroGLevel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209380",
+   "manual": true,
+   "text": "dvar_scrAgent_ragdollMaxImpulse"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209388",
+   "manual": true,
+   "text": "dvar_scrAgent_ragdollImpulseZ"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209390",
+   "manual": true,
+   "text": "dvar_bg_attachHeadAsLastModel"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5209398",
+   "manual": true,
+   "text": "dvar_offsetTurretPos"
   },
   {
    "module": "iw7_ship.exe",
@@ -15980,6 +17774,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x520C658",
+   "manual": true,
+   "text": "dvar_jump_height"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x520C660",
    "manual": true,
    "text": "dvar_spaceshipRoll"
@@ -15995,6 +17795,12 @@
    "address": "0x520C670",
    "manual": true,
    "text": "dvar_spaceshipBoostStopAngle"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x520C678",
+   "manual": true,
+   "text": "dvar_jump_slowdownEnable"
   },
   {
    "module": "iw7_ship.exe",
@@ -16073,6 +17879,18 @@
    "address": "0x520C6E0",
    "manual": true,
    "text": "dvar_spaceshipThrustAnimBlendTime"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x520C6E8",
+   "manual": true,
+   "text": "dvar_vehHelicopterControlsAltitude"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x520C6F0",
+   "manual": true,
+   "text": "dvar_bg_vehicleDebug"
   },
   {
    "module": "iw7_ship.exe",
@@ -16364,6 +18182,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x520C888",
+   "manual": true,
+   "text": "dvar_doubleJump_initialUpBoostAccel"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x520C890",
    "manual": true,
    "text": "dvar_spaceshipModulateRedirectWithDesires"
@@ -16373,6 +18197,12 @@
    "address": "0x520C898",
    "manual": true,
    "text": "dvar_spaceshipTerrainModeMaxFloorHeight"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x520C8A0",
+   "manual": true,
+   "text": "dvar_doubleJump_standardUpBoostAccel"
   },
   {
    "module": "iw7_ship.exe",
@@ -16409,6 +18239,12 @@
    "address": "0x520C8D0",
    "manual": true,
    "text": "dvar_spaceshipDogfightVelocityAddition"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x520C8D8",
+   "manual": true,
+   "text": "dvar_doubleJump_hoverOnly"
   },
   {
    "module": "iw7_ship.exe",
@@ -17774,6 +19610,18 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x525A248",
+   "manual": true,
+   "text": "g_partyStateSmall"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x525A250",
+   "manual": true,
+   "text": "g_partyStateLarge"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x52A80B8",
    "manual": true,
    "text": "g_fastfileLoadPhase"
@@ -17825,6 +19673,24 @@
    "address": "0x53E7360",
    "manual": true,
    "text": "dvar_db_discErrorVerbose"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5A49A80",
+   "manual": true,
+   "text": "com_exclusiveLock"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5A49A84",
+   "manual": true,
+   "text": "com_databaseLock"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5A69AD0",
+   "manual": true,
+   "text": "com_dbQuiesceRequest"
   },
   {
    "module": "iw7_ship.exe",
@@ -18338,6 +20204,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x5D280C0",
+   "manual": true,
+   "text": "g_missileAttractors"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x5D5BA1C",
    "manual": true,
    "text": "scr_physCastType0"
@@ -18362,6 +20234,30 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x5D5C278",
+   "manual": true,
+   "text": "scr_str_kills"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C3E0",
+   "manual": true,
+   "text": "scr_str_scoreboardPlayerCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C49C",
+   "manual": true,
+   "text": "scr_str_attacker"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5D5C674",
+   "manual": true,
+   "text": "scr_str_combosequence"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x5D5F908",
    "manual": true,
    "text": "db_mapEntsAsset"
@@ -18383,6 +20279,12 @@
    "address": "0x5EEE470",
    "manual": true,
    "text": "dvar_com_playerProfile"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x5EEE4A8",
+   "manual": true,
+   "text": "g_ddlWriteRequest"
   },
   {
    "module": "iw7_ship.exe",
@@ -18812,6 +20714,24 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x6007A40",
+   "manual": true,
+   "text": "r_dobjFreeCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x602BD68",
+   "manual": true,
+   "text": "g_workerResumeEvent"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6041300",
+   "manual": true,
+   "text": "g_registeredCount"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x60A8BE0",
    "manual": true,
    "text": "scriptableSv_replicatedState"
@@ -18869,6 +20789,12 @@
    "address": "0x6B183DC",
    "manual": true,
    "text": "scr_outParamCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6B208E4",
+   "manual": true,
+   "text": "scr_timeoutStartMs"
   },
   {
    "module": "iw7_ship.exe",
@@ -18932,9 +20858,27 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x6B22AA8",
+   "manual": true,
+   "text": "sv_localKillRequested"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x6B2C508",
    "manual": true,
    "text": "sv_agentPool"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6B2CA2C",
+   "manual": true,
+   "text": "sv_disconnectPending"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6B2CCD4",
+   "manual": true,
+   "text": "sv_disconnectAckFlag"
   },
   {
    "module": "iw7_ship.exe",
@@ -19286,6 +21230,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x6B39898",
+   "manual": true,
+   "text": "sv_agentStateRing"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x6B398A0",
    "manual": true,
    "text": "sv_agentStateRingSize"
@@ -19295,6 +21245,12 @@
    "address": "0x6B398A4",
    "manual": true,
    "text": "sv_entityRingHead"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6B398B8",
+   "manual": true,
+   "text": "sv_clientRecordRing"
   },
   {
    "module": "iw7_ship.exe",
@@ -19313,6 +21269,12 @@
    "address": "0x6B398EC",
    "manual": true,
    "text": "sv_clientCount"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x6B39910",
+   "manual": true,
+   "text": "sv_clientBufferPool"
   },
   {
    "module": "iw7_ship.exe",
@@ -19667,6 +21629,12 @@
    "address": "0x74E0EE0",
    "manual": true,
    "text": "dvar_ui_missingMapName"
+  },
+  {
+   "module": "iw7_ship.exe",
+   "address": "0x7507730",
+   "manual": true,
+   "text": "g_playlistTable"
   },
   {
    "module": "iw7_ship.exe",

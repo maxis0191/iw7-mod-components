@@ -76,7 +76,7 @@ Lanes beside plain naming (same pattern: worklist, helper proposals, checker, me
 | Capacity limits | `limits_tool.py` | `docs/ENGINE-LIMITS.md` (166 limits, value checked against the guard constants) |
 | Script natives | `ops/engine/script_api.py` | `docs/SCRIPT-API.md` (argument and result kinds of 2,155 natives, 1,581 with a recovered signature) |
 | Name index | `names_index.py` | `docs/ENGINE-NAMES.md` |
-| Console variables | `ops/engine/dvars_doc.py`, `naming/dvar_globals.py` | `docs/ENGINE-DVARS.md` (2,278 dvars with type, default, range); each dvar handle global is named `dvar_<name>` |
+| Console variables | `ops/engine/dvars_doc.py`, `naming/dvar_globals.py` | `docs/ENGINE-DVARS.md` (2,577 dvars with type, default, range); each dvar handle global is named `dvar_<name>` |
 | Lua UI natives | `ops/engine/lui_api.py` | `docs/LUI-API.md` (873 natives, argument count and result kind) |
 | Debugger symbols | `ops/engine/export_symbols.py` | `ops/engine/symbols/`: csv, x64dbg labels (RVA from 0x140000000), Ghidra and IDA name files; names and addresses only |
 
