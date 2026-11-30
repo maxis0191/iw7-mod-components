@@ -2082,7 +2082,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the per-client block for a stance index: 0 stand, 1 crouch, 2 and 3 prone. | caller PlayerCmd_setstance"
+   "evidence": "Returns the per-client block for a stance index: 0 stand, 1 crouch, 2 and 3 prone. | caller PlayerCmd_setstance",
+   "review": "agree"
   },
   {
    "address": "14006A470",
@@ -2226,7 +2227,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns whether the archetype tree entry for the key holds a non-null loaded asset pointer. | caller GScr_archetypeassetloaded"
+   "evidence": "Returns whether the archetype tree entry for the key holds a non-null loaded asset pointer. | caller GScr_archetypeassetloaded",
+   "review": "agree"
   },
   {
    "address": "1400A97C0",
@@ -2758,7 +2760,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Gets the local client entity and writes its origin plus a weapon-based and angle-based offset. | callee CG_GetEntity; callee AngleVectors"
+   "evidence": "Gets the local client entity and writes its origin plus a weapon-based and angle-based offset. | callee CG_GetEntity; callee AngleVectors",
+   "review": "agree"
   },
   {
    "address": "1401194B0",
@@ -2766,7 +2769,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "printf-style wrapper that formats a message into a buffer and raises a fatal Com_Error. | callee Com_Error"
+   "evidence": "printf-style wrapper that formats a message into a buffer and raises a fatal Com_Error. | callee Com_Error",
+   "review": "agree"
   },
   {
    "address": "14011CE60",
@@ -2823,7 +2827,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Dispatches a camera token key by suffix to string, range or angle parsing. | callee SL_FindString"
+   "evidence": "Dispatches a camera token key by suffix to string, range or angle parsing. | callee SL_FindString",
+   "review": "agree"
   },
   {
    "address": "14011DFE0",
@@ -2920,7 +2925,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the storage slot of a variable, per player or global, for a given index. | caller LUI_CoD_LuaCall_GetOmnvar"
+   "evidence": "Returns the storage slot of a variable, per player or global, for a given index. | caller LUI_CoD_LuaCall_GetOmnvar",
+   "review": "agree"
   },
   {
    "address": "1401989A0",
@@ -2978,7 +2984,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Loops reading entity indices and their fields during a save-game load, erroring past the 0x800 entity limit. | callee CG_GetEntity; callee Com_Error"
+   "evidence": "Loops reading entity indices and their fields during a save-game load, erroring past the 0x800 entity limit. | callee CG_GetEntity; callee Com_Error",
+   "review": "agree"
   },
   {
    "address": "1402BE290",
@@ -3034,7 +3041,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Projects a world target to screen space and keeps its entity index if it is within a distance-scaled radius. | callee CG_WorldPosToScreenPosReal; callee ScrPlace_GetActivePlacement"
+   "evidence": "Projects a world target to screen space and keeps its entity index if it is within a distance-scaled radius. | callee CG_WorldPosToScreenPosReal; callee ScrPlace_GetActivePlacement",
+   "review": "agree"
   },
   {
    "address": "1402D75B0",
@@ -3162,7 +3170,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Copies four 0x80-byte zone slots from the save block, then unloads fastfile zones by flags when the flag byte is clear. | callee DB_UnloadFastfilesByZoneFlags; callee DB_Zones_GetInUseFlags"
+   "evidence": "Copies four 0x80-byte zone slots from the save block, then unloads fastfile zones by flags when the flag byte is clear. | callee DB_UnloadFastfilesByZoneFlags; callee DB_Zones_GetInUseFlags",
+   "review": "agree"
   },
   {
    "address": "140349BC0",
@@ -3298,7 +3307,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the player's xuid to the scoreboard Lua call only when the user is registered with the session. | caller LUI_CoD_LuaCall_GetScoreboardRowData; callee Session_GetXuid"
+   "evidence": "Returns the player's xuid to the scoreboard Lua call only when the user is registered with the session. | caller LUI_CoD_LuaCall_GetScoreboardRowData; callee Session_GetXuid",
+   "review": "agree"
   },
   {
    "address": "14037C550",
@@ -3371,7 +3381,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Reads indexed 0x40-byte records from the save-game stream during G_ReadSaveGameState, erroring past 0x500. | callee Com_Error"
+   "evidence": "Reads indexed 0x40-byte records from the save-game stream during G_ReadSaveGameState, erroring past 0x500. | callee Com_Error",
+   "review": "agree"
   },
   {
    "address": "1403D9FC0",
@@ -3564,7 +3575,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Copies the stored origin and angles into the entity when they differ, and syncs its time field. | callee memcmp"
+   "evidence": "Copies the stored origin and angles into the entity when they differ, and syncs its time field. | callee memcmp",
+   "review": "unsure"
   },
   {
    "address": "1403FB2D0",
@@ -3615,7 +3627,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Decodes a packed light record: three compressed vectors, two byte colours and three uints into floats. | caller PlayerCmd_setlightcolor"
+   "evidence": "Decodes a packed light record: three compressed vectors, two byte colours and three uints into floats. | caller PlayerCmd_setlightcolor",
+   "review": "agree"
   },
   {
    "address": "140400A60",
@@ -3676,7 +3689,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Finds the single entity matching a field value, pushes it to script, and errors if a second match exists. | callee Scr_ErrorInternal; caller GScr_getent"
+   "evidence": "Finds the single entity matching a field value, pushes it to script, and errors if a second match exists. | callee Scr_ErrorInternal; caller GScr_getent",
+   "review": "agree"
   },
   {
    "address": "14040AD60",
@@ -3684,7 +3698,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Walks the entity table and pushes every entity matching a field value into the script array. | callee Scr_ErrorInternal; caller GScr_getentarray"
+   "evidence": "Walks the entity table and pushes every entity matching a field value into the script array. | callee Scr_ErrorInternal; caller GScr_getentarray",
+   "review": "agree"
   },
   {
    "address": "14040B820",
@@ -3879,7 +3894,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Takes the first free 0x910-byte vehicle slot from a 64-entry pool, zeroes it, errors when full. | callee Com_Error"
+   "evidence": "Takes the first free 0x910-byte vehicle slot from a 64-entry pool, zeroes it, errors when full. | callee Com_Error",
+   "review": "unsure"
   },
   {
    "address": "140419AE0",
@@ -4329,7 +4345,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores pitch and yaw as short angles on the player state and derives its forward, right and up vectors. | callee AngleVectors"
+   "evidence": "Stores pitch and yaw as short angles on the player state and derives its forward, right and up vectors. | callee AngleVectors",
+   "review": "agree"
   },
   {
    "address": "140474230",
@@ -4381,7 +4398,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the game entity for a script entity object, raising a script error when the slot is not valid. | callee Scr_ErrorInternal; caller PlayerCmd__meth_8547"
+   "evidence": "Returns the game entity for a script entity object, raising a script error when the slot is not valid. | callee Scr_ErrorInternal; caller PlayerCmd__meth_8547",
+   "review": "agree"
   },
   {
    "address": "1404764B0",
@@ -4389,7 +4407,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Tests whether a move, extended by 30 units, crosses any boundary edge of the navigation data. | caller PlayerCmd_maymovetopoint"
+   "evidence": "Tests whether a move, extended by 30 units, crosses any boundary edge of the navigation data. | caller PlayerCmd_maymovetopoint",
+   "review": "agree"
   },
   {
    "address": "140476670",
@@ -4397,7 +4416,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Traces a move to a point using stand-height offsets and returns whether the move is allowed. | caller PlayerCmd_maymovetopoint"
+   "evidence": "Traces a move to a point using stand-height offsets and returns whether the move is allowed. | caller PlayerCmd_maymovetopoint",
+   "review": "agree"
   },
   {
    "address": "140477160",
@@ -4405,7 +4425,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Allocates an entity slot, sets its position and model handle and flags it as a drone for PlayerCmd_spawndrone. | caller PlayerCmd_spawndrone; callee Com_GameMode_SupportsFeature"
+   "evidence": "Allocates an entity slot, sets its position and model handle and flags it as a drone for PlayerCmd_spawndrone. | caller PlayerCmd_spawndrone; callee Com_GameMode_SupportsFeature",
+   "review": "unsure"
   },
   {
    "address": "14047A1C0",
@@ -4413,7 +4434,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores the turret entity on the player and marks it in use when the player-can-use check passes, else clears it. | caller PlayerCmd_useturret"
+   "evidence": "Stores the turret entity on the player and marks it in use when the player-can-use check passes, else clears it. | caller PlayerCmd_useturret",
+   "review": "agree"
   },
   {
    "address": "14047CA50",
@@ -4421,7 +4443,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Starts the prone transition timer and state for the player, with a stance argument, when called from PlayerCmd_enterprone. | caller PlayerCmd_enterprone"
+   "evidence": "Starts the prone transition timer and state for the player, with a stance argument, when called from PlayerCmd_enterprone. | caller PlayerCmd_enterprone",
+   "review": "agree"
   },
   {
    "address": "14047CBD0",
@@ -4429,7 +4452,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Ends the prone state timer for the player and stores the stance value when called from PlayerCmd_exitprone. | caller PlayerCmd_exitprone"
+   "evidence": "Ends the prone state timer for the player and stores the stance value when called from PlayerCmd_exitprone. | caller PlayerCmd_exitprone",
+   "review": "agree"
   },
   {
    "address": "140481D10",
@@ -4501,7 +4525,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Reads a fixed sequence of config strings from a stream and sets each one with SV_SetConfigString. | callee SV_SetConfigString"
+   "evidence": "Reads a fixed sequence of config strings from a stream and sets each one with SV_SetConfigString. | callee SV_SetConfigString",
+   "review": "agree"
   },
   {
    "address": "14048FD60",
@@ -4561,7 +4586,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Checks the feature, reads the script entity's relative anim arguments and applies them via a helper, for PlayerCmd_animrelative. | caller PlayerCmd_animrelative; callee Com_GameMode_SupportsFeature"
+   "evidence": "Checks the feature, reads the script entity's relative anim arguments and applies them via a helper, for PlayerCmd_animrelative. | caller PlayerCmd_animrelative; callee Com_GameMode_SupportsFeature",
+   "review": "unsure"
   },
   {
    "address": "140495E30",
@@ -4715,7 +4741,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "While the local server flag is busy it sleeps and rechecks, then returns whether the server is idle. | callee Com_IsAnyLocalServerRunning; callee Sleep"
+   "evidence": "While the local server flag is busy it sleeps and rechecks, then returns whether the server is idle. | callee Com_IsAnyLocalServerRunning; callee Sleep",
+   "review": "agree"
   },
   {
    "address": "1404AEE90",
@@ -4979,7 +5006,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores an int value in a datamodel slot as type 2 and notifies when it changes. | caller LUI_CoD_LuaCall_CreateServersDataModels"
+   "evidence": "Stores an int value in a datamodel slot as type 2 and notifies when it changes. | caller LUI_CoD_LuaCall_CreateServersDataModels",
+   "review": "agree"
   },
   {
    "address": "1404EE180",
@@ -5723,7 +5751,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Walks an entity list of a set and applies the per-entity visibility or solidity call to each element. | caller PlayerCmd_visiblesolid"
+   "evidence": "Walks an entity list of a set and applies the per-entity visibility or solidity call to each element. | caller PlayerCmd_visiblesolid",
+   "review": "unsure"
   },
   {
    "address": "1405525F0",
@@ -5903,7 +5932,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns a feature bitmask chosen by the active game mode and front-end state. | callee Com_GameMode_GetActiveGameMode; caller SV_ClientMP_DirectConnect"
+   "evidence": "Returns a feature bitmask chosen by the active game mode and front-end state. | callee Com_GameMode_GetActiveGameMode; caller SV_ClientMP_DirectConnect",
+   "review": "agree"
   },
   {
    "address": "1405B0A10",
@@ -5927,7 +5957,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Copies a 32-byte DDL state for an index, from a cache when it is enabled, otherwise by a fresh lookup. | caller LUI_CoD_LuaCall_GetRootDDLState"
+   "evidence": "Copies a 32-byte DDL state for an index, from a cache when it is enabled, otherwise by a fresh lookup. | caller LUI_CoD_LuaCall_GetRootDDLState",
+   "review": "agree"
   },
   {
    "address": "1405B15A0",
@@ -6179,7 +6210,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Finds the entry for an id and picks one of its values at random using the cumulative weights. | caller PlayerCmd_setanimstate"
+   "evidence": "Finds the entry for an id and picks one of its values at random using the cumulative weights. | caller PlayerCmd_setanimstate",
+   "review": "agree"
   },
   {
    "address": "1405EDFF0",
@@ -6630,7 +6662,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Applies a list of typed field bindings (bool, int, float, string, flag) to LUI models from a path. | callee LUI_Model_CreateModelFromPath; callee LUI_Model_SetString"
+   "evidence": "Applies a list of typed field bindings (bool, int, float, string, flag) to LUI models from a path. | callee LUI_Model_CreateModelFromPath; callee LUI_Model_SetString",
+   "review": "agree"
   },
   {
    "address": "1406AD8E0",
@@ -6751,7 +6784,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Clears the two seated-animation conditional bits when the game mode supports the features. | caller PlayerCmd_setseatedanimconditional; callee Com_GameMode_SupportsFeature"
+   "evidence": "Clears the two seated-animation conditional bits when the game mode supports the features. | caller PlayerCmd_setseatedanimconditional; callee Com_GameMode_SupportsFeature",
+   "review": "agree"
   },
   {
    "address": "1406F5C50",
@@ -6759,7 +6793,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Sets or clears the on-wall conditional bit when the game mode supports the feature. | caller PlayerCmd_setonwallanimconditional; callee Com_GameMode_SupportsFeature"
+   "evidence": "Sets or clears the on-wall conditional bit when the game mode supports the feature. | caller PlayerCmd_setonwallanimconditional; callee Com_GameMode_SupportsFeature",
+   "review": "agree"
   },
   {
    "address": "140715F10",
@@ -6767,7 +6802,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Scans the player's 15 weapon slot indices for a 16-byte weapon key and returns the slot or -1. | caller Weapon_AssignToSlot; caller G_GivePlayerWeapon"
+   "evidence": "Scans the player's 15 weapon slot indices for a 16-byte weapon key and returns the slot or -1. | caller Weapon_AssignToSlot; caller G_GivePlayerWeapon",
+   "review": "agree"
   },
   {
    "address": "14071BDF0",
@@ -6775,7 +6811,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Clears the viewmodel animation state flags for both slots, then rebuilds the weapon animation arrays. | caller PlayerCmd_hideviewmodel; callee PM_BuildWeaponAnimArrays"
+   "evidence": "Clears the viewmodel animation state flags for both slots, then rebuilds the weapon animation arrays. | caller PlayerCmd_hideviewmodel; callee PM_BuildWeaponAnimArrays",
+   "review": "agree"
   },
   {
    "address": "140731130",
@@ -6861,7 +6898,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the weapon reference when its weapon and variant index are valid, otherwise a fallback entry. | caller PlayerCmd_getweaponslist"
+   "evidence": "Returns the weapon reference when its weapon and variant index are valid, otherwise a fallback entry. | caller PlayerCmd_getweaponslist",
+   "review": "agree"
   },
   {
    "address": "14073C620",
@@ -6930,7 +6968,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Checks a weapon reference against weapon-def limits and slot counts, returning whether it may be given. | caller GScr_weaponcandrop"
+   "evidence": "Checks a weapon reference against weapon-def limits and slot counts, returning whether it may be given. | caller GScr_weaponcandrop",
+   "review": "agree"
   },
   {
    "address": "14074A890",
@@ -6956,7 +6995,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores a weapon's ammo stock value in its slot table, adding the slot when it is missing. | caller PlayerCmd_setweaponammostock"
+   "evidence": "Stores a weapon's ammo stock value in its slot table, adding the slot when it is missing. | caller PlayerCmd_setweaponammostock",
+   "review": "agree"
   },
   {
    "address": "14074EFA0",
@@ -7551,7 +7591,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the client slot record when its state is not free, otherwise a dummy record. | caller PlayerCmd_registerparty"
+   "evidence": "Returns the client slot record when its state is not free, otherwise a dummy record. | caller PlayerCmd_registerparty",
+   "review": "agree"
   },
   {
    "address": "1409CC340",
@@ -7559,7 +7600,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Copies the address and identity fields of an active client slot into a caller buffer. | caller GScr_setmatchclientip"
+   "evidence": "Copies the address and identity fields of an active client slot into a caller buffer. | caller GScr_setmatchclientip",
+   "review": "agree"
   },
   {
    "address": "1409CE110",
@@ -8105,11 +8147,12 @@
   },
   {
    "address": "140AEDE50",
-   "name": "Zone_CollectNearest",
+   "name": "Zone_FindNearestUsable",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Gathers candidate zones near an origin, sorts them by distance and returns the list to getzonenearest. | caller GScr_getzonenearest"
+   "evidence": "Gathers candidate zones near an origin, sorts them by distance and returns the list to getzonenearest. | caller GScr_getzonenearest",
+   "review": "renamed by reviewer"
   },
   {
    "address": "140AEF610",
@@ -8144,7 +8187,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Transforms a point in place by the zone's stored 3x4 matrix, found from the zone index in the object. | caller GScr_getzoneorigin"
+   "evidence": "Transforms a point in place by the zone's stored 3x4 matrix, found from the zone index in the object. | caller GScr_getzoneorigin",
+   "review": "agree"
   },
   {
    "address": "140AF6310",
@@ -8333,7 +8377,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Adds ammo to a weapon up to its maximum, placing it in the clip or stock pool, from G_InitializeAmmo. | caller G_InitializeAmmo"
+   "evidence": "Adds ammo to a weapon up to its maximum, placing it in the clip or stock pool, from G_InitializeAmmo. | caller G_InitializeAmmo",
+   "review": "agree"
   },
   {
    "address": "140B211A0",
@@ -8386,7 +8431,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Maps a script entity ref to its g_entities slot, raising a script error on a bad or unused entity. | callee Scr_ErrorInternal"
+   "evidence": "Maps a script entity ref to its g_entities slot, raising a script error on a bad or unused entity. | callee Scr_ErrorInternal",
+   "review": "agree"
   },
   {
    "address": "140B4FF10",
@@ -8429,7 +8475,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Reads a script argument by omnvar value type (int, time, error-checked range) and stores it in the omnvar slot. | callee Scr_GetInt; caller GScr_setomnvar"
+   "evidence": "Reads a script argument by omnvar value type (int, time, error-checked range) and stores it in the omnvar slot. | callee Scr_GetInt; caller GScr_setomnvar",
+   "review": "agree"
   },
   {
    "address": "140B50C10",
@@ -8620,7 +8667,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Clears a script model's pending animation state, releasing the bound object when it had one. | caller PlayerCmd_scriptmodelclearanim"
+   "evidence": "Clears a script model's pending animation state, releasing the bound object when it had one. | caller PlayerCmd_scriptmodelclearanim",
+   "review": "agree"
   },
   {
    "address": "140B61A80",
@@ -8646,7 +8694,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Builds an entity trajectory that moves linearly to a target over a duration, with optional accel and decel. | caller PlayerCmd_moveto"
+   "evidence": "Builds an entity trajectory that moves linearly to a target over a duration, with optional accel and decel. | caller PlayerCmd_moveto",
+   "review": "agree"
   },
   {
    "address": "140B63CC0",
@@ -8680,7 +8729,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores a client's spawn weapon and applies it or sends it on, depending on the client's state. | caller PlayerCmd_setspawnweapon"
+   "evidence": "Stores a client's spawn weapon and applies it or sends it on, depending on the client's state. | caller PlayerCmd_setspawnweapon",
+   "review": "agree"
   },
   {
    "address": "140B6B9B0",
@@ -8916,7 +8966,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Drains queued input and video events, routing each to input hooks or the command buffer. | callee Com_Error; caller hook_scheduler_140B8E2D0"
+   "evidence": "Drains queued input and video events, routing each to input hooks or the command buffer. | callee Com_Error; caller hook_scheduler_140B8E2D0",
+   "review": "agree"
   },
   {
    "address": "140B8EBA0",
@@ -9005,15 +9056,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Writes up to 64 bits into a msg buffer at its bit position, flagging overflow when full. | caller SV_ClientMP_DirectConnect"
-  },
-  {
-   "address": "140BB4180",
-   "name": "MSG_WriteBits32",
-   "kind": "function",
-   "by": "haiku",
-   "date": "2026-11-30",
-   "evidence": "Writes up to 32 bits into a msg buffer, with a fast path for aligned 32-bit writes. | caller GScr_startpodium"
+   "evidence": "Writes up to 64 bits into a msg buffer at its bit position, flagging overflow when full. | caller SV_ClientMP_DirectConnect",
+   "review": "agree"
   },
   {
    "address": "140BC3CB0",
@@ -9183,7 +9227,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Looks up a named script variable in its table and returns the stored value, or -1 if absent. | callee FindVariable; caller GScr_getent"
+   "evidence": "Looks up a named script variable in its table and returns the stored value, or -1 if absent. | callee FindVariable; caller GScr_getent",
+   "review": "agree"
   },
   {
    "address": "140C0A1D0",
@@ -9728,7 +9773,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Takes two spin-locked flags, then calls each client above state 3 with the same arguments. | caller SV_SetConfigString"
+   "evidence": "Takes two spin-locked flags, then calls each client above state 3 with the same arguments. | caller SV_SetConfigString",
+   "review": "unsure"
   },
   {
    "address": "140C54300",
@@ -9810,7 +9856,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Finds the connected client whose base address matches, refreshing its stored port on a match. | callee NET_CompareBaseAdr"
+   "evidence": "Finds the connected client whose base address matches, refreshing its stored port on a match. | callee NET_CompareBaseAdr",
+   "review": "agree"
   },
   {
    "address": "140C59000",
@@ -10336,7 +10383,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Normalizes a 2D vector in place and returns its previous length. | caller PlayerCmd_logmatchdatadeath"
+   "evidence": "Normalizes a 2D vector in place and returns its previous length. | caller PlayerCmd_logmatchdatadeath",
+   "review": "agree"
   },
   {
    "address": "140CE5D00",
@@ -10575,7 +10623,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Compares at most N bytes of two strings and returns -1, 0 or 1, as strncmp does. | caller Fx_ParseExploder; caller Fx_ParseLoopSound"
+   "evidence": "Compares at most N bytes of two strings and returns -1, 0 or 1, as strncmp does. | caller Fx_ParseExploder; caller Fx_ParseLoopSound",
+   "review": "agree"
   },
   {
    "address": "140CFB1B0",
@@ -10795,7 +10844,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns a 31-bit pseudo-random value scaled from the CPU timestamp counter (rdtsc). | caller GScr_setmatchdataid"
+   "evidence": "Returns a 31-bit pseudo-random value scaled from the CPU timestamp counter (rdtsc). | caller GScr_setmatchdataid",
+   "review": "unsure"
   },
   {
    "address": "140D59BB0",
