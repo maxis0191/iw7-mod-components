@@ -2113,6 +2113,14 @@
    "review": "agree"
   },
   {
+   "address": "1400707A0",
+   "name": "Player_SetWorldUpReferenceMatrix",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a 3x3 matrix from the given angles and multiplies it into the player state world-up reference matrix. | callee hook_engine_140CE6240; caller PlayerCmd_setworldupreferenceangles"
+  },
+  {
    "address": "140070C50",
    "name": "WorldUp_SetReference",
    "kind": "function",
@@ -2144,6 +2152,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses vision file key/value settings such as colorization curve and fog sun flags. | string 14143F780"
+  },
+  {
+   "address": "1400906C0",
+   "name": "NET_RecordClientPerfSample",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Records a client net timing delta into a per-client ring buffer when the client net perf dvar is on and not in the front end. | callee Com_FrontEnd_IsInFrontEnd; caller CG_DrawActiveFrame"
   },
   {
    "address": "140093B10",
@@ -2245,6 +2261,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Stores a name string and two numeric values as the frontend cinematic camera arguments. | caller GScr_frontendscenecameracinematic"
+  },
+  {
+   "address": "1400A9A40",
+   "name": "Com_OverdriveStop",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Clears flag bit 0x40 on the state and calls Com_OverdriveEndEvent to end overdrive. | callee Com_OverdriveEndEvent"
   },
   {
    "address": "1400A9BB0",
@@ -2918,6 +2942,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Clears the active flag of one offhand slot and recreates its fired model from the path built from the slot index. | string 1414568B0; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "14017C900",
+   "name": "Omnvar_ResolveByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up an omnvar index by name, fetches its slot, and returns the value offset from the slot and definition. | callee Omnvar_FindIndexByName; callee Omnvar_GetSlot"
   },
   {
    "address": "14017CA90",
@@ -4205,6 +4237,14 @@
    "date": "2026-11-30",
    "evidence": "Scans the active nav volume table and returns the entry nearest a point within range. | caller GScr_getclosestpointonnavmesh",
    "review": "agree"
+  },
+  {
+   "address": "140444230",
+   "name": "Nav_FindVolumeById",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans the nav volume list for the entry whose id matches the argument, or returns the pool end when it is null. | caller GScr_createnavlink"
   },
   {
    "address": "140447630",
@@ -7282,6 +7322,14 @@
    "evidence": "Client extrapolation check that logs cl_extrapolate frame, snap and ping timing when prev and next snapshots differ. | string 1414CFC90"
   },
   {
+   "address": "14099E7F0",
+   "name": "CG_GameMessagePrintFiltered",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Drops game message types suppressed by the cl_noprint and cl_lessprint dvars, then prints the rest. | caller CG_Utils_GameMessage"
+  },
+  {
    "address": "14099FCA0",
    "name": "UI_PulseTextVisibleChars",
    "kind": "function",
@@ -8076,6 +8124,14 @@
    "evidence": "Looks up a vectorfields/ asset header through DB_FindXAssetHeader and returns whether it resolved. | string 1414DF710; callee DB_FindXAssetHeader"
   },
   {
+   "address": "140ADABD0",
+   "name": "Sentient_CachedCanSee",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns a visibility result cached for the current game time, recomputing it only when the cache is stale. | caller PlayerCmd_cansee"
+  },
+  {
    "address": "140ADAF80",
    "name": "Weapon_GetMuzzlePosAngles",
    "kind": "function",
@@ -8733,6 +8789,14 @@
    "review": "agree"
   },
   {
+   "address": "140B6B7D0",
+   "name": "G_SetPlayerWeapon",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Validates a player's weapon ref, then copies it into the player's weapon state fields after a switch-check. | caller G_GivePlayerWeapon; caller PlayerCmd_switchtooffhand"
+  },
+  {
    "address": "140B6B9B0",
    "name": "G_TakePlayerWeapon",
    "kind": "function",
@@ -8846,6 +8910,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Writes a persistent data value and raises an error when its DDL type is not string. | string 1415058E0; callee DDL_GetType"
+  },
+  {
+   "address": "140B854A0",
+   "name": "DDL_SetRoundedVec3",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rounds three float components to ints and writes each into a DDL array element. | callee DDL_GetArrayElement; caller PlayerCmd_logmatchdatadeath"
   },
   {
    "address": "140B85570",
@@ -9615,12 +9687,28 @@
    "evidence": "Turns button bits into attack, goStand and stance client commands via the bot-command strings. | string 141510768"
   },
   {
+   "address": "140C3BD70",
+   "name": "SV_IsClientConnected",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns true when a server client slot's state field equals 2 (connected) on a supported game mode. | callee Com_GameMode_SupportsFeature; caller GScr_isbot"
+  },
+  {
    "address": "140C3D5D0",
    "name": "Bot_PersonalityFromName",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Matches a personality name such as run_and_gun in a table, returning its index; called from PlayerCmd_botsetpersonality. | string 141510180; caller PlayerCmd_botsetpersonality"
+  },
+  {
+   "address": "140C3D870",
+   "name": "G_SetEntityAttacker",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks an active entity, stores it as the attacker ref via G_SetEntityRef and runs the attacker update. | callee G_SetEntityRef; caller PlayerCmd_setagentattacker"
   },
   {
    "address": "140C45230",
@@ -10878,6 +10966,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Applies suit material override transitions and raises an error on unsupported target types. | string 141529F00; callee Com_Error"
+  },
+  {
+   "address": "140D5E030",
+   "name": "Model_FindPartByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks a model's part list comparing names case-insensitively and returns the matching part index or 0xff. | callee I_stricmp; caller PlayerCmd_hidepart"
   },
   {
    "address": "140D5E470",
