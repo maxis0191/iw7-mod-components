@@ -1,0 +1,3 @@
+{"address":"145AAC178","name":"r_fxLightmapMaxLevel","evidence":[{"func":"140A98DE0"},{"func":"140A90C50"}],"reason":"Dvar_RegisterInt result for fx_lightmap_max_level, stored once in Fx_RegisterDvars; read by other functions"}
+{"address":"145AAC180","name":"r_uiFxLightmapMaxLevel","evidence":[{"func":"140A98DE0"},{"func":"140A90C50"}],"reason":"Dvar_RegisterInt result for ui_fx_lightmap_max_level, stored once in Fx_RegisterDvars; read by other functions"}
+{"address":"145C72280","name":"g_navNodeZone","evidence":[{"func":"140AF3CE0"},{"func":"140AF3670"}],"reason":"Zone id table indexed per nav node (stride 0xb0); read by GScr_getzonenodes and GScr_getnodezone, never written"}

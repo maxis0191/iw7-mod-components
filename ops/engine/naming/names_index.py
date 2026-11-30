@@ -27,6 +27,11 @@ def main():
         for e in sorted(v, key=lambda e: e["name"].lower()):
             out.append(f"- `{e['name']}` 0x{e['address']}" + (" ?" if e.get("review") == "unsure" else ""))
         out.append("")
+    glob = sorted((e for e in kn["names"] if e.get("kind") == "data"), key=lambda e: int(e["address"], 16))
+    if glob:
+        out += [f"## Globals ({len(glob)})", ""]
+        out += [f"- `{e['name']}` 0x{e['address']}" for e in glob]
+        out.append("")
     fields = kn.get("fields", [])
     if fields:
         out.append("## Structure fields")
