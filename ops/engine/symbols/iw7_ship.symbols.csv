@@ -749,6 +749,7 @@ address,name,kind
 0x1405DDDB0,DB_LoadTechsets,function
 0x1405DE5F0,DB_GetVersionTxtNumber,function
 0x1405DF750,DS_RegisterDvars,function
+0x1405E3000,DS_RegisterDvars2,function
 0x1405E44F0,Playlist_SetCurrent,function
 0x1405E9A50,SV_RegisterClientTag,function
 0x1405E9B80,SV_FindOrAddConfigString,function
@@ -893,6 +894,7 @@ address,name,kind
 0x14099E7F0,CG_GameMessagePrintFiltered,function
 0x14099FCA0,UI_PulseTextVisibleChars,function
 0x1409A42C0,Cmd_ExecConfig,function
+0x1409A4320,CON_RegisterDvars,function
 0x1409A5530,Gpad_GetMenuScrollStep,function
 0x1409A6F10,Gpad_ArmMenuScrollDelay,function
 0x1409AA940,LUI_LoadDidYouKnow,function
@@ -1026,6 +1028,7 @@ address,name,kind
 0x140B18FA0,G_GivePlayerWeaponAmmo,function
 0x140B194B0,Phys_StopInstance,function
 0x140B19D30,G_GiveWeaponAmmo,function
+0x140B20ED0,G_RegisterDvars,function
 0x140B211A0,G_RegisterGameDvars,function
 0x140B26C40,Missile_IsTargetValid,function
 0x140B4F430,G_TraceBetweenEntities,function
@@ -1231,6 +1234,7 @@ address,name,kind
 0x140C755C0,Snd_FreeAllocation,function
 0x140C82990,SND_InitStreamBuffers,function
 0x140C91EB0,SND_GetAliasWithOffset,function
+0x140C997E0,SND_RegisterDvars,function
 0x140C9AB30,SND_RestoreBufferState,function
 0x140C9F7D0,SND_Play3DAlias,function
 0x140CA44C0,Snd_FindAliasByName,function
@@ -1268,6 +1272,7 @@ address,name,kind
 0x140CDB700,Com_MapBaseNameFromPath,function
 0x140CDB7B0,FS_BuildMapBspPath,function
 0x140CDB970,FS_AddSearchPathEntry,function
+0x140CDD310,FS_RegisterDvars,function
 0x140CDD4B0,FS_SetGameFolder,function
 0x140CDE4C0,Math_NormalizeAngle360,function
 0x140CE1CB0,Mat_InvertAffineTransform,function
@@ -1280,6 +1285,7 @@ address,name,kind
 0x140CE71A0,Com_LookupMapTableEntry,function
 0x140CE7A50,StringTable_FindRowMultiKey,function
 0x140CE7BB0,TableLookup_FindRowByColumn,function
+0x140CE7EC0,Validate_RegisterDvars,function
 0x140CE8400,DLC_OnMountComplete,function
 0x140CE8AE0,VO_FormatCommonMtxName,function
 0x140CE9290,Dvar_WriteChecksumLines,function
@@ -1380,6 +1386,7 @@ address,name,kind
 0x140DD62E0,R_Cinematic_CreateBinkTextures,function
 0x140DD6850,Cinematic_SetInGameInfo,function
 0x140DE33E0,R_AllocSceneBuffers,function
+0x140DF62C0,R_RegisterDvars,function
 0x140DFB040,R_RegisterSunspriteSizeOverride,function
 0x140DFB0A0,R_RegisterUmbraWindDvars,function
 0x140E02270,R_FindDefaultImages,function

@@ -1,0 +1,15 @@
+{"address":"140499E20","guess":"Weapon event for self: string arg 0 must resolve to a valid index, string arg 1 is a weapon name; sends event 6 to the client with the weapon slot value.","confidence":"low"}
+{"address":"14049A2B0","guess":"Self player: string arg 0 resolves to an index; if valid, sends event 7 with that index and a slot byte from self's current weapon state.","confidence":"low"}
+{"address":"14042E0D0","guess":"Vehicle only: reads vector arg 0 into a vehicle state vector and scales it by 17.6 (mph to inches per second); errors on other entity classes.","confidence":"medium"}
+{"address":"14042E170","guess":"Vehicle only: reads vector arg 0 into a second vehicle state vector without scaling; which field it is remains unclear.","confidence":"low"}
+{"address":"140B0CDC0","guess":"Takes no args (errors if given any); returns the int at self's player state offset 0x4f38, or undefined when that value is negative.","confidence":"medium"}
+{"address":"14049D820","guess":"Returns an int for self's client slot via two lookups (FUN_140347690, FUN_1409c1990); errors if the entity has no client.","confidence":"low"}
+{"address":"14049DA50","guess":"Sets one of four per-client values on self from int arg 0 (must be 0 to 3, else error) via FUN_1409c26c0; no return.","confidence":"low"}
+{"address":"140B57000","guess":"Returns true or false for self's server client slot via FUN_140c52c00 (a state check, exact meaning unclear); errors if no client.","confidence":"low"}
+{"address":"140B39770","guess":"Finds the map entity matching self's number and calls FUN_140bf95b0 on it with 0; errors when no map entity matches.","confidence":"low"}
+{"address":"140B453C0","guess":"Sets flag bit 0x10 on self's flag word; only for entities of type 6, otherwise errors. Pair of the clear version.","confidence":"medium"}
+{"address":"140B45680","guess":"Clears flag bit 0x10 on self's flag word; only for entities of type 6, otherwise errors. Pair of the set version.","confidence":"medium"}
+{"address":"140B52C60","guess":"Game mode 2 only: int arg 0 indexes the players list in match data and copies that record for self's client slot; errors otherwise.","confidence":"low"}
+{"address":"1403E0990","guess":"Sets flag bit 0x400 on self's sub-object; it is set by default, and an int arg 0 equal to 0 clears it.","confidence":"medium"}
+{"address":"140B0E0D0","guess":"Optional int arg 0: nonzero (and a hook check passes) runs FUN_140446d90 on self, otherwise FUN_140446ca0 runs on self. Pair-style toggle.","confidence":"low"}
+{"address":"140B0ECC0","guess":"Optional int arg 0: nonzero runs the on-pair FUN_14044def0 and FUN_14044de90 on self; zero or absent runs the off-pair FUN_14044ddf0 and FUN_14044dd90.","confidence":"low"}

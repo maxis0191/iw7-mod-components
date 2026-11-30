@@ -26,18 +26,21 @@ Each line is a place where the engine refuses because something is full. `value`
 | bytes in one network header buffer | 102400 | `NET_AppendHeaderBuffer` |
 | call stack levels visible to a lookup |  | `0x1411C4C50` |
 | call stack levels visible to a set-local call |  | `0x1411C5310` |
+| characters in one file path |  | `0x140C03CA0` |
 | characters in one parsed token |  | `0x140CFC1E0` |
 | client character slots | 18 | `0x1403F5430` |
-| client FX entity slots | 1280 | `0x1403D8490` |
+| client FX entity slots | 1280 | `G_ReadSaveGameRecords` |
 | client slots loaded in one game |  | `G_ReadSaveGameState` |
 | client tags a server can register | 64 | `SV_RegisterVehicleDef` |
 | compressed packet message size in bytes | 2048 | `CL_WritePacket` |
 | config string length in bytes | 1016 | `0x140C11830` |
 | configstring slots | 2048 | `0x140486320` |
 | customization assets of one type that fit in memory |  | `0x1405D1830` |
+| disconnected path entries in the pool |  | `0x140AEC3B0` |
 | dobj transfer entries | 1024 | `0x140D725C0` |
 | dof settings per cinematic scene | 2 | `CG_ParseDofToken` |
 | entities restored by a game load | 2047 | `G_ReadSaveGameState` |
+| entity handles in use at once |  | `G_AllocEntityHandle` |
 | entity numbers the weapon cue loader accepts | 2048 | `0x140B1E5C0` |
 | entity records read from a saved history state | 2048 | `0x140B30730` |
 | entity slots in a saved history state | 2048 | `0x140B30730` |
@@ -57,6 +60,7 @@ Each line is a place where the engine refuses because something is full. `value`
 | key numbers in the key name table | 256 | `0x1409A95E0` |
 | knots in a float graph file | 32 | `0x140BB2B80` |
 | lines in one source chunk | 2147483646 | `Hks_IncrementLineNumber` |
+| local client slots in use at once |  | `CL_StartLocalClient` |
 | log2 of a table hash part size | 24 | `Hks_TableResize` |
 | LUI models dirty per frame | 800 | `LUI_MarkModelDirty` |
 | navmeshes loaded at once | 4 | `0x1405EAAD0` |
@@ -69,12 +73,15 @@ Each line is a place where the engine refuses because something is full. `value`
 | omnvar name string buffer size in bytes |  | `Omnvar_LoadCsvFile` |
 | omnvars defined at once (runtime limit) |  | `Omnvar_LoadCsvFile` |
 | operand stack depth in cinematic levels parser | 7 | `Cin_ParseLevelsFile` |
+| path nodes in the loaded map |  | `0x140AEDA90` |
 | pending fastfile entries | 373 | `0x1403BAEA0` |
 | physics volume slots | 32 | `0x14056C5A0` |
 | player animation entries in a loaded animation table |  | `0x1406DD0E0` |
 | queued server commands per client | 128 | `0x140C6EBB0` |
+| raw file size limit in bytes from the caller buffer |  | `0x140A77AB0` |
 | registers in one Lua function | 199 | `Hks_CheckStackLimit` |
 | reliable command buffer bytes per client | 4096 | `0x140C6EBB0` |
+| replicated scriptable parts a map may hold |  | `0x140BF85C0` |
 | rocket models attached to a weapon | 32 | `0x1409271F0` |
 | save-game string length in characters | 1023 | `Dvar_ApplyExternalDvars` |
 | script child variables in the pool |  | `Scr_AllocChildVariable` |
@@ -84,7 +91,9 @@ Each line is a place where the engine refuses because something is full. `value`
 | script precache entries per compile | 2048 | `0x140BFD1D0` |
 | script strings in the string table |  | `SL_AllocStringEntry` |
 | selective valid bot nodes per search | 2000 | `0x140C3A980` |
+| server client slots for saved history state |  | `0x140B30730` |
 | server message buffer size in bytes | 131072 | `0x1409B8800` |
+| skeleton instances (DObjs) in use at once |  | `0x140BB1A60` |
 | sorted material slots per pass | 33791 | `0x140E133F0` |
 | sound cues per cinematic scene | 5 | `CG_ParseSoundToken` |
 | sound restore buffer bytes | 32768 | `SND_RestoreBufferState` |
@@ -93,6 +102,7 @@ Each line is a place where the engine refuses because something is full. `value`
 | stats delta buffer size in bytes | 55292 | `0x140855700` |
 | structure definitions in one load | 1023 | `0x1412087E0` |
 | structure prototypes in a script VM | 1023 | `0x1411EF270` |
+| task sets that can exist at once |  | `TaskManager_ConstructTaskSet` |
 | thread contexts in the memory system | 64 | `0x140F1CAA0` |
 | transient asset registrations | 96 | `0x1403BB7E0` |
 | transient dependency slots per level |  | `0x1403BB6E0` |
@@ -105,6 +115,6 @@ Each line is a place where the engine refuses because something is full. `value`
 | values returned by one table unpack call |  | `0x1411C21A0` |
 | variables in one assignment list | 128 | `Hks_ParseAssignmentList` |
 | vehicle path nodes | 4000 | `Vehicle_AddNode` |
-| vehicles at once | 64 | `0x1404179D0` |
+| vehicles at once | 64 | `Vehicle_AllocSlot` |
 | vision settings per cinematic scene | 3 | `CG_ParseVisionToken` |
 | weapon models in the first-person view list | 32 | `0x1409282E0` |

@@ -750,6 +750,7 @@ static main() {
   MakeName(0x1405DDDB0, "DB_LoadTechsets");
   MakeName(0x1405DE5F0, "DB_GetVersionTxtNumber");
   MakeName(0x1405DF750, "DS_RegisterDvars");
+  MakeName(0x1405E3000, "DS_RegisterDvars2");
   MakeName(0x1405E44F0, "Playlist_SetCurrent");
   MakeName(0x1405E9A50, "SV_RegisterClientTag");
   MakeName(0x1405E9B80, "SV_FindOrAddConfigString");
@@ -894,6 +895,7 @@ static main() {
   MakeName(0x14099E7F0, "CG_GameMessagePrintFiltered");
   MakeName(0x14099FCA0, "UI_PulseTextVisibleChars");
   MakeName(0x1409A42C0, "Cmd_ExecConfig");
+  MakeName(0x1409A4320, "CON_RegisterDvars");
   MakeName(0x1409A5530, "Gpad_GetMenuScrollStep");
   MakeName(0x1409A6F10, "Gpad_ArmMenuScrollDelay");
   MakeName(0x1409AA940, "LUI_LoadDidYouKnow");
@@ -1027,6 +1029,7 @@ static main() {
   MakeName(0x140B18FA0, "G_GivePlayerWeaponAmmo");
   MakeName(0x140B194B0, "Phys_StopInstance");
   MakeName(0x140B19D30, "G_GiveWeaponAmmo");
+  MakeName(0x140B20ED0, "G_RegisterDvars");
   MakeName(0x140B211A0, "G_RegisterGameDvars");
   MakeName(0x140B26C40, "Missile_IsTargetValid");
   MakeName(0x140B4F430, "G_TraceBetweenEntities");
@@ -1232,6 +1235,7 @@ static main() {
   MakeName(0x140C755C0, "Snd_FreeAllocation");
   MakeName(0x140C82990, "SND_InitStreamBuffers");
   MakeName(0x140C91EB0, "SND_GetAliasWithOffset");
+  MakeName(0x140C997E0, "SND_RegisterDvars");
   MakeName(0x140C9AB30, "SND_RestoreBufferState");
   MakeName(0x140C9F7D0, "SND_Play3DAlias");
   MakeName(0x140CA44C0, "Snd_FindAliasByName");
@@ -1269,6 +1273,7 @@ static main() {
   MakeName(0x140CDB700, "Com_MapBaseNameFromPath");
   MakeName(0x140CDB7B0, "FS_BuildMapBspPath");
   MakeName(0x140CDB970, "FS_AddSearchPathEntry");
+  MakeName(0x140CDD310, "FS_RegisterDvars");
   MakeName(0x140CDD4B0, "FS_SetGameFolder");
   MakeName(0x140CDE4C0, "Math_NormalizeAngle360");
   MakeName(0x140CE1CB0, "Mat_InvertAffineTransform");
@@ -1281,6 +1286,7 @@ static main() {
   MakeName(0x140CE71A0, "Com_LookupMapTableEntry");
   MakeName(0x140CE7A50, "StringTable_FindRowMultiKey");
   MakeName(0x140CE7BB0, "TableLookup_FindRowByColumn");
+  MakeName(0x140CE7EC0, "Validate_RegisterDvars");
   MakeName(0x140CE8400, "DLC_OnMountComplete");
   MakeName(0x140CE8AE0, "VO_FormatCommonMtxName");
   MakeName(0x140CE9290, "Dvar_WriteChecksumLines");
@@ -1381,6 +1387,7 @@ static main() {
   MakeName(0x140DD62E0, "R_Cinematic_CreateBinkTextures");
   MakeName(0x140DD6850, "Cinematic_SetInGameInfo");
   MakeName(0x140DE33E0, "R_AllocSceneBuffers");
+  MakeName(0x140DF62C0, "R_RegisterDvars");
   MakeName(0x140DFB040, "R_RegisterSunspriteSizeOverride");
   MakeName(0x140DFB0A0, "R_RegisterUmbraWindDvars");
   MakeName(0x140E02270, "R_FindDefaultImages");

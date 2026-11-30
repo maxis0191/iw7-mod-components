@@ -748,6 +748,7 @@ R_DrawCodeWatermark 0x1405D9F10
 DB_LoadTechsets 0x1405DDDB0
 DB_GetVersionTxtNumber 0x1405DE5F0
 DS_RegisterDvars 0x1405DF750
+DS_RegisterDvars2 0x1405E3000
 Playlist_SetCurrent 0x1405E44F0
 SV_RegisterClientTag 0x1405E9A50
 SV_FindOrAddConfigString 0x1405E9B80
@@ -892,6 +893,7 @@ CL_CheckExtrapolation 0x14098FDD0
 CG_GameMessagePrintFiltered 0x14099E7F0
 UI_PulseTextVisibleChars 0x14099FCA0
 Cmd_ExecConfig 0x1409A42C0
+CON_RegisterDvars 0x1409A4320
 Gpad_GetMenuScrollStep 0x1409A5530
 Gpad_ArmMenuScrollDelay 0x1409A6F10
 LUI_LoadDidYouKnow 0x1409AA940
@@ -1025,6 +1027,7 @@ NET_FreeClientSlot 0x140B186A0
 G_GivePlayerWeaponAmmo 0x140B18FA0
 Phys_StopInstance 0x140B194B0
 G_GiveWeaponAmmo 0x140B19D30
+G_RegisterDvars 0x140B20ED0
 G_RegisterGameDvars 0x140B211A0
 Missile_IsTargetValid 0x140B26C40
 G_TraceBetweenEntities 0x140B4F430
@@ -1230,6 +1233,7 @@ SND_AllocSoundMemory 0x140C75480
 Snd_FreeAllocation 0x140C755C0
 SND_InitStreamBuffers 0x140C82990
 SND_GetAliasWithOffset 0x140C91EB0
+SND_RegisterDvars 0x140C997E0
 SND_RestoreBufferState 0x140C9AB30
 SND_Play3DAlias 0x140C9F7D0
 Snd_FindAliasByName 0x140CA44C0
@@ -1267,6 +1271,7 @@ CSpline_GetFirstNodeId 0x140CDB570
 Com_MapBaseNameFromPath 0x140CDB700
 FS_BuildMapBspPath 0x140CDB7B0
 FS_AddSearchPathEntry 0x140CDB970
+FS_RegisterDvars 0x140CDD310
 FS_SetGameFolder 0x140CDD4B0
 Math_NormalizeAngle360 0x140CDE4C0
 Mat_InvertAffineTransform 0x140CE1CB0
@@ -1279,6 +1284,7 @@ Vec_ToYawDegrees 0x140CE6020
 Com_LookupMapTableEntry 0x140CE71A0
 StringTable_FindRowMultiKey 0x140CE7A50
 TableLookup_FindRowByColumn 0x140CE7BB0
+Validate_RegisterDvars 0x140CE7EC0
 DLC_OnMountComplete 0x140CE8400
 VO_FormatCommonMtxName 0x140CE8AE0
 Dvar_WriteChecksumLines 0x140CE9290
@@ -1379,6 +1385,7 @@ Bink_IsFillerLoad 0x140DD5FC0
 R_Cinematic_CreateBinkTextures 0x140DD62E0
 Cinematic_SetInGameInfo 0x140DD6850
 R_AllocSceneBuffers 0x140DE33E0
+R_RegisterDvars 0x140DF62C0
 R_RegisterSunspriteSizeOverride 0x140DFB040
 R_RegisterUmbraWindDvars 0x140DFB0A0
 R_FindDefaultImages 0x140E02270

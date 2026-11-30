@@ -1,0 +1,6 @@
+{"address":"140B01F50","guess":"sets a bool flag on self's player state from int arg 0 (nonzero is true), then runs a follow-up client update when a check passes; args: int","confidence":"medium"}
+{"address":"14044D3A0","guess":"starts a scripted move on self: reads vector arg 1 and optional args 2, 3; sets state 4 and calls a launch helper","confidence":"low"}
+{"address":"140B5B5B0","guess":"sets or clears flag bit 11 of a flags word on the player's state from int arg 0, only when game mode feature 0xa9 is on; args: int","confidence":"medium"}
+{"address":"140B5FFC0","guess":"sets or clears flag 0x80 (offset 0x5C) on self, a script model, origin, weapon, light or vehicle in state 6, from int arg 0; args: int","confidence":"medium"}
+{"address":"140C1D320","guess":"stores int arg 0 into an int at offset 0x1B50 of self's player state; errors if the entity has no client; args: int","confidence":"medium"}
+{"address":"1403E0D50","guess":"returns int 1 or 0: whether a move from optional vector arg 1 (else self's position) to vector arg 0 is clear; args: vector","confidence":"low"}
