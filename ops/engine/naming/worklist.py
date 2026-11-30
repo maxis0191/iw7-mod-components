@@ -14,6 +14,8 @@ def main():
     p.add_argument("--min-size", type=int, default=60)
     p.add_argument("--mode", choices=["strings", "callers"], default="strings")
     p.add_argument("--prefix", default="b")
+    p.add_argument("--max-addr", type=lambda x: int(x, 16), default=0x14B2B4000)
+    p.add_argument("--min-addr", type=lambda x: int(x, 16), default=0)
     p.add_argument("--start", type=int, default=1)
     p.add_argument("--presented", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "presented.txt"))
     p.add_argument("--knowledge", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge", "engine-knowledge.json"))
@@ -45,7 +47,7 @@ def main():
         rows = c.execute(
             "select f.addr, f.size, g.n from functions f join gcall g on g.f=f.addr "
             "where f.name like 'FUN_%' and f.size>=? and f.addr<? and f.addr not in (select f from sref where f is not null) order by g.n desc, f.addr", (a.min_size, PROTECTOR)).fetchall()
-    rows = [r for r in rows if r[0] not in done][a.skip:a.skip + a.limit]
+    rows = [r for r in rows if r[0] not in done and a.min_addr <= r[0] < a.max_addr][a.skip:a.skip + a.limit]
     os.makedirs(a.out, exist_ok=True)
     for bi in range(0, len(rows), a.batch):
         items = []

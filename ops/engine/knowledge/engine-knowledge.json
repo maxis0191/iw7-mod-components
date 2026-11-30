@@ -10155,6 +10155,54 @@
    "evidence": "Scans Type 1 font dictionary tokens such as the end-of-font and font directory markers, with a strncmp per token. | string 1415B8980"
   },
   {
+   "address": "141199880",
+   "name": "Font_ScanCIDFontDicts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans a PostScript font buffer and counts the CID font dictionary begin markers. | string 1415BA740; callee strncmp"
+  },
+  {
+   "address": "141199A50",
+   "name": "Font_ParseCIDFontFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Validates a CID-keyed PostScript font header, then locates and reads its data section. | string 1415BA700; callee strncmp"
+  },
+  {
+   "address": "14119F070",
+   "name": "Font_ParseFontDirectory",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the PostScript font directory section looking for known font entries. | string 1415B8990; callee strncmp"
+  },
+  {
+   "address": "14119F2A0",
+   "name": "Font_ParseTrueTypeFont",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a PostScript-wrapped TrueType font header and sets up the font data range. | string 1415BAE90"
+  },
+  {
+   "address": "1411BB220",
+   "name": "Zlib_Inflate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Inflate state machine that validates the zlib header and window size, then decodes blocks. | string 14156D168"
+  },
+  {
+   "address": "1411BE850",
+   "name": "Hks_IoRead",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua file read function: handles the read formats for an open file and raises errors on closed files. | string 1415CF758; callee hks::hksi_luaL_error"
+  },
+  {
    "address": "1411CB6D0",
    "name": "Hks_FileClose",
    "kind": "function",
@@ -10171,6 +10219,38 @@
    "evidence": "Reads a block of bytes from the precompiled chunk reader, refilling from the reader and raising the chunk error at end of input. | string 1415D1480"
   },
   {
+   "address": "1411CD1C0",
+   "name": "Hks_UndumpReadBytes",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads an exact byte count from the precompiled chunk reader and raises an error on premature end. | string 1415D1480"
+  },
+  {
+   "address": "1411CE560",
+   "name": "Hks_HeapVisualizerOpen",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens the heap visualizer output file and writes its header. | string 1415D44C0; callee common_fsopen<char>"
+  },
+  {
+   "address": "1411CE6A0",
+   "name": "Hks_InitMainState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes a fresh Havok script state with default sizes and names it as the main state. | string 1415D5830"
+  },
+  {
+   "address": "1411CE770",
+   "name": "Hks_HeapStatsOpen",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens the heap statistics output file and sets up its writer object. | string 1415D4D38; callee common_fsopen<char>"
+  },
+  {
    "address": "1411D1840",
    "name": "Hks_LexNextElement",
    "kind": "function",
@@ -10185,6 +10265,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Dispatches a binary operator metamethod call, erroring when neither operand supports it. | string 1415D3758; callee hks::vm_call_internal"
+  },
+  {
+   "address": "1411D2810",
+   "name": "Hks_RaiseNumberIndexAssign",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Raises the error for a number-index assignment on struct instances that do not allow it. | string 1415D3500"
   },
   {
    "address": "1411D2F20",
@@ -10209,6 +10297,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Returns the numeric backing table of a hks object, creating it on first use. | string 1415D1820; callee hks::Hashtable_Create"
+  },
+  {
+   "address": "1411D9740",
+   "name": "Hks_StructEnsureBackingTable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the backing hash table of a struct instance on first key write, or raises if not allowed. | string 1415D18C0; callee hks::Hashtable_Create"
   },
   {
    "address": "1411D9960",
@@ -10249,6 +10345,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads a native module DLL and resolves its luaopen_ entry point. | string 1415D0BE8"
+  },
+  {
+   "address": "1411DC750",
+   "name": "Hks_UndumpEnsureBlock",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the current chunk reader block, reading the next one first, and raises on premature end. | string 1415D1480"
   },
   {
    "address": "1411DCE00",
@@ -10307,12 +10411,44 @@
    "evidence": "Serializes a Lua function to bytecode, rejecting functions that use upvalues outside their scope. | string 1415D1790; callee hks::Hashtable_Create"
   },
   {
+   "address": "1411E3180",
+   "name": "Hks_DumpStateStats",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Prints the Havok script VM statistics report: registry, globals, intern table and memory. | string 1415D5840"
+  },
+  {
+   "address": "1411E32D0",
+   "name": "Hks_HeapVisualizerClose",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the closing tag of the heap visualizer file, then releases its writer and file. | string 1415D4500; callee fclose"
+  },
+  {
    "address": "1411E3B30",
    "name": "Hks_Traceback",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Builds the Lua stack traceback text, pushing the header and per-frame function names. | string 1415D56E0; callee hks::hksi_lua_getinfo"
+  },
+  {
+   "address": "1411E4B80",
+   "name": "Hks_IndexToAddr",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Maps a Lua stack index, including the registry and upvalue pseudo-indices, to its value slot. | string 1415D3660"
+  },
+  {
+   "address": "1411E5CA0",
+   "name": "Hks_ResumeCoroutineThread",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resumes a suspended coroutine and reports the status; rejects resuming the main state or a non-suspended one. | string 1415D5920; callee hks::hksi_luaL_error"
   },
   {
    "address": "1411E8390",
@@ -10339,12 +10475,28 @@
    "evidence": "Stores a value at a numeric table index and raises an error when the index is NaN. | string 1415D5370; callee hks::hksi_luaL_error"
   },
   {
+   "address": "1411E8C60",
+   "name": "Hks_SetTypedSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores a value into a structure slot after a type check against the slot's declared type. | string 1415D1800"
+  },
+  {
    "address": "1411E8E50",
    "name": "Hks_ToStringPushValue",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Pushes a text form of a value onto the Lua stack, including light userdata as hex. | string 1415D0430; callee hks::hksi_lua_pushlstring"
+  },
+  {
+   "address": "1411E9D80",
+   "name": "Hks_CheckStructPrototype",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Compares a loaded structure prototype with the VM's definition slot by slot and reports any conflict. | string 1415D4E90"
   },
   {
    "address": "1411EA510",
@@ -10363,6 +10515,30 @@
    "evidence": "Checks that a Lua argument is a number and raises the 'expected, got' type error with the word number. | string 1415D56C0"
   },
   {
+   "address": "1411ED700",
+   "name": "Hks_DefineStructure",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a new structure definition entry, enforcing the structure count limit, and registers it in the table. | string 1415D4E70; callee hks::hks_obj_settable"
+  },
+  {
+   "address": "1411F74D0",
+   "name": "Hks_ModuleFindCaller",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the call stack to find the calling Lua function for module setup and raises an error when none exists. | string 1415D0DA8; callee hks::hksi_lua_getinfo"
+  },
+  {
+   "address": "1411F7660",
+   "name": "Hks_ParseChunk",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses a whole source chunk: checks the file encoding, parses the block and expects end of input. | string 1415D2C80"
+  },
+  {
    "address": "1411F77F0",
    "name": "Hks_ParseAssignmentList",
    "kind": "function",
@@ -10379,12 +10555,68 @@
    "evidence": "Increments the parser nesting level and raises the syntax error when the 128-level limit is passed. | string 1415D2CD0"
   },
   {
+   "address": "1411F81C0",
+   "name": "Hks_ParseName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Consumes a name token and passes it to the parser callback, reporting an error when the token is not a name. | string 1415D2B18"
+  },
+  {
    "address": "1411F85B0",
    "name": "Hks_ExpectDoKeyword",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Checks for the do keyword in the token stream and raises a 'do expected' error otherwise. | string 1415D2B18; callee strncpy_s"
+  },
+  {
+   "address": "1411F86E0",
+   "name": "Hks_ParseForInNames",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the loop variable name list of a generic for statement up to the in keyword and its expression list. | string 1415D2B18"
+  },
+  {
+   "address": "1411F8DA0",
+   "name": "Hks_ParseFuncArgs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the argument of a function call: parenthesised list, table constructor or string literal. | string 1415D2C30"
+  },
+  {
+   "address": "1411F9300",
+   "name": "Hks_ParseFuncName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses a dotted function name with an optional method colon part and reports whether it is a method. | string 1415D2B18"
+  },
+  {
+   "address": "1411F9700",
+   "name": "Hks_ParseIfCondition",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses an if condition expression and its then keyword, reporting an error when the keyword is missing. | string 1415D2B18"
+  },
+  {
+   "address": "1411FBAE0",
+   "name": "Hks_SaveLuaFunction",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes a compiled Lua function to a file in bytecode form and raises an error when the write fails. | string 1415D3918; callee hks::hksi_luaL_error"
+  },
+  {
+   "address": "1411FE1E0",
+   "name": "Hks_ReportBytecodeMismatch",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the error message listing the build settings that differ between the bytecode and the running VM. | string 1415D13B0; callee hks::hksi_lua_pushlstring"
   },
   {
    "address": "1411FEFC0",
@@ -10395,12 +10627,36 @@
    "evidence": "Reads bytes from a chunked reader buffer and raises an error when the reader fails. | string 1415D38B8; callee hks::hksi_luaL_error"
   },
   {
+   "address": "1411FF270",
+   "name": "Hks_LoadBytecode",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads a precompiled bytecode chunk, checking its header and mode flags before reading the function. | string 1415D1568; callee hks::Hashtable_Create"
+  },
+  {
+   "address": "141200100",
+   "name": "Hks_UndumpConstants",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the constant table of a precompiled function, handling nil, boolean, number, string and light userdata entries. | string 1415D14E8"
+  },
+  {
    "address": "1412007D0",
    "name": "Hks_UndumpFunction",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads a function prototype from a precompiled chunk, limiting nesting depth to 128. | string 1415D1500"
+  },
+  {
+   "address": "141201000",
+   "name": "Hks_LexNumber",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans a numeric literal from the source, decimal or hex int, and reports malformed numbers. | string 1415D2A48; callee strtoull"
   },
   {
    "address": "1412025D0",
@@ -10427,12 +10683,36 @@
    "evidence": "Patches a jump offset and raises an error when the control structure exceeds the 16-bit jump range. | string 1415D2F28"
   },
   {
+   "address": "141203F30",
+   "name": "Hks_SetStructMetaSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the meta slot of a structure instance after checking it is defined and the value type matches. | string 1415D4DB8; callee hks::hksi_luaL_error"
+  },
+  {
    "address": "141204310",
    "name": "Hks_ObjSetTableLoop",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Table assignment loop called by hks_obj_settable, walking the chain and raising a loop error. | string 1415D37A0; caller hks::hks_obj_settable"
+  },
+  {
+   "address": "141204800",
+   "name": "Hks_SetTableWithMeta",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Assigns a table element following the index metamethod chain, calling the handler when one is set. | string 1415D37A0; callee hks::vm_call_internal"
+  },
+  {
+   "address": "141205410",
+   "name": "Hks_SyntaxError",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats a Lua-style 'file:line: message' syntax error with the near-token text. | string 1415D3628"
   },
   {
    "address": "141205650",
@@ -10459,6 +10739,14 @@
    "evidence": "Builds a token description and raises the Lua syntax error that a given token was expected. | string 1415D2B18"
   },
   {
+   "address": "141205850",
+   "name": "Hks_IncrementLineNumber",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Advances the lexer line counter and raises the chunk-too-many-lines error at the limit. | string 1415D2A28"
+  },
+  {
    "address": "141207620",
    "name": "hks_TableSetIndex",
    "kind": "function",
@@ -10475,6 +10763,30 @@
    "evidence": "Appends the expected and actual type text to a type-mismatch message. | string 1415D5310"
   },
   {
+   "address": "1412081A0",
+   "name": "Hks_CheckStackLimit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Raises the register-limit error when a function needs more registers than the VM allows. | string 1415D2FD0"
+  },
+  {
+   "address": "141209790",
+   "name": "Hks_LoadBytecodeHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads and validates the KORE bytecode header tag and version before loading a function. | string 1415D37D0"
+  },
+  {
+   "address": "141209AE0",
+   "name": "Hks_ReloadFunction",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reloads a function for the HksReload path and reports an error when the reload fails. | string 1415D3858"
+  },
+  {
    "address": "14120AAF0",
    "name": "Hks_UndumpTaggedValue",
    "kind": "function",
@@ -10489,6 +10801,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Writes Lua values to a file handle, raising an error when the file is closed. | string 1415D1210; callee fwrite"
+  },
+  {
+   "address": "14120DBC0",
+   "name": "NET_QueryDefaultGateway",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the Windows network card registry keys to find the DHCP or static default gateway. | string 1415D7BE0"
   },
   {
    "address": "14121EAD0",
@@ -10571,6 +10891,38 @@
    "evidence": "Returns the content streaming service object, creating it once the lobby is connected. | string 1415E5160"
   },
   {
+   "address": "141255170",
+   "name": "Lobby_ServicePump",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pumps the Demonware lobby service, dispatching task replies and unknown message types. | string 1415E4DD8"
+  },
+  {
+   "address": "14125BBF0",
+   "name": "Lobby_RemoteTaskCleanUpAsyncState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Removes non-pending async remote tasks and discards orphaned async results. | string 1415E7988"
+  },
+  {
+   "address": "141263B88",
+   "name": "Lobby_ContentStreamingInitUpload",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises a content streaming upload on the Demonware content streaming base. | string 1415E9760"
+  },
+  {
+   "address": "141276070",
+   "name": "Lobby_ConnectionGetMessageToDispatch",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Gets the next lobby connection message to dispatch and kills the link on protocol errors. | string 1415ED430"
+  },
+  {
    "address": "1412781A0",
    "name": "BD_LobbyConnection_Pump",
    "kind": "function",
@@ -10579,12 +10931,36 @@
    "evidence": "Pumps the lobby connection state machine, failing on socket or timeout errors and on a failed keepalive. | string 1415ED7E0; string 1415ED8B8"
   },
   {
+   "address": "141278920",
+   "name": "Lobby_ConnectionRecvMessageData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Receives the message body for a lobby connection and reports network status errors. | string 1415ED680"
+  },
+  {
+   "address": "141278C40",
+   "name": "Lobby_ConnectionRecvMessageSize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Receives the lobby message size and rejects messages larger than the receive buffer. | string 1415ED730"
+  },
+  {
    "address": "141281110",
    "name": "Bd_GetHostByNameQuit",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Stops the gethostbyname worker thread and warns when the thread pointer is already null. | string 1415EF020; callee hook_demonware_141285040"
+  },
+  {
+   "address": "1412829BC",
+   "name": "DW_HashMapCreate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a Demonware hash map and falls back to the default load factor when it is illegal. | string 1415E69D0"
   },
   {
    "address": "141284F00",
@@ -10601,6 +10977,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up a security ID in the key map and logs when it is not present. | string 1415F0AF8"
+  },
+  {
+   "address": "1412883C0",
+   "name": "DW_QoSCheckHostProbes",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks QoS host probe results and times out a request that received only one packet. | string 1415F1478"
   },
   {
    "address": "14129CBD0",
@@ -10659,12 +11043,348 @@
    "evidence": "Exports the public key of an initialized ECC key, refusing non-private-key state and logging export errors. | string 1415F6690; string 1415F6668"
   },
   {
+   "address": "14129E7F0",
+   "name": "DW_ECCKeyGenerateSharedSecret",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Imports a peer public key and generates the ECC shared secret, logging failures. | string 1415F6700"
+  },
+  {
+   "address": "14129E990",
+   "name": "DW_ECCKeyInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises the ECC key by registering the PRNG and starting entropy collection. | string 1415F65A8"
+  },
+  {
+   "address": "14129ECD0",
+   "name": "DW_SequenceNumberSet",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets a Demonware sequence number and rejects values too far away to compare. | string 1415F67B8"
+  },
+  {
+   "address": "14129F180",
+   "name": "DW_CryptoAllocateCypher",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the cypher object for a hash algorithm and rejects invalid algorithm ids. | string 1415F68E8"
+  },
+  {
+   "address": "14129F240",
+   "name": "DW_CryptoAllocateHMAC",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the HMAC object for a hash algorithm and rejects invalid algorithm ids. | string 1415F6998"
+  },
+  {
+   "address": "14129F330",
+   "name": "DW_CryptoAllocateHash",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the hash object for a hash algorithm and rejects invalid algorithm ids. | string 1415F6940"
+  },
+  {
+   "address": "14129F974",
+   "name": "Com_FormatUtcTimestamp",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a 64-bit time to a UTC ISO-8601 string with strftime and stores it in the result. | string 1415F6A18; callee _gmtime64"
+  },
+  {
    "address": "14129FA9C",
    "name": "BD_UuidWin_HashString",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Hashes a string through the Windows crypto provider to produce a UUID-style value. | string 1415F6AE8"
+  },
+  {
+   "address": "14129FFF0",
+   "name": "SysInfo_QueryWineHostVersion",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Detects Wine through ntdll exports and records Wine and host product name and version for system info. | string 1415F6E28"
+  },
+  {
+   "address": "1412A0308",
+   "name": "SysInfo_ReadBiosVersion",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the BIOSVersion value from the HARDWARE System BIOS registry key. | string 1415F6DF0"
+  },
+  {
+   "address": "1412A03A0",
+   "name": "SysInfo_ReadVideoBiosVersion",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the VideoBiosVersion value from the HARDWARE System registry key. | string 1415F6D50"
+  },
+  {
+   "address": "1412A04E8",
+   "name": "SysInfo_QueryMotherboard",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries Win32_BaseBoard through WMI and records manufacturer and BIOS version fields. | string 1415F6CB0"
+  },
+  {
+   "address": "1412A1554",
+   "name": "SysInfo_DetectBootCamp",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks the computer manufacturer for Apple and records a bootcamp flag. | string 1415F7240"
+  },
+  {
+   "address": "1412A16E0",
+   "name": "SysInfo_QueryLocaleInfoString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills a wide string from GetLocaleInfoW for a given locale and checks string bounds. | string 1415F6A40"
+  },
+  {
+   "address": "1412A1920",
+   "name": "SysInfo_CollectLanguageAndLocale",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Collects the UI language and the locale name into the system info table. | string 1415F72E0"
+  },
+  {
+   "address": "1412A1AA4",
+   "name": "SysInfo_CollectTimeZone",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls GetTimeZoneInformation and records the UTC offset and bias in minutes. | string 1415F72F0"
+  },
+  {
+   "address": "1412A1C14",
+   "name": "SysInfo_QueryOperatingSystemWmi",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries Win32_OperatingSystem through WMI for manufacturer, product name and version. | string 1415F7328"
+  },
+  {
+   "address": "1412A2328",
+   "name": "SysInfo_CollectWindowsExperienceIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes COM and reads the graphics windows experience index into the system info table. | string 1415F72C0"
+  },
+  {
+   "address": "1412A27C4",
+   "name": "SysInfo_CollectOperatingSystemInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the OS, time zone, language and experience collectors and stores the result under operating_system. | string 1415F7548"
+  },
+  {
+   "address": "1412A2AB4",
+   "name": "SysInfo_QueryBiosWmi",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries Win32_BIOS through WMI for manufacturer and the SMBIOS BIOS version. | string 1415F77F0"
+  },
+  {
+   "address": "1412A2E2C",
+   "name": "SysInfo_QueryPhysicalMemorySize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sums the Capacity of every Win32_PhysicalMemory entry and stores memory_size. | string 1415F7860"
+  },
+  {
+   "address": "1412A2F84",
+   "name": "SysInfo_DetectBattery",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads powrprof and calls CallNtPowerInformation to set the has_battery flag. | string 1415F78B8"
+  },
+  {
+   "address": "1412A3150",
+   "name": "SysInfo_QueryComputerSystem",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries Win32_ComputerSystem through WMI and records the manufacturer. | string 1415F7210"
+  },
+  {
+   "address": "1412A3424",
+   "name": "SysInfo_QueryMachineId",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads Win32_ComputerSystemProduct and the Cryptography key to build a cached machine identifier. | string 1415F76D8"
+  },
+  {
+   "address": "1412A4A88",
+   "name": "SysInfo_QueryMonitorConnections",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Enumerates display devices and WmiMonitorConnectionParams to record monitor output and built-in flags. | string 1415F8098"
+  },
+  {
+   "address": "1412A58B0",
+   "name": "SysInfo_CollectDisplayDriverInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the display driver DriverVersion and ProviderName from the registry for each display device. | string 1415F8388"
+  },
+  {
+   "address": "1412A5F50",
+   "name": "SysInfo_CollectGraphicsAdapters",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Enumerates display adapters with SetupDi and records vendor, device, subsystem and revision ids. | string 1415F8270"
+  },
+  {
+   "address": "1412A6718",
+   "name": "SysInfo_MatchDisplayDeviceHwId",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Enumerates display devices and reports whether one matches the driver's HardwareID string. | string 1415F8038; callee _wcsicmp"
+  },
+  {
+   "address": "1412A6A0C",
+   "name": "SysInfo_FindDxgiAdapterByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads dxgi.dll, walks its adapters and returns the one whose name matches the argument. | string 1415F7FF0; callee _wcsicmp"
+  },
+  {
+   "address": "1412A6B54",
+   "name": "SysInfo_TryCreateD3D11Device",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads d3d11.dll, calls D3D11CreateDevice through GetProcAddress and frees the library. | string 1415F7FB0"
+  },
+  {
+   "address": "1412A6BF4",
+   "name": "SysInfo_QueryDxgiAdapterInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a DXGI factory and fills a graphics adapter record for the matching adapter. | string 1415F8008"
+  },
+  {
+   "address": "1412A8514",
+   "name": "SysInfo_CollectHidDeviceInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens a HID device and records its vendor, product and manufacturer fields. | string 1415F87D0; callee _wcsicmp"
+  },
+  {
+   "address": "1412A9170",
+   "name": "SysInfo_CollectInputDevices",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads hid.dll, resolves the HidD and HidP entry points and fills the input_devices list. | string 1415F8980; string 1415F86E8"
+  },
+  {
+   "address": "1412ACC14",
+   "name": "SysInfo_CollectAudioAdapters",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Gathers audio adapters, choosing the MMDevice path on Vista-or-later and DirectSound otherwise. | string 1415F9BD0"
+  },
+  {
+   "address": "1412ACCF8",
+   "name": "SysInfo_CollectMMAudioEndpoints",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates an MMDevice enumerator and records each audio endpoint with dataflow and default flags. | string 1415F9B48; callee _wcsicmp"
+  },
+  {
+   "address": "1412ADBC8",
+   "name": "SysInfo_CollectDirectSoundAdapters",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fallback audio adapter collection that goes through the DirectSound loader. | string 1415F9BD0"
+  },
+  {
+   "address": "1412ADCE8",
+   "name": "SysInfo_CollectBluetoothRadio",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries a Bluetooth radio through DeviceIoControl and records its HCI and LMP fields. | string 1415F9D30; string 1415F9D60"
+  },
+  {
+   "address": "1412AE9F4",
+   "name": "SysInfo_QueryStorageDeviceInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens a storage device and records its product name, rotation speed, type and capacity. | string 1415F7378; string 1415FA2F8"
+  },
+  {
+   "address": "1412AFA80",
+   "name": "SysInfo_EnumerateDiskDevices",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queries the disk list with DeviceIoControl and appends each device path to the device_path list. | string 1415FA2A8; callee _malloc_base"
+  },
+  {
+   "address": "1412B0120",
+   "name": "SysInfo_QueryAtaIdentify",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens a Scsi port and sends an ATA identify command through SCSI pass-through. | string 1415FA0D8; callee I_strncpyz"
+  },
+  {
+   "address": "1412B0540",
+   "name": "SysInfo_CollectStorageDevices",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the storage_devices list and fills it with the storage device entries. | string 1415FA330"
+  },
+  {
+   "address": "1412B05C4",
+   "name": "SysInfo_CollectFilesystemInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads volume free and total space and the filesystem case-sensitivity flags for a path. | string 1415FA120; string 1415FA1C0"
+  },
+  {
+   "address": "1412B0D6C",
+   "name": "SysInfo_CollectCpuInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads CPUID vendor, feature and stepping data and records them in the CPU info. | string 141528658; string 1415FA650"
   },
   {
    "address": "1412B23E0",
@@ -10675,6 +11395,22 @@
    "evidence": "Constructor of the bdCypher3DES object; registers the 3DES cipher and reports an error if that fails. | string 1415FA860; callee hook_demonware_141285040"
   },
   {
+   "address": "1412B24D0",
+   "name": "Dw_Cypher3DesDecrypt",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the 3DES IV seed and decrypts a buffer, reporting an error through the Demonware log hook. | string 1415FA970; callee hook_demonware_141285040"
+  },
+  {
+   "address": "1412B25B0",
+   "name": "Bd_Cypher3DesEncrypt",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Encrypts a buffer with 3DES after seeding the IV; logs an error on encryption failure. | string 1415E1EC0; string 1415FA958"
+  },
+  {
    "address": "1412B2690",
    "name": "BD_Cypher3Des_Init",
    "kind": "function",
@@ -10683,12 +11419,68 @@
    "evidence": "Retrieves the 3DES cipher and initializes it with a 24-byte key, logging each failure. | string 1415FA8F0"
   },
   {
+   "address": "1412B27D0",
+   "name": "Bd_HashSha256Register",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Constructor of the SHA256 hash object; registers the SHA256 provider and reports failure. | string 1415FA998"
+  },
+  {
    "address": "1412B2D94",
    "name": "Err_GetWindowsErrorText",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats a Windows error code into text with FormatMessageW and caches it, falling back to a hex code. | string 1415FABB8"
+  },
+  {
+   "address": "1412B40B0",
+   "name": "Sys_NtQueryKeyName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads NtQueryKey from ntdll and reads a registry key name into a wide string. | string 1415FB050; string 1415F6E10"
+  },
+  {
+   "address": "1412B4508",
+   "name": "Reg_OpenMachineSubKey",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Strips the registry machine prefix from a path and opens the key under HKLM. | string 1415F8360; callee _wcsnicmp"
+  },
+  {
+   "address": "1412B5DA0",
+   "name": "Sys_IsWow64Process",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves IsWow64Process from kernel32 at runtime. | string 1415FB128; string 1415FB138"
+  },
+  {
+   "address": "1412B6060",
+   "name": "Sys_SetupDiGetDeviceProperty",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves SetupDiGetDevicePropertyW from setupapi at runtime for device property queries. | string 1415FB430"
+  },
+  {
+   "address": "1412B8404",
+   "name": "Sys_QueryCpuCounts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads logical processor information to get core and thread counts for the CPU. | string 141579268; string 1415FA698; string 1415FA688"
+  },
+  {
+   "address": "1412B8C6C",
+   "name": "Sys_QueryCpuPowerInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads CallNtPowerInformation from powrprof to query CPU power state. | string 1415F78B8; string 1415F78D8"
   },
   {
    "address": "1412B973C",
@@ -10705,6 +11497,30 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads the AMD ADL display library and creates its control handle, returning the module or null. | string 1415FBA20"
+  },
+  {
+   "address": "1412B99C4",
+   "name": "Gpu_QueryAdlOdClockInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls the AMD ADL function that returns overdrive clock info for a display. | string 1415FBAE0"
+  },
+  {
+   "address": "1412B9B54",
+   "name": "Gpu_QueryAdlMvpuStatus",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls the AMD ADL function that returns the multi-GPU (MVPU) status. | string 1415FBAC0"
+  },
+  {
+   "address": "1412B9E98",
+   "name": "Gpu_QueryAdlAsicFamily",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls the AMD ADL function that returns the adapter ASIC family type. | string 1415FBB00"
   },
   {
    "address": "1412BFC90",
@@ -10731,6 +11547,22 @@
    "date": "2026-11-30",
    "evidence": "Returns a pointer to the first occurrence of a character in a string, or null when it is absent. | caller GScr_playfxontag",
    "review": "agree"
+  },
+  {
+   "address": "1412C2AD4",
+   "name": "Vcrt_ResolveFlsAlloc",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves FlsAlloc through try_get_function for the CRT per-thread data setup. | string 1415FCB28; callee try_get_function"
+  },
+  {
+   "address": "1412C2B7C",
+   "name": "Vcrt_ResolveFlsGetValue",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves FlsGetValue through try_get_function for CRT per-thread data access. | string 1415FCB40; callee try_get_function"
   },
   {
    "address": "1412C2BD0",
@@ -10793,6 +11625,22 @@
    "evidence": "Loads mscoree.dll and calls its CorExitProcess export when present, used on process exit. | string 141602488"
   },
   {
+   "address": "1412DF4AC",
+   "name": "Vcrt_StrerrorNoMemory",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the fallback strerror message when there is not enough memory. | string 141603EA0; callee _calloc_base"
+  },
+  {
+   "address": "1412E9098",
+   "name": "Vcrt_FormatNanText",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the nan text for floating-point formatting of NaN values. | string 1416062B8; caller __acrt_fp_format"
+  },
+  {
    "address": "1412EA8A0",
    "name": "ACRT_ResolveCompareStringEx",
    "kind": "function",
@@ -10807,6 +11655,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Resolves EnumSystemLocalesEx at runtime and calls it with the locale enumeration lambda. | string 141607678; callee try_get_function"
+  },
+  {
+   "address": "1412EAA38",
+   "name": "Acrt_ResolveFlsAlloc",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves FlsAlloc through try_get_function in the ACRT per-thread data initialisation. | string 1415FCB28; callee try_get_function"
   },
   {
    "address": "1412EAAE8",
@@ -10825,6 +11681,14 @@
    "evidence": "Resolves FlsSetValue at runtime for the acrt per-thread data store. | string 1415FCB50; callee try_get_function"
   },
   {
+   "address": "1412EABA8",
+   "name": "Sys_FormatDateEx",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves GetDateFormatEx by name and falls back to GetDateFormatW with the user locale. | string 1416076C0; callee try_get_function"
+  },
+  {
    "address": "1412EAC74",
    "name": "ACRT_ResolveGetFileInformationByHandleEx",
    "kind": "function",
@@ -10841,12 +11705,52 @@
    "evidence": "Looks up GetLocaleInfoEx dynamically and falls back to the wide GetLocaleInfoW call. | string 1415FCE80; callee try_get_function"
   },
   {
+   "address": "1412EAD98",
+   "name": "Sys_GetSystemTimePrecise",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves the precise system time API and falls back to GetSystemTimeAsFileTime when it is missing. | string 1415FCD68; callee try_get_function"
+  },
+  {
+   "address": "1412EADF0",
+   "name": "Sys_FormatTimeEx",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves GetTimeFormatEx by name and falls back to GetTimeFormatW with the user locale. | string 1416076F0; callee try_get_function"
+  },
+  {
+   "address": "1412EAEAC",
+   "name": "Sys_GetUserLocaleName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves GetUserDefaultLocaleName and falls back to the default LCID path when it is absent. | string 141607708; callee try_get_function"
+  },
+  {
+   "address": "1412EAF98",
+   "name": "Sys_IsValidLocaleName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves IsValidLocaleName by name and falls back to IsValidLocale on the converted locale. | string 141607738; callee try_get_function"
+  },
+  {
    "address": "1412EB000",
    "name": "ACRT_ResolveLCIDToLocaleName",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Resolves LCIDToLocaleName at runtime for the downlevel qualified-locale lookup. | string 141607760; callee try_get_function"
+  },
+  {
+   "address": "1412EB1E4",
+   "name": "Sys_ResolveRoInitialize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves RoInitialize through try_get_function and does nothing else. | string 141607798; callee try_get_function"
   },
   {
    "address": "1412EB2D8",
@@ -10897,12 +11801,28 @@
    "evidence": "Fails the transfer with an error when throughput stays below the minimum bytes per second over the window. | string 1416118B0"
   },
   {
+   "address": "141316DBF",
+   "name": "Bd_WarnTaskStartFailed",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Logs a warning that a server inventory task failed to start, with a fixed error code. | string 1415E4AF8"
+  },
+  {
    "address": "141341790",
    "name": "Hk_ConvexHullGetMassProperties",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Returns cached convex hull mass properties, or raises an assert when they were never built. | string 1416176D8"
+  },
+  {
+   "address": "141341850",
+   "name": "Hkgp_GetMassProperties",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the cached convex hull mass properties and asserts when buildMassProperties has not run. | string 1416176D8"
   },
   {
    "address": "141341AC0",
@@ -10937,12 +11857,28 @@
    "evidence": "Under a critical section, appends a job to the hkgp job queue and its dependency list. | string 141618488"
   },
   {
+   "address": "1413741E0",
+   "name": "Hkgp_FlipEdge",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Flips an edge of the convex hull, printing a debug trace of the edge index when the flag is set. | string 141618618"
+  },
+  {
    "address": "141376A80",
    "name": "Hk_LoadPackfile",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads a Havok packfile from a stream, checking its version header and patching class data. | string 14157B7E0"
+  },
+  {
+   "address": "141376E90",
+   "name": "Hk_SavePackfile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Saves a packfile and refuses the XML format because it can lose precision. | string 141618B80"
   },
   {
    "address": "141377550",
@@ -10977,6 +11913,14 @@
    "evidence": "Creates a native data object wrapper, failing with an error if the class is not registered. | string 1416190F0"
   },
   {
+   "address": "14137E120",
+   "name": "Hk_WritePackfileHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the packfile magic words, the Havok version string and the class section list. | string 14157B7E0"
+  },
+  {
    "address": "14137F770",
    "name": "Json_CloseContainer",
    "kind": "function",
@@ -10993,6 +11937,14 @@
    "evidence": "Writes the packfile types section and warns about unregistered classes derived from the base type. | string 14157B450; string 141619418"
   },
   {
+   "address": "141382250",
+   "name": "Hk_RegisterClassVersion",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers a class version per class name and reports a conflict when two versions disagree. | string 141619368"
+  },
+  {
    "address": "141388C60",
    "name": "Hk_DataObjectDictRemove",
    "kind": "function",
@@ -11001,12 +11953,196 @@
    "evidence": "Removes an object from the data object dictionary and warns when it is still referenced outside the world. | string 14161ACD0"
   },
   {
+   "address": "14138BEF0",
+   "name": "Hk_RunPostFinish",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the registered entries and calls the hk.PostFinish hook on each one that has it. | string 14157B440"
+  },
+  {
+   "address": "14138C090",
+   "name": "Hk_CollectPostFinishObjects",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the object table and collects each object that exposes the hk.PostFinish interface into a list. | string 14157B440"
+  },
+  {
+   "address": "14138C740",
+   "name": "Hk_RunPostFinishList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls the hk.PostFinish interface slot on every entry of the collected list. | string 14157B440"
+  },
+  {
+   "address": "14138D0F0",
+   "name": "Hk_BinaryPackfileWriterInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises the binary packfile writer and registers its __classnames__ and __types__ sections. | string 14161AE60; string 14157B450"
+  },
+  {
+   "address": "14138D540",
+   "name": "Hk_BinaryPackfileWrite",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the binary packfile: the type sections, then each class entry, and records the section sizes. | string 14157B450"
+  },
+  {
+   "address": "141390B50",
+   "name": "Hk_BinaryTagfileReadHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the binary tagfile header and rejects a version string it does not recognise. | string 14161AF70"
+  },
+  {
    "address": "141390FB0",
    "name": "Hk_BinaryTagfileRead",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads a binary tagfile and reports corrupt file input from hkBinaryTagfileReader. | string 14161AFC0; string 14161AF90"
+  },
+  {
+   "address": "141391740",
+   "name": "Hk_BinaryTagfileCheckMagic",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks the binary tagfile magic number and reports a mismatch when the file is not a binary tagfile. | string 14161AFD0"
+  },
+  {
+   "address": "1413946F0",
+   "name": "Hk_XmlTagfileFindRoot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Locates the root hktagfile element of an XML tagfile and reports an error when it is missing. | string 14161B0B8"
+  },
+  {
+   "address": "141394A30",
+   "name": "Hk_XmlTagfileReadHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the hktagfile header attributes (sdkversion, maxpredicate, predicates) from an XML tagfile. | string 14161B060"
+  },
+  {
+   "address": "141396BA0",
+   "name": "Hk_XmlTagfileWriteClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the XML class declaration with its name, version, parent and member entries. | string 14161B120"
+  },
+  {
+   "address": "141396EE0",
+   "name": "Hk_XmlTagfileWriteDocument",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the XML declaration, the hktagfile root with its attributes, the objects and the closing tag. | string 14161B268"
+  },
+  {
+   "address": "1413973C0",
+   "name": "Hk_XmlTagfileWriteValue",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes one XML member element, either a null element or a named element with an optional size. | string 14161B200"
+  },
+  {
+   "address": "141398E90",
+   "name": "Hk_VersionPatchCheck",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a source version against the current one and reports when no version patch is registered for the class. | string 14161B490"
+  },
+  {
+   "address": "1413A5220",
+   "name": "Hk_XmlTagfileReadTag",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads one XML tag from the stream and reports end of stream or an empty tag as errors. | string 1416234F8"
+  },
+  {
+   "address": "1413A6D60",
+   "name": "Hk_ObjectCopyReportUnknownType",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reports an unknown class member type during object copy. | string 1416235E0"
+  },
+  {
+   "address": "1413A9940",
+   "name": "Hk_XmlTagfileReadComment",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads an XML comment and reports a badly formed comment as an error. | string 141623808"
+  },
+  {
+   "address": "1413A99F0",
+   "name": "Hk_XmlTagfileReportUnexpectedToken",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reports an unexpected token while parsing an XML tagfile. | string 141623868"
+  },
+  {
+   "address": "1413AAEB0",
+   "name": "Hk_VisualDebuggerShutdown",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Shuts down the Visual Debugger and deletes its client and server objects. | string 141623970"
+  },
+  {
+   "address": "1413AF3A0",
+   "name": "Hk_MfMemReportStats",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reports the MfMem allocator statistics: allocated, in use, available and peak amounts in KiB. | string 141624110"
+  },
+  {
+   "address": "1413B0670",
+   "name": "Hk_VisualDebuggerDispatchCommand",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dispatches a Visual Debugger stream command and reports a command that has no handler. | string 141624310"
+  },
+  {
+   "address": "1413B2B30",
+   "name": "Hk_ServerDebugDisplayBuildGeometry",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the server debug display geometry from its source and reports when that fails. | string 14157C210"
+  },
+  {
+   "address": "1413B2FA0",
+   "name": "Hk_ServerDebugDisplayBuildPartial",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the server debug display geometry data and reports when only part of it can be built. | string 141624518"
+  },
+  {
+   "address": "1413B4010",
+   "name": "Hk_ObjectSerializeWriteObject",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes one object during packfile save and fails when its class is not found. | string 141624568"
   },
   {
    "address": "1413D69A0",
