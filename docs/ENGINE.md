@@ -42,6 +42,28 @@ Names and notes go to `ops/engine/knowledge/engine-knowledge.json` (committed: o
 bytes). Every other command shows them at once; the Ghidra project gets the names at the next `analyze` step.
 Commit the file with your work. A name already used at another address is refused (`--replace` moves it).
 
+## Naming at scale: worklist, proposals, verifier
+
+Decompilation is complete (295,016 of 295,050 functions; the 34 that failed are two huge ones and 32 protector stubs).
+What is missing is meaning: of 295 k functions about 4.7 k had real names. Names are proposed by helper agents, but only
+a checker decides what enters `engine-knowledge.json`.
+
+```
+python -B ops/engine/naming/worklist.py --out <batch dir> --skip 100 --limit 400 --batch 25   # unnamed functions with a readable string, most called first
+python -B ops/engine/naming/verify_proposals.py ops/engine/naming/proposals/*.jsonl            # read-only report
+python -B ops/engine/naming/verify_proposals.py ops/engine/naming/proposals/*.jsonl --merge all
+```
+
+A proposal is one JSON line: `{"address","name","evidence":[{"kind":"string","addr"} | {"kind":"callee"|"caller","name"}],"reason"}`.
+The verifier refuses: an address that is not an unnamed function start, a name already used, a generic or malformed name, a
+name in the reserved builtin families (`GScr_`, `PlayerCmd_`, `LUI_CoD_LuaCall_`, ...: the builtins atlas reads them), and any
+evidence that is not in the `refs` or `calls` tables. `grounded` means the name shares a word with its evidence; `semantic`
+means the evidence is true but the name rests on reading the code (spot-read these). The proposals folder holds names,
+addresses and evidence addresses only, no game text. Batch files (with string texts) are made in a scratch folder.
+
+Measured 30 Nov 2026 (Haiku 5.5 workers, one batch of 25 each, about 70 s and 115 k tokens per batch): 20 batches, 500
+functions read, 300 proposals, 295 accepted, 5 refused. 3,524 unnamed functions with a readable string exist; 500 are done.
+
 ## MCP tools for agents
 
 `ops/engine/engine_mcp.py` is a standard-library MCP server (stdio) whose tools are the commands above (find, at,
