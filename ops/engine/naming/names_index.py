@@ -27,9 +27,11 @@ def main():
         for e in sorted(v, key=lambda e: e["name"].lower()):
             out.append(f"- `{e['name']}` 0x{e['address']}" + (" ?" if e.get("review") == "unsure" else ""))
         out.append("")
-    glob = sorted((e for e in kn["names"] if e.get("kind") == "data"), key=lambda e: int(e["address"], 16))
+    allg = [e for e in kn["names"] if e.get("kind") == "data"]
+    nd = sum(1 for e in allg if e.get("by") == "dvar-atlas")
+    glob = sorted((e for e in allg if e.get("by") != "dvar-atlas"), key=lambda e: int(e["address"], 16))
     if glob:
-        out += [f"## Globals ({len(glob)})", ""]
+        out += [f"## Globals ({len(glob)} named by reading, plus {nd} console-variable handles named `dvar_<name>`, see ENGINE-DVARS.md)", ""]
         out += [f"- `{e['name']}` 0x{e['address']}" for e in glob]
         out.append("")
     fields = kn.get("fields", [])
