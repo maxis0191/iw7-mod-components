@@ -1,0 +1,15 @@
+{"address":"14047FF90","guess":"stamps the current game time into the player's client field +0x4cc; no args, self must be a player","confidence":"high"}
+{"address":"1403F89B0","guess":"lowers a per-player limit: arg0 int or float (min 1, default 9999) caps the stored value; optional arg1 int picks a sub-entry","confidence":"low"}
+{"address":"14042B990","guess":"sets 7 vehicle tuning floats from args 0-6: args 2 and 5 are degrees turned to radians, the others scaled by 17.6","confidence":"medium"}
+{"address":"14042B910","guess":"sets the vehicle bool flag at +0x8a2 from int arg0 (nonzero is true); self must be a script vehicle","confidence":"high"}
+{"address":"140B052B0","guess":"returns a string for the player's table entry, formatted from a record up to 1024 bytes; empty string when none","confidence":"low"}
+{"address":"14049A220","guess":"checks that self has the named item (string arg0, hashed); script error if not; exactly one arg","confidence":"low"}
+{"address":"140B3F180","guess":"sends the player the server command 'y <int>' with one int arg; script error for bad arg count or a disallowed client","confidence":"medium"}
+{"address":"140442340","guess":"returns the centre of the entity's stance box: string arg0 is the stance name, optional float arg1 is max range; nothing if not found","confidence":"medium"}
+{"address":"140442170","guess":"returns the centre of a box found between vectors arg0 and arg1 for self; optional string arg2 stance, float arg3; nothing on failure","confidence":"low"}
+{"address":"140499F70","guess":"sets or clears flag bit 0x8 in self's +0x54 from int arg0; self must be entity type 29","confidence":"high"}
+{"address":"14047F930","guess":"sends the player the server command 'z <int>' with one int arg; only when the game mode supports feature 0x50","confidence":"medium"}
+{"address":"1403E35F0","guess":"writes float arg0 into two fields (+0x1770, +0x1774) of self's controller record; exactly one arg","confidence":"low"}
+{"address":"140B3F5D0","guess":"sets or clears bit 0x4 of self's byte +0x285 from int arg0","confidence":"high"}
+{"address":"140B3EEC0","guess":"sets or clears bit 0x8 of self's byte +0x285 from int arg0","confidence":"high"}
+{"address":"140B3F230","guess":"clears bit 0x10 of record +0x2c8 and one global-derived mask bit in +0x18; takes no args","confidence":"low"}

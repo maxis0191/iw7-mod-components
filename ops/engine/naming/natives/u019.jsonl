@@ -1,0 +1,15 @@
+{"address":"140B05980","guess":"no args; if the entity linked to self (struct field 0x8c) is active, runs an engine action on it; otherwise returns undefined","confidence":"medium"}
+{"address":"140472070","guess":"returns a vector: float arg 0 goes to an engine query on self's sub-object at 0x1320, only when flag 0x1328 is set; else script error","confidence":"low"}
+{"address":"140B0E420","guess":"one int arg 0: nonzero sets bit 8 of self's flag word at struct +0x18, zero clears it; error unless exactly one arg","confidence":"medium"}
+{"address":"14042AC50","guess":"vehicle method: float arg 0 times 17.6 applied last; optional arg 1 times 17.6 and args 2 and 3 in degrees (to radians) set vehicle values, else defaults","confidence":"low"}
+{"address":"140B3ACD0","guess":"sends server command 'ia' to all clients: self number, hashed lowercase string arg 0, hashed string arg 1 (0 if empty), optional float arg 2","confidence":"medium"}
+{"address":"140B35F50","guess":"args: entity 0, const strings 1 and 2, floats 3 and 4; looks up a named item for self by strings 1 and 2 and starts it on entity 0 with the floats","confidence":"low"}
+{"address":"140B364F0","guess":"one const string arg 0: looks up a named item for self and runs its engine function on it; script error if not found","confidence":"low"}
+{"address":"140B37A70","guess":"optional entity arg 0: sets self's target entity (struct +0x49f8) to it, or clears it with no arg; sets a global flag if feature 0xaf is on","confidence":"medium"}
+{"address":"140B36980","guess":"const string arg 0 and float arg 1 passed to self's player subsystem at struct +0x6bcc (engine function FUN_1400ac6b0)","confidence":"low"}
+{"address":"140B36D00","guess":"three float args 0, 1, 2 passed to self's player subsystem at struct +0x6bcc (engine function FUN_1400ab180)","confidence":"low"}
+{"address":"140B37540","guess":"three float args 0, 1, 2 passed to the same player subsystem as 140B36D00, via the second engine function FUN_1400ab1e0","confidence":"low"}
+{"address":"140B381B0","guess":"args: entity 0, string 1 (registered as a client tag), float 2, vectors 3 and 4; stored with the game time in self's record at +0x4984","confidence":"medium"}
+{"address":"140B38A00","guess":"no args; clears the entity link set by 140B381B0 by setting its entity id to 0x7ff (none); error if self has no record","confidence":"medium"}
+{"address":"14042AFD0","guess":"vehicle method: optional entity arg; if given, sets it as the vehicle's target (flag 0x400000 on the target), with no arg clears the target","confidence":"medium"}
+{"address":"1404424F0","guess":"no args; finds the entity from GetEntity(), follows its linked record and runs the same engine action as 140B05980 on the linked entity if active","confidence":"low"}

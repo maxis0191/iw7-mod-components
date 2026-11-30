@@ -1,0 +1,15 @@
+{"address":"1403E18B0","guess":"returns an int from a check on self's stored vector (entity +0x14c) or optional vector arg 0; optional int arg 1 picks a second check","confidence":"low"}
+{"address":"14042A6D0","guess":"on a script_vehicle self of vehicle type 9, sets a bool in its vehicle state (+0x8a0) from int arg 0, nonzero is true","confidence":"medium"}
+{"address":"14042A750","guess":"on a script_vehicle self that is an aircraft, sets or clears entity flag 0x8000 from int arg 0; errors on a non-aircraft","confidence":"medium"}
+{"address":"140C1CAB0","guess":"takes no args; clears a per-player byte (+0x1b2e) in self's player state; errors when self has no client slot","confidence":"low"}
+{"address":"140B3B910","guess":"takes one string, maps it to an index 0-14 and stores it as a 16-bit value in self's client slot; errors on a bad string","confidence":"medium"}
+{"address":"140B3D300","guess":"sets or clears one flag bit (global mask shifted by 27) in self's entity flags word +8 from int arg 0","confidence":"medium"}
+{"address":"140B3D6C0","guess":"from int arg 0: nonzero sets entity flag 0x2000 and clears bit 0 of byte +0x112; zero clears flag 0x2000","confidence":"medium"}
+{"address":"140B3BAA0","guess":"takes no args; sets self's client 16-bit slot (the one 140B3B910 writes) to 15, its none value; errors if args given","confidence":"medium"}
+{"address":"140B08100","guess":"takes one int arg, finds it in a 7-entry table and stores the matching index at self client +0x86c; errors if no match","confidence":"medium"}
+{"address":"140B08420","guess":"returns as a constant string the table name for the index stored in self client +0x86c; reverse of 140B08100","confidence":"medium"}
+{"address":"14049F0A0","guess":"returns self player's progression data (spData, GetProgressionData field) to the script when the progression record is ready","confidence":"medium"}
+{"address":"14049F200","guess":"writes the script's value into self player's progression data (spData, SetProgressionData field) when the record is ready","confidence":"medium"}
+{"address":"14049F370","guess":"args: arg 0 must be 'loadouts', arg 2 a 5-char prefix checked against a constant, last arg a localizable name written into spData","confidence":"low"}
+{"address":"140496FD0","guess":"args: string arg 0 and ints 1-3, passed with self's client id to internal call FUN_14009af80; purpose unknown","confidence":"low"}
+{"address":"140B03F90","guess":"returns 1 if self's client field +0xc is negative, otherwise 0","confidence":"medium"}

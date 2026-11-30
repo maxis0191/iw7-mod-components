@@ -1,0 +1,15 @@
+{"address":"140473860","guess":"sets or clears flag bit 25 in the player state word at +0x1d60; arg 0 int: zero sets the bit, nonzero clears it","confidence":"high"}
+{"address":"14049B2D0","guess":"copies vector arg 0 into the player state block, scales it by 60, then sets bit 31 of a flag word if int arg 1 is nonzero, else clears it","confidence":"medium"}
+{"address":"140B563B0","guess":"queues a dialog line for a player: arg 0 string name, arg 1 float seconds stored as ms, args 2 to 5 extra values","confidence":"medium"}
+{"address":"14046FF20","guess":"no args; returns an int read from the player state after a validity check; the field it reads is unknown","confidence":"low"}
+{"address":"14046FC90","guess":"returns an int from a player state query that takes one value (arg 0, read by the generic getter) and passes it to a helper","confidence":"low"}
+{"address":"140B42E20","guess":"no args; clears bit 0x20 in the flag word at +0x14 of the player's state block; meaning of the bit unknown","confidence":"medium"}
+{"address":"140B42AC0","guess":"no args; sets bit 0x20 in the flag word at +0x14 of the player's state block, the reverse of the clear native beside it","confidence":"medium"}
+{"address":"140B17680","guess":"self handle of kind 1 selects an entry of a 0x30 byte table and calls a helper on it; a bad handle raises an error and calls the helper with null","confidence":"low"}
+{"address":"140B05EF0","guess":"takes no args; resets the player state: sets an int field at +0x8b4 to 1 and a float at +0x898 to 255.0; errors if any arg is passed","confidence":"medium"}
+{"address":"140B35130","guess":"takes no args; calls helper FUN_140411490 on the player's secondary block when it exists, errors otherwise","confidence":"low"}
+{"address":"140B0BAE0","guess":"prints a chat-style line to a player: forwards the script args after the first into a formatter tagged Client Chat Message, logs it with mode 0","confidence":"medium"}
+{"address":"140B0BC30","guess":"same as the chat-message native beside it but logs with mode 1; forwards the script args after the first into a formatter tagged Client Chat Message","confidence":"medium"}
+{"address":"140C1BBA0","guess":"no args; for a player with state, sets its entity target to the entity from FUN_140b51820(0) when they differ, then calls a helper with 4","confidence":"low"}
+{"address":"140C1BEA0","guess":"arg 0 client handle (Scr_GetClient); links the player state to that client through FUN_140c5d950; no return value","confidence":"low"}
+{"address":"140C1BFE0","guess":"args: vector 0, vector 1, int 2; passes them to a player helper FUN_140c5db20, probably a trace or shot from start to end point","confidence":"low"}

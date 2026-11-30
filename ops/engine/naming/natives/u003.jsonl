@@ -1,0 +1,15 @@
+{"address":"1404732A0","guess":"for self's player state: if a state check passes, returns the vector stored at player offset 0x128c; otherwise returns nothing","confidence":"medium"}
+{"address":"1405EDA90","guess":"arg 0: string animation entry name; returns int 1 if that entry's flag in self's anim set is set, else 0","confidence":"low"}
+{"address":"1405ED890","guess":"args are animation lookup values; returns the constant string name of the matching animation sub-entry, and errors when none matches","confidence":"medium"}
+{"address":"1404942D0","guess":"errors unless game mode feature 0x1a is supported; returns a float computed for self's entity","confidence":"low"}
+{"address":"1404943F0","guess":"errors unless game mode feature 0x1a is supported and a check on self passes; applies a value to self and returns a float","confidence":"low"}
+{"address":"140B48E20","guess":"arg 0: int slot 0 to 11; returns int 1 if bit slot of self's bit field (offset 0x1c0) is set, else 0; errors if slot is above 11 or empty","confidence":"medium"}
+{"address":"140B494A0","guess":"for self: errors if field 0x178 is zero, otherwise returns a float from a sub-object of self","confidence":"low"}
+{"address":"14047FB10","guess":"returns a float read from self's player state at offset 0x47fc; errors if the player slot is empty","confidence":"medium"}
+{"address":"140B41D60","guess":"returns a vector computed for self by FUN_140416240; the exact quantity is not named","confidence":"low"}
+{"address":"140B565B0","guess":"returns a value for self depending on its entity type (2 or 0x13): a flag from the anim set or view state; errors on other types","confidence":"low"}
+{"address":"140B56DC0","guess":"acts on the entity linked to self through FUN_140b306c0 and returns nothing; returns undefined when no link is found","confidence":"low"}
+{"address":"1403E2C00","guess":"runs the object attached to self (field 0x198 or 0x190) through FUN_1403dea90 and FUN_140af2d10; errors when nothing is attached","confidence":"low"}
+{"address":"1404700E0","guess":"for a player in state 1: runs an action on its sub-object when that sub-object has a set field at 0x18; otherwise returns undefined","confidence":"low"}
+{"address":"1404701B0","guess":"for a player in state 1: acts on the entity held by its sub-object (index at 0x22) when that entity is active; otherwise returns undefined","confidence":"medium"}
+{"address":"1404735A0","guess":"for a player: walks its 0x1c-byte entry list from last to first and runs an action on the first entry of type 0xd or 0xe; no return value","confidence":"medium"}

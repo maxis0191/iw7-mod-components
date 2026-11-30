@@ -1,0 +1,15 @@
+{"address":"140472B20","guess":"sets the player movement mode from a string arg: gravity=1, nogravity=2, noclip=3; other strings raise a script error","confidence":"high"}
+{"address":"14046FE50","guess":"takes no args; returns an int for self's state after a validity check that raises a script error on failure","confidence":"low"}
+{"address":"140B356D0","guess":"takes an int arg; sets or clears flag bit 0x2000 on the turret slot of self (nonzero clears it, zero sets it)","confidence":"medium"}
+{"address":"1404432B0","guess":"takes no args; sets up a use or attachment state on self, erroring if self has no valid record or already has one active","confidence":"low"}
+{"address":"140499060","guess":"replaces self's 4 weapon slots from an even arg list of weapon name and lowercase string pairs (max 8 args), then refreshes loadout","confidence":"medium"}
+{"address":"140B38550","guess":"takes no args; refreshes self's visibility fraction from the player visibility query, or sets it to 1.0 when there is no player","confidence":"medium"}
+{"address":"1404703C0","guess":"takes no args; when a timer on self has elapsed and its state fits, spawns two items from fixed values and clears state","confidence":"low"}
+{"address":"1404945F0","guess":"takes no args; releases self's animation use tree and swaps its stored use object at offset 0x318 for a new one; errors if feature 0x1a is missing","confidence":"medium"}
+{"address":"140B04460","guess":"returns int 1 or 0: whether the player client field at 0x52a0 is nonzero; raises a script error when the client is missing","confidence":"medium"}
+{"address":"140B55370","guess":"takes no args; creates a notify object on self, sends the trigger notify with value 1, then calls the entity type callback","confidence":"medium"}
+{"address":"1403E2920","guess":"takes client arg 0 and optional int arg 1; resets self's state unless arg 1 is set; returns an int from a client check","confidence":"low"}
+{"address":"1404803E0","guess":"takes one int; sets or clears bit 0x08000000 in the flags of self's state (nonzero sets it); other arg counts raise a script error","confidence":"medium"}
+{"address":"14042BF10","guess":"script_vehicle only: sets its path and state fields from args 1 to 12 (values and bool flags) and moves it to state 4","confidence":"low"}
+{"address":"14042DAC0","guess":"returns an int from the vehicle sub-state at offset 0xb4; self must be a script_vehicle","confidence":"medium"}
+{"address":"1404A6E70","guess":"takes two vectors (args 0 and 1) and a value (arg 2) and passes them to self sub-object at 0x188; errors if that object is missing","confidence":"low"}

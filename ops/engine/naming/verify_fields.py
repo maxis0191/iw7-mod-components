@@ -5,6 +5,7 @@ import argparse, datetime, json, os, re, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(os.environ.get("USERPROFILE", ""), "Documents", "IW7-RE-Lab", "engine")
+GENERATED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge", "engine-knowledge-generated.json")
 KNOWLEDGE = os.environ.get("IW7_ENGINE_KNOWLEDGE") or os.path.join(HERE, "..", "knowledge", "engine-knowledge.json")
 STRUCTS = {"gentity_s": {"size": 0x3F8, "stride": 0x3F8}}
 FIELD = re.compile(r"^[a-z][A-Za-z0-9_]{1,40}$")

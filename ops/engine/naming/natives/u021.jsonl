@@ -1,0 +1,15 @@
+{"address":"1403E1640","guess":"self must have engine state; reads a vector arg 0 into that state's stored vector, clears both entity refs and the 0x1808 slot, sets the active flag","confidence":"medium"}
+{"address":"1403E1770","guess":"arg 0 entity: links it to self's state and copies its 3 floats at 0x14c-0x154 into the stored vector; clears one ref; sets active flag","confidence":"medium"}
+{"address":"1403E1700","guess":"arg 0 client (Scr_GetClient): stored in self's state and passed to a helper with the stored vector; clears both refs; sets active flag","confidence":"medium"}
+{"address":"1403E1810","guess":"no args; clears both refs and the stored client slot of self's state and turns off the active flag","confidence":"high"}
+{"address":"14042BC70","guess":"self must be a script vehicle with a sub-object of type 9; stores float arg 0 as a 32-bit value in that vehicle's state at 0x8c4","confidence":"medium"}
+{"address":"14042A590","guess":"self must be a script vehicle; float args 0 and 1, optional string arg 2; undefined on failure, else object with spline int, a second int key and rating float","confidence":"medium"}
+{"address":"140B03E40","guess":"no args; returns a vector from an engine query on self's player state, using game time and a flag bit at 0x1f68; exact query unclear","confidence":"low"}
+{"address":"140B39280","guess":"const string arg 0 (one value sets flag 0x49e4 to 1, the other to 0, else error); int arg 1 to 0x49e8; float arg 2 to 0x49f0; optional int arg 3 to 0x49ec","confidence":"medium"}
+{"address":"140B399B0","guess":"undefined unless self links to an active entity; else nested array: the linked entity, a vector from self state, a float at 0x908 of the link","confidence":"low"}
+{"address":"1403E1EE0","guess":"no args; returns an array of the entities in self's list (count at 0x1224, ushort entries stride 0x20 from 0x1228); errors if self has no list","confidence":"medium"}
+{"address":"140B01CD0","guess":"no args; returns 1 or 0 from bit 30 of a 32-bit flag word of self's sub-object at offset 0xc","confidence":"medium"}
+{"address":"14042B6F0","guess":"script vehicle: arg 0 entity, arg 1 vector, arg 2 float, optional floats 3 to 6 (defaults from globals); stores them and sets mode 4","confidence":"medium"}
+{"address":"140B3AB20","guess":"aircraft only; int arg 0: sets flag 0x1000 on the vehicle when nonzero, clears it when zero","confidence":"medium"}
+{"address":"140B3AFC0","guess":"aircraft only; int arg 0: sets flag 0x2000 on the vehicle when nonzero, clears it when zero","confidence":"medium"}
+{"address":"140B3B510","guess":"string arg 0 names a flag (lockon, boost, juke, ads, collision, assist); int arg 1 sets or clears its bit in word 0x148; guns use 0x4000","confidence":"medium"}

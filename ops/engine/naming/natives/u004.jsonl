@@ -1,0 +1,15 @@
+{"address":"1405ED380","guess":"no args; returns a vector filled by FUN_140af7a60 for self's client state, or no value when the check FUN_140ae17b0 fails; script error if args are given","confidence":"low"}
+{"address":"1404739A0","guess":"no args; if self's linked slot at +0x19B0 is set, calls FUN_140b516b0 on that entity, returns nothing; likely a release of a linked entity","confidence":"low"}
+{"address":"14049A380","guess":"no args; returns self's vector unpacked from its compressed block at +0x54, probably its origin","confidence":"medium"}
+{"address":"14049A750","guess":"no args; returns a float: twice the angle in degrees of acos of one component of self's block at +0x54; decompile loses which component","confidence":"low"}
+{"address":"14049A7B0","guess":"no args; returns a float: twice the angle in degrees of acos of another component of self's block at +0x54, sibling of the one before","confidence":"low"}
+{"address":"140B4D070","guess":"no args; returns the float at field +0x5C of self's entity; script error unless the entity type field is 10","confidence":"medium"}
+{"address":"140B4D3F0","guess":"no args; returns the float at field +0x60 of self's entity; script error unless the entity type field is 10, same check as its sibling at +0x5C","confidence":"medium"}
+{"address":"140B0C1D0","guess":"no args; sets self's client flag at +0x4CBC to 1 or 0 by whether FUN_1409CC5A0 finds self in the lobby party data; returns nothing","confidence":"low"}
+{"address":"140B5B3D0","guess":"no args; returns a string naming self's turret mode from the slot flags: sentry, auto_nonai or manual; slot index from entity field +0x178","confidence":"high"}
+{"address":"140C1C470","guess":"no args; returns a float: self's aim yaw in degrees minus a stored base angle at +0x12D8, wrapped to a half turn; return value lost in decompile","confidence":"low"}
+{"address":"14049B940","guess":"no args; returns int 1 or 0 from bit 0 of self's flags byte at +0x0B; script error if the link fields at +0x170 or +0x198 are set","confidence":"medium"}
+{"address":"1403E2620","guess":"no args; passes self's current-slot item (slot byte +0x16D3 minus 1) to FUN_140af2d10, or the alternate item when flag +0x1328 is set; returns nothing","confidence":"low"}
+{"address":"1403E26E0","guess":"no args; returns a vector for self's active item (object at +0x1320 +0x8C) when its check passes, else no value; script error if flag +0x1328 is clear","confidence":"low"}
+{"address":"140473520","guess":"no args; if self's slot byte +0x16D3 is above 1 and check FUN_140AD0CD0 passes, passes the item of the slot before to FUN_140af2d10","confidence":"low"}
+{"address":"1403E2440","guess":"no args; passes to FUN_140af2d10 the item at index of slot byte +0x16D3 (the slot after current), or the alternate item when flag +0x1328 is set","confidence":"low"}

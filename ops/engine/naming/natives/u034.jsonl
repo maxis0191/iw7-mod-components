@@ -1,0 +1,15 @@
+{"address":"140B5A8A0","guess":"forwards three int args (0,1,2) to an unnamed engine call FUN_1400945a0 on self; errors if fewer than 3 args","confidence":"low"}
+{"address":"140B5A990","guess":"forwards an int arg 0 and two string args 1,2 to an unnamed engine call FUN_140094490 on self; errors if fewer than 3 args","confidence":"low"}
+{"address":"140B54D20","guess":"sets self's vision set from lowercase string arg 0 (vision name); empty string stores 0, else stores lookup index plus 1 in the entity field 0x580","confidence":"medium"}
+{"address":"140B5AA50","guess":"forwards int arg 0 and string arg 1 to an unnamed engine call FUN_140094440 on self; errors if fewer than 2 args","confidence":"low"}
+{"address":"140B5A900","guess":"forwards five int args (0 to 4) to an unnamed engine call FUN_140094570 on self; errors if fewer than 5 args","confidence":"low"}
+{"address":"140B04870","guess":"takes no args; calls Com_OverdriveStop on self when bit 6 of self's flag word at 0x10 is set","confidence":"medium"}
+{"address":"140B0CD60","guess":"takes no args; returns an int from unnamed function FUN_1400a97b0 applied to self's client state","confidence":"low"}
+{"address":"140B0CE40","guess":"takes no args; returns an int from FUN_1400a9760 for self, after a check via FUN_140c1a3b0; errors if the check fails","confidence":"low"}
+{"address":"140B0DBA0","guess":"takes no args; returns the int at client offset 0x4cb8 of self's entity, or 1 when self or the client is missing","confidence":"low"}
+{"address":"140B0C540","guess":"sends a server script message with byte 0x43 and the lowercase hash of string arg 0 to self's client; returns early if client checks pass","confidence":"medium"}
+{"address":"140B01B80","guess":"takes no args; returns self's int field 0x4788 when flag bit 10 of word 0x88c is set, else returns -1","confidence":"medium"}
+{"address":"140B01D30","guess":"sets self's stored int at 0x478c from int arg 0; errors unless the value is between 1 and 255","confidence":"medium"}
+{"address":"140B01EF0","guess":"takes no args; resets self's stored int at 0x478c to 0 (also used when self is missing)","confidence":"medium"}
+{"address":"140B01FF0","guess":"takes no args; returns self's stored int at 0x478c if it is above 0, else returns -1","confidence":"medium"}
+{"address":"140B0CFD0","guess":"takes int arg 0; sets bit 0 of the client flag word at 0x4ba0 when arg is nonzero, clears it when zero; errors if no client","confidence":"medium"}

@@ -1,0 +1,15 @@
+{"address":"140561190","guess":"float sum of a per-body value over self's script_model/brushmodel physics bodies; 0 if none (probably mass)","confidence":"low"}
+{"address":"140561470","guess":"float sum of a second per-body physics value over self's script_model/brushmodel bodies; 0 if none","confidence":"low"}
+{"address":"140561F70","guess":"returns struct: 'unscaled' is the plain average centre of mass of self's bodies, 'scaled' the centre weighted by the per-body value","confidence":"medium"}
+{"address":"140562230","guess":"returns struct with two vectors: component-wise min of one per-body vector and max of another over self's bodies; no args","confidence":"low"}
+{"address":"140C455F0","guess":"player-only: arg 0 const string; sets a numeric state code on the player for two accepted strings, other values are a script error","confidence":"low"}
+{"address":"140C1C7B0","guess":"player-only, no args: returns one vector, either the first of up to 4 points from a 1000-unit query passing a check, or the weapon/aim position","confidence":"low"}
+{"address":"140B04BA0","guess":"player-only: arg 0 weapon name string; assigns that weapon to inventory slot 1 via Weapon_AssignToSlot","confidence":"medium"}
+{"address":"140B048D0","guess":"player-only: arg 0 weapon name string; assigns that weapon to inventory slot 2 via Weapon_AssignToSlot","confidence":"medium"}
+{"address":"140B05040","guess":"player-only: arg 0 weapon name, optional int flag; returns a name string for that weapon's inventory entry; errors if not held","confidence":"low"}
+{"address":"140B03020","guess":"player-only: exactly one int arg, passed to FUN_140038fe0 on the player; any other arg count is a script error","confidence":"low"}
+{"address":"14042A7D0","guess":"vehicle-only: arg 0 vector destination, optional int flag and vector; sets vehicle state 4 and a 32-unit minimum speed, then starts the move","confidence":"low"}
+{"address":"14042ABA0","guess":"vehicle-only: one vector arg, passed to the vehicle's FUN_1404063c0, probably a point to move to or aim at","confidence":"low"}
+{"address":"14042B110","guess":"vehicle-only: arg 0 const string face_enemy, face_motion or face_angle; face_angle also takes a vector arg 1 and needs 2 args","confidence":"high"}
+{"address":"14042ADB0","guess":"vehicle-only, no args: calls FUN_1404046c0 on the vehicle state, likely a stop or reset of its current action","confidence":"low"}
+{"address":"14042AE30","guess":"vehicle-only: arg 0 const string; 'never' sets mode 0, 'face motion' sets mode 1, any other value sets mode 2 (same family as face_*)","confidence":"medium"}

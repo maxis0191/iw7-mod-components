@@ -1,0 +1,15 @@
+{"address":"140B553D0","guess":"sets bit 0x2 of a per-player flag field from int arg 0, clearing it when the arg is zero; wants exactly one arg","confidence":"medium"}
+{"address":"140473900","guess":"stores the entity from arg 0 as self's linked ref and sets a squared speed-like value on self from that entity's velocity","confidence":"medium"}
+{"address":"140474000","guess":"passes int arg 0 to an unnamed internal routine acting on self's player struct; the routine's effect is unknown","confidence":"low"}
+{"address":"14049B5F0","guess":"sends the set_hud_dyn server command to self's client: arg 0 int id (minimum 1), arg 1 vector; needs exactly two args","confidence":"medium"}
+{"address":"140B02E60","guess":"arg 0 weapon name, arg 1 optional int on/off: sets a flag on self's inventory slot for that weapon when it has a hybrid scope state","confidence":"low"}
+{"address":"1405ED2C0","guess":"with an int arg 0 sets or clears bit 0x2 of a byte in self's secondary component at offset 0x8c; errors when no arg or no component","confidence":"medium"}
+{"address":"14042F5C0","guess":"on a script_vehicle: arg 0 vector stored in vehicle data, arg 1 float seconds (default 0.5) and arg 2 float seconds (default 1.0) stored as milliseconds","confidence":"medium"}
+{"address":"140B4D640","guess":"sets a float on self (entity type 10) from float arg 0, clamped to zero or more; errors on negative values","confidence":"medium"}
+{"address":"14049A520","guess":"sets self's float speed/rate field from float arg 0, clamped between 1.01 and the table limit; errors when the table entry is flagged","confidence":"low"}
+{"address":"140B5F850","guess":"moves a script model, origin, brushmodel, weapon, light or vehicle object to vector arg 0, zeroes its velocity fields and sets a flag; needs a game-mode feature","confidence":"medium"}
+{"address":"14049DFE0","guess":"sets a player's percent-complete stat by name: arg 0 stat name string, arg 1 value converted to the stat's type (int, bool, short, float, or string)","confidence":"medium"}
+{"address":"140470880","guess":"gives self's player struct a vector arg 0 and optional float arg 1 through an internal routine; errors unless a player flag at 0x1b8b is set","confidence":"low"}
+{"address":"140470790","guess":"re-sends self's stored three 16-bit values to an internal setter; takes no args","confidence":"low"}
+{"address":"140470A20","guess":"with an int arg 0 stores it in self's player struct at offset 0x5c and calls a refresh routine unless two ints match; no arg just refreshes","confidence":"low"}
+{"address":"14049C8D0","guess":"sets self's two per-entity string refs at 0x390 (const string arg 0) and 0x394 (optional const istring arg 1)","confidence":"medium"}

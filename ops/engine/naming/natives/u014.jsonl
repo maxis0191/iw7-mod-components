@@ -1,0 +1,15 @@
+{"address":"140C1D6E0","guess":"returns a small int state code read from self's player entity; takes no args; errors if self is not a player","confidence":"low"}
+{"address":"14049EA70","guess":"clears state flag 0x40000000 on self and stores arg 0 as an int in its +0x228 field; errors unless self has type 1","confidence":"medium"}
+{"address":"14049E870","guess":"sets flag 0x40000000 on self and stores arg 0 in +0x228; optional float arg 1 (default 3.2) and float arg 2 (default 1.6, must not exceed arg 1)","confidence":"medium"}
+{"address":"140B492B0","guess":"turns turret use on for self; no args; errors if self has no turret slot","confidence":"medium"}
+{"address":"140C1D760","guess":"pushes self toward vector arg 0 with float args 1 and 2 (seconds, stored x1000); offset scaled by 1/15 when over 4 units; returns a zero vector","confidence":"low"}
+{"address":"14046F4F0","guess":"if self's saved move starts, stops it on self and clears two saved fields; takes no args","confidence":"low"}
+{"address":"140B48FE0","guess":"sets flag 0x10 on the turret slot self is using; no args; errors if self is not on a turret","confidence":"medium"}
+{"address":"140B56200","guess":"starts a ragdoll on entity arg 0 (must be type 19): arg 1 const string names a ragdoll/anim entry, arg 2 vector impulse; sets its death state code","confidence":"medium"}
+{"address":"14046F1A0","guess":"plays a scripted animation on self, needs 4 to 8 args (count checked), passed to Anim_PlayScripted with mode 0","confidence":"medium"}
+{"address":"14046F650","guess":"starts a move-to-point for self in mode 11 via Player_BeginMoveToPoint; takes no args","confidence":"medium"}
+{"address":"140B49300","guess":"turns turret use off for self; no args; errors if self has no turret slot","confidence":"medium"}
+{"address":"140B49150","guess":"clears flag 0x10 on the turret slot self is using; no args; errors if self is not on a turret","confidence":"medium"}
+{"address":"140B440C0","guess":"turns thermal vision on for self and sets state flag 0x1000; takes no args","confidence":"medium"}
+{"address":"140C1D960","guess":"throws self's pending grenade or equipment from its saved origin and velocity using the weapon fuse time, then clears the pending flag; no args","confidence":"medium"}
+{"address":"140B46580","guess":"links self to entity arg 0 (type 6, not in states 3-5, no current link) by writing self's first word into arg 0's +0x54 slot","confidence":"low"}

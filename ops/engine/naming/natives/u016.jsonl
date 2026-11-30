@@ -1,0 +1,15 @@
+{"address": "14042EC20", "guess": "sets a script vehicle heading: float arg 0 in degrees (wrapped to a 0-360 fraction) and optional float arg 1 stored as a second value; sets a state flag to 1", "confidence": "medium"}
+{"address": "14042EF90", "guess": "sets bit 0x20 in a script vehicle's state word; no args read; errors if self is not a script_vehicle", "confidence": "medium"}
+{"address": "14042EFF0", "guess": "clears bit 0x20 in a script vehicle's state word; mirror of the set call; errors if self is not a script_vehicle", "confidence": "medium"}
+{"address": "1404805A0", "guess": "returns int 1 or 0 from a player state byte, after checking a bit of the player struct; no args read; errors if the bit is unset", "confidence": "low"}
+{"address": "14042D950", "guess": "stores a vector from arg 0 into a vehicle field, sets a flag, and stores float arg 1 scaled by 17.6 (negative errors); sets state to 4", "confidence": "low"}
+{"address": "14042D730", "guess": "calls an internal vehicle routine with a fixed zero value; takes no script args beyond self, which must be a script_vehicle", "confidence": "low"}
+{"address": "14042D5E0", "guess": "calls an internal vehicle routine with a fixed one-value argument; takes no script args beyond self, which must be a script_vehicle", "confidence": "low"}
+{"address": "14042DB30", "guess": "vehicle: optional int arg 0 picks one of two vehicle calls; then sets entity flag bit 0x4000000 or 0x8000000 from a helper result and sets state to 0", "confidence": "low"}
+{"address": "14042DE20", "guess": "vehicle: errors if a vehicle sub-state is active, otherwise calls the internal setter with 0 (disable); no args read", "confidence": "low"}
+{"address": "14042DEB0", "guess": "vehicle: calls the internal setter with 1 (enable); no args read; errors if the vehicle state check fails", "confidence": "medium"}
+{"address": "14042DCA0", "guess": "applies a velocity to a script vehicle: vector arg 0 scaled by 17.6, plus optional float arg 1 (default 0), or a 3-arg form using vector arg 2", "confidence": "medium"}
+{"address": "14042DFD0", "guess": "sets vehicle ground velocity: float arg 0 is heading in degrees, float arg 1 is speed scaled by 17.6 (negative clamped to 0); x and y from cos and sin", "confidence": "medium"}
+{"address": "14042DF30", "guess": "sets a script vehicle scalar speed from float arg 0 scaled by 17.6; negative values clamp to 0", "confidence": "medium"}
+{"address": "140B5FA10", "guess": "gives an entity a normalized direction (vector arg 0) scaled by float arg 1, with timers from float args 2 and 3 in ms; needs exactly 4 args; sets type 4", "confidence": "low"}
+{"address": "140B0BE80", "guess": "sets a per-player or per-entity vector (optional arg 1, default zero) and flag bit 4 or 8 chosen by int arg 2; uncertain which field group", "confidence": "low"}

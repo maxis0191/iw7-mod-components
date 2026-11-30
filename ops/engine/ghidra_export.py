@@ -157,12 +157,13 @@ def export_tables(program, db, log):
     db.commit()
 
 
-def export_decomp(program, db, threads, deadline, log):
+def export_decomp(program, db, threads, deadline, log, only=None, timeout=60):
     from ghidra.app.decompiler import DecompInterface, DecompileOptions
     from ghidra.util.task import ConsoleTaskMonitor
-    done = {r[0] for r in db.execute("SELECT addr FROM decomp")}
+    done = {r[0] for r in db.execute("SELECT addr FROM decomp WHERE ok=1")} if only else {r[0] for r in db.execute("SELECT addr FROM decomp")}
     fm = program.getFunctionManager()
-    todo = [f for f in fm.getFunctions(True) if u(f.getEntryPoint()) not in done and not f.isExternal()]
+    todo = [f for f in fm.getFunctions(True) if u(f.getEntryPoint()) not in done and not f.isExternal()
+            and (not only or u(f.getEntryPoint()) in only)]
     # the game code first; the protector section (obfuscated moved fragments) last
     todo.sort(key=lambda f: u(f.getEntryPoint()) >= 0x14B2B4000)
     log("decomp todo", len(todo), 0)
@@ -189,7 +190,7 @@ def export_decomp(program, db, threads, deadline, log):
                     f = todo[idx[0]]
                     idx[0] += 1
                 t = time.time()
-                res = di.decompileFunction(f, 60, mon)
+                res = di.decompileFunction(f, timeout, mon)
                 code = None
                 if res is not None and res.decompileCompleted():
                     code = res.getDecompiledFunction().getC()
@@ -241,6 +242,8 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=6)
     ap.add_argument("--max-minutes", type=float, default=25)
     ap.add_argument("--only", choices=["tables", "decomp"])
+    ap.add_argument("--func", help="comma-separated hex entry points: decompile only these, again if they failed")
+    ap.add_argument("--timeout", type=int, default=60, help="seconds per function")
     a = ap.parse_args(argv)
     t0 = time.time()
     deadline = t0 + a.max_minutes * 60
@@ -266,7 +269,7 @@ def main(argv=None):
         db.execute("INSERT OR REPLACE INTO meta VALUES('program', ?)", (a.program,))
         db.commit()
     if a.only in (None, "decomp"):
-        remaining = export_decomp(program, db, a.threads, deadline, log)
+        remaining = export_decomp(program, db, a.threads, deadline, log, {int(x, 16) for x in a.func.split(",")} if a.func else None, a.timeout)
     db.execute("INSERT OR REPLACE INTO meta VALUES('decomp_remaining', ?)", (str(remaining),))
     db.commit()
     db.close()
