@@ -1,0 +1,4 @@
+{"address":"143F2BF20","name":"g_vehiclePool","evidence":[{"func":"1404179D0"},{"func":"14041D3E0"},{"func":"14041B590"}],"reason":"Base of 64 vehicle slots (stride 0x910); Vehicle_AllocSlot scans it, init zeroes each slot, iterator walks it."}
+{"address":"144E702D2","name":"nav_avoidActiveHead","evidence":[{"func":"1404402B0"},{"func":"1405EAD20"}],"reason":"Head index of the active list of 0x58-byte avoidance records; alloc pushes, free unlinks, Nav_AddAvoidanceArea walks it."}
+{"address":"146B4DFB1","name":"g_transientUnloadPending","evidence":[{"func":"140C714B0"},{"func":"140C71DF0"}],"reason":"Per-transient pending-unload flag (0x60 entries); unload sets it, prune clears it once the transient is free."}
+{"address":"145254EC8","name":"g_partyMemberSlots","evidence":[{"func":"1409CB080"},{"func":"1409CE280"}],"reason":"Array of 18 party member records (stride 0x1f8); Lobby_ClearMemberFromParty indexes it by slot."}

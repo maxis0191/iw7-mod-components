@@ -14451,6 +14451,38 @@
    "evidence": "Checks whether a stream socket is writable with select and logs socket errors for bdPlatformStreamSocket. | string 1416335B0; string 141633588"
   },
   {
+   "address": "1439F6CC8",
+   "name": "g_fileIoProvider",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Interface object whose vtable is called with a read mode by Bink movie loading and fastfile version reads; a shared I/O provider. | referenced by 1409E84F0, 140DD4F70"
+  },
+  {
+   "address": "143C98660",
+   "name": "svs_clientsPtr",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Server client array base: set to a 0x805b0-byte block beside svs_numclients; G_ClientDisconnect reads it. | referenced by 1403FCC10, 140B001E0"
+  },
+  {
+   "address": "143C98678",
+   "name": "g_entitiesPtr",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pointer set to &g_entities in the game init (FUN_1403fcc10); read by G_CollectFlaggedAgents_Unbounded to reach the entity array. | referenced by 1400A97C0, 1403FCC10"
+  },
+  {
+   "address": "143C98680",
+   "name": "g_entityHighWater",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "G_AllocEntity bumps it as the next free entity slot (cap 0x7fe); readers loop over entities up to it | referenced by 1400A9280, 140417120"
+  },
+  {
    "address": "143C986A0",
    "name": "level_sentientPool",
    "kind": "function",
@@ -14475,12 +14507,52 @@
    "evidence": "xrefs: written by CP G_InitGame fragment 14C1ED666; loop bound of 0x140449450; live 24"
   },
   {
+   "address": "143C9D8B4",
+   "name": "g_teamModeEnabled",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Team-mode flag set to 1 or 0 by the setteammode script command; read by other game code. | referenced by 140B57F30, 140C23FF0"
+  },
+  {
+   "address": "143CA1600",
+   "name": "g_entityActiveFlags",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Byte per entity index (mask 0x7ff) checked before use; read by entity collection and scripting functions. | referenced by 1400F5AC0, 1400F5EF0"
+  },
+  {
+   "address": "143F25A90",
+   "name": "g_targetSlotOwner",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Table of slot owner entity numbers plus one; GScr_target_setradarcenter scans it and Target_AllocSlot uses the same slots. | referenced by 14040DBB0, 14040E080"
+  },
+  {
+   "address": "143F2BF20",
+   "name": "g_vehiclePool",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Base of 64 vehicle slots (stride 0x910); Vehicle_AllocSlot scans it, init zeroes each slot, iterator walks it. | referenced by 1404179D0, 14041B590, 14041D3E0"
+  },
+  {
    "address": "143FA1A30",
    "name": "ai_corpseCount",
    "kind": "function",
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "dvar pointer stored at 0x140489B6F after register of name 0x14147F020"
+  },
+  {
+   "address": "144BDF688",
+   "name": "phys_sceneTable",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pointer to a table of 0x50-byte physics records (count at +8) read by the physics body and ground-velocity lookups. | referenced by 14055EA30, 14055EB00"
   },
   {
    "address": "144C6F208",
@@ -14507,12 +14579,84 @@
    "evidence": "set 58 by 0x1405AFFC0; compared in 0x140073C90; live 58"
   },
   {
+   "address": "144E4F4B2",
+   "name": "nav_volumeListHead",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Head index of the nav volume list in a 0x268-byte pool; alloc sets it, lookups walk from it. | referenced by 1404441C0, 1405EADB0"
+  },
+  {
+   "address": "144E6ECC2",
+   "name": "nav_linkListHead",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Head index of the nav link list, -1 terminated; destroy and walk loops start from it. | referenced by 140439450, 1404396C0"
+  },
+  {
+   "address": "144E702D2",
+   "name": "nav_avoidActiveHead",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Head index of the active list of 0x58-byte avoidance records; alloc pushes, free unlinks, Nav_AddAvoidanceArea walks it. | referenced by 1404402B0, 1405EAD20"
+  },
+  {
+   "address": "145254EC8",
+   "name": "g_partyMemberSlots",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Array of 18 party member records (stride 0x1f8); Lobby_ClearMemberFromParty indexes it by slot. | referenced by 1409CB080, 1409CE280"
+  },
+  {
+   "address": "1452A80B8",
+   "name": "g_fastfileLoadPhase",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Two-state load phase flag for fastfile loading; set to 1 or 2 in the load path, advanced from 1 to 2 later. | referenced by 1409E8960, 1409E9360"
+  },
+  {
+   "address": "1453E3098",
+   "name": "r_gpuVisibleProbesBuf",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Current gpuVisibleProbes buffer pointer; probe create and stream routines swap it with the view buffer. | referenced by 1409F0DC0, 140A2D780"
+  },
+  {
+   "address": "145B96270",
+   "name": "g_perSlotPoolBase",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pool base pointer; allocated with a per-slot stride of 0x2060 and indexed by slot number. | referenced by 140AB2DA0, 140AB8250"
+  },
+  {
+   "address": "145C6F00C",
+   "name": "g_nodeCount",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Node count: loops over node array at DAT_145c72220 with stride 0xb0 up to this count; cleared to 0 by the node reset. | referenced by 140AEA040, 140AF0AA0"
+  },
+  {
    "address": "145C6F5A0",
    "name": "g_sentientPoolStatic",
    "kind": "function",
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "lea 0x140AF6321/0x140AF6F27; memset 0x2C60 = 71*0xA0"
+  },
+  {
+   "address": "145C72220",
+   "name": "g_pathNodes",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Base of 0xb0-byte path node records indexed by node number; zone-node script queries read it. | referenced by 140AEC660, 140AF3CE0"
   },
   {
    "address": "145C9E590",
@@ -14529,6 +14673,14 @@
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "ptr; +0x244 reserved record count (live 200), +0x250 records of 0x1D0"
+  },
+  {
+   "address": "1460053B0",
+   "name": "cl_pausedDvar",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dvar handle returned by Dvar_RegisterInt(\"cl_paused\") in CL_RegisterPauseFpsDvars; readers use it as a dvar pointer | referenced by 140294BD0, 140BC3CB0"
   },
   {
    "address": "1460A8BE0",
@@ -14563,6 +14715,38 @@
    "evidence": "2048 x u32 links built by 0x140BF7770, used by 0x140BF96A0"
   },
   {
+   "address": "146B183B8",
+   "name": "scr_stackBase",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Script VM stack base; init sets it, Scr_PushValue compares the top pointer against it for overflow. | referenced by 140C0A1D0, 140C0C8F0"
+  },
+  {
+   "address": "146B183D0",
+   "name": "scr_stackTop",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Script VM value stack pointer: Scr_PushValue pushes at it, VM_Execute pops back down; same meaning in all uses | referenced by 140C0A1D0, 140C0CDB0"
+  },
+  {
+   "address": "146B183D8",
+   "name": "scr_stackDepth",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scr_PushValue and Scr_PushStackFrame both increment it on each push, so it tracks the script value stack depth. | referenced by 140C0A1D0, 140C0C240"
+  },
+  {
+   "address": "146B183DC",
+   "name": "scr_outParamCount",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scr_ClearOutParams zeroes it and releases that many entries; Scr_PushValue tests it before pushing, so it counts pending out params. | referenced by 140C0A1D0, 140C0ABC0"
+  },
+  {
    "address": "146B2C508",
    "name": "sv_agentPool",
    "kind": "function",
@@ -14593,6 +14777,86 @@
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "set 0x300 at 0x140C68A34, compared at 0x140C67478; live 768"
+  },
+  {
+   "address": "146B39880",
+   "name": "sv_snapshotBufferCount",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Set from snapshot config as a ring size; readers take index modulo it over 0x4ba0-byte slots. | referenced by 140C65DC0, 140C68A00"
+  },
+  {
+   "address": "146B4DFB1",
+   "name": "g_transientUnloadPending",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Per-transient pending-unload flag (0x60 entries); unload sets it, prune clears it once the transient is free. | referenced by 140C714B0, 140C71DF0"
+  },
+  {
+   "address": "1472113CC",
+   "name": "com_lastFrameMs",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Frame loop takes Sys_Milliseconds minus this value as the delta, then stores the current time back, so it is the last sample time. | referenced by 140C8B930, 140CA11E0"
+  },
+  {
+   "address": "14779C7F8",
+   "name": "dvar_xblivePrivateMatch",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dvar handle for xblive_privatematch: Lobby_RegisterDvars stores it, GetFeatureMask reads its bool at +0x10. | referenced by 1405B0750, 140D31780"
+  },
+  {
+   "address": "147994ED0",
+   "name": "anim_infoPool",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pool initialised in one routine and read by Anim_InsertAnimInfo and its helpers. | referenced by 140D72DB0, 140D83DF0"
+  },
+  {
+   "address": "1483E8E50",
+   "name": "r_multiGPUDvar",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dvar handle for r_multiGPU: registered at init, set by GPU count detection. | referenced by 140DF62C0, 140E04FB0"
+  },
+  {
+   "address": "148B13888",
+   "name": "r_gpuDevice",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Object pointer whose vtable slot +0x40 creates GPU buffers in the renderer; read by many renderer functions. | referenced by 1404BDA30, 1404BDB80"
+  },
+  {
+   "address": "148F73088",
+   "name": "r_rendererState",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pointer to the renderer state struct, set in R_IssueRenderCommandsEnd and R_ToggleSmpFrame; fields at +0x22fc and +0x2310. | referenced by 140E26EF0, 140E27FE0"
+  },
+  {
+   "address": "148F73090",
+   "name": "r_renderCmdBufSize",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Set to 0x22800 at renderer init, then used as the capacity limit when appending to the render command buffer. | referenced by 140E24080, 140E26D80"
+  },
+  {
+   "address": "148F730A0",
+   "name": "r_renderCmdBuf",
+   "kind": "data",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pointer to the render command buffer header (used offset and data pointer) read by the append path. | referenced by 140E24080, 140E24150"
   }
  ],
  "notes": [

@@ -1,0 +1,7 @@
+{"address":"14779C7F8","name":"dvar_xblivePrivateMatch","evidence":[{"func":"140D31780"},{"func":"1405B0750"}],"reason":"Dvar handle for xblive_privatematch: Lobby_RegisterDvars stores it, GetFeatureMask reads its bool at +0x10."}
+{"address":"143C98660","name":"svs_clientsPtr","evidence":[{"func":"1403FCC10"},{"func":"140B001E0"}],"reason":"Server client array base: set to a 0x805b0-byte block beside svs_numclients; G_ClientDisconnect reads it."}
+{"address":"143C9D8B4","name":"g_teamModeEnabled","evidence":[{"func":"140B57F30"},{"func":"140C23FF0"}],"reason":"Team-mode flag set to 1 or 0 by the setteammode script command; read by other game code."}
+{"address":"145C72220","name":"g_pathNodes","evidence":[{"func":"140AEC660"},{"func":"140AF3CE0"}],"reason":"Base of 0xb0-byte path node records indexed by node number; zone-node script queries read it."}
+{"address":"148B13888","name":"r_gpuDevice","evidence":[{"func":"1404BDA30"},{"func":"1404BDB80"}],"reason":"Object pointer whose vtable slot +0x40 creates GPU buffers in the renderer; read by many renderer functions."}
+{"address":"147994ED0","name":"anim_infoPool","evidence":[{"func":"140D83DF0"},{"func":"140D72DB0"}],"reason":"Pool initialised in one routine and read by Anim_InsertAnimInfo and its helpers."}
+{"address":"143CA1600","name":"g_entityActiveFlags","evidence":[{"func":"1400F5EF0"},{"func":"1400F5AC0"}],"reason":"Byte per entity index (mask 0x7ff) checked before use; read by entity collection and scripting functions."}

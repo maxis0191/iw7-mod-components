@@ -1,0 +1,2 @@
+{"address":"143C98678","name":"g_entitiesPtr","evidence":[{"func":"1403FCC10"},{"func":"1400A97C0"}],"reason":"Pointer set to &g_entities in the game init (FUN_1403fcc10); read by G_CollectFlaggedAgents_Unbounded to reach the entity array."}
+{"address":"148F73088","name":"r_rendererState","evidence":[{"func":"140E26EF0"},{"func":"140E27FE0"}],"reason":"Pointer to the renderer state struct, set in R_IssueRenderCommandsEnd and R_ToggleSmpFrame; fields at +0x22fc and +0x2310."}
