@@ -242,6 +242,7 @@
     "ops/engine/naming/fieldlist.py",
     "ops/engine/naming/fieldreview.py",
     "ops/engine/naming/fields-presented.txt",
+    "ops/engine/naming/kjson.py",
     "ops/engine/naming/limits/l001.jsonl",
     "ops/engine/naming/limits/l002.jsonl",
     "ops/engine/naming/limits/l003.jsonl",
