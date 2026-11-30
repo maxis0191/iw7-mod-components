@@ -18,6 +18,14 @@
    "evidence": "Loads nvapi64.dll or nvpowerapi.dll and binds its interface, freeing the module on failure. | string 1415714B8; string 141571498"
   },
   {
+   "address": "14002E100",
+   "name": "Com_VsprintfChecked",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "vsprintf wrapper that formats into a buffer and returns -1 on a negative result. | callee __stdio_common_vsprintf; caller SV_AddBot"
+  },
+  {
    "address": "14002E160",
    "name": "DDL_CheckMemberAccess",
    "kind": "function",
@@ -306,6 +314,14 @@
    "evidence": "Applies the dodge minimum Z velocity from the CSV along the view direction when enabled. | string 141439D10; callee AngleVectors"
   },
   {
+   "address": "14003B050",
+   "name": "Math_Vec3Normalize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Normalises a float 3-vector in place, guarding against zero length, and returns the original length. | caller GScr_navtrace"
+  },
+  {
    "address": "14003C910",
    "name": "Emblem_LoadSwatchColors",
    "kind": "function",
@@ -344,6 +360,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Resolves one emblem material row to a registered material handle, falling back when the asset is missing. | string 14143A3B0; callee Material_RegisterHandle"
+  },
+  {
+   "address": "14004E380",
+   "name": "Omnvar_FindIndexByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Hashes the name string and searches the omnvar table, returning its index or -1 when absent. | caller PlayerCmd_setclientomnvar; caller LUI_CoD_LuaCall_GetOmnvar"
   },
   {
    "address": "14004E570",
@@ -408,6 +432,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses vision file key/value settings such as colorization curve and fog sun flags. | string 14143F780"
+  },
+  {
+   "address": "140093B10",
+   "name": "Phys_RBTreeInsertFixup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Red-black tree insert fixup for the physics AABB tree, recoloring and rotating nodes to rebalance. | caller GScr_physics_aabbquery"
   },
   {
    "address": "14009E330",
@@ -538,6 +570,22 @@
    "evidence": "In the front end, deletes the players2 upshd.dat file and issues sys_restart. | caller LUI_CoD_LuaCall_RestartCaching; string 141444ED0"
   },
   {
+   "address": "1400BEBC0",
+   "name": "LUI_TrySysRestart",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queues a sys_restart command through the command buffer once the frontend and readiness checks pass. | string 141444F88; callee Cbuf_AddText"
+  },
+  {
+   "address": "1400C1460",
+   "name": "R_CreateEntityDataBuffer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the named entity data buffer with fixed sizes and flags. | string 141445150"
+  },
+  {
    "address": "1400C1BE0",
    "name": "R_FrustumLights_RasterMasks",
    "kind": "function",
@@ -584,6 +632,70 @@
    "by": "agent",
    "date": "2026-11-27",
    "evidence": "decomp: strings 'frustum lights buffer' (0x100 elements x 0x58), 'frustum lights zbin buffer' (0x8000 bytes), mask texture with 0x100 layers, mask buffers"
+  },
+  {
+   "address": "1400C4CA0",
+   "name": "R_FrustumLightMasksCluster_Create",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the frustum light mask cluster buffer and its two views. | string 1414451C8"
+  },
+  {
+   "address": "1400C4DA0",
+   "name": "R_FrustumLightMasks_Create",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the frustum light mask buffer and its two views. | string 141445168"
+  },
+  {
+   "address": "1400C5DC0",
+   "name": "R_Mdao_CreateBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the MDAO tile bounding box and occluder culling result buffers, then inits two MDAO sets. | string 1414454D0"
+  },
+  {
+   "address": "1400C5E70",
+   "name": "R_Mdao_InitConstantsAndOccluders",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resets an MDAO set to defaults and creates its constant buffer and occluder buffer. | string 141445520"
+  },
+  {
+   "address": "1400CBF90",
+   "name": "LUI_CommonData_Load",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the common data definition file and registers its marker and compass materials. | string 141446440; callee Material_RegisterHandle"
+  },
+  {
+   "address": "1400D8360",
+   "name": "LUI_ListScroll_Update",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Updates the list scrollbar models: handle position and size and the up and down arrow flags. | string 141447820"
+  },
+  {
+   "address": "1400DF970",
+   "name": "LUI_CurrentWeaponModel_Update",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the current weapon fields from the client state into the LUI model paths. | string 141448220; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "1400EC590",
+   "name": "LUI_Emblem_UpdateModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the emblem type, index, name, id, layer count and image on the LUI emblem models. | string 1414492C8; callee LUI_Model_CreateModelFromPath"
   },
   {
    "address": "1400ECA20",
@@ -698,6 +810,14 @@
    "evidence": "Reads a config string and parses it as three floats with the %g %g %g format. | string 141457580; callee CL_GetConfigString"
   },
   {
+   "address": "14027C6E0",
+   "name": "Weapon_GetAmmoStock",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the weapon's entry in the player's 15-slot weapon table and returns its stored ammo value. | caller PlayerCmd_getweaponammostock"
+  },
+  {
    "address": "140343240",
    "name": "Cmd_OpenPort",
    "kind": "function",
@@ -754,6 +874,38 @@
    "evidence": "When the pending map-restart or quit-to-menu flag is set, tears down the client state and stops sounds, then clears the flag. | string 14145FBE0; callee SND_StopSounds"
   },
   {
+   "address": "1403B3F30",
+   "name": "StartPoint_ResetTransients",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resets the start-point transient flags and arrays to their default values. | caller GScr_clearstartpointtransients"
+  },
+  {
+   "address": "1403E3710",
+   "name": "Bot_SetGoalState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets a bot's goal position or goal entity and resets its goal state when the goal changes. | caller PlayerCmd_setgoalpos"
+  },
+  {
+   "address": "1403F5150",
+   "name": "Client_GetViewTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the client's view origin and angles, adjusted by an offset when the game mode supports it. | caller PlayerCmd_worldpointinreticle_rect"
+  },
+  {
+   "address": "1403F5F90",
+   "name": "Scr_GetMeansOfDeathIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Maps the script means-of-death value to its index in the damage-kind table, erroring when it is not found. | caller PlayerCmd_dodamage; callee Scr_ErrorInternal"
+  },
+  {
    "address": "1403FB2D0",
    "name": "Hud_OutlineEnableForClient",
    "kind": "function",
@@ -768,6 +920,22 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads the three physics gravity dvars, scales them and applies the vector when a local server runs. | string 1414712F8; callee Com_IsAnyLocalServerRunning"
+  },
+  {
+   "address": "1403FFC30",
+   "name": "Cam_WorldPointToScreen",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Projects a world point to 640x480 reticle coordinates using a camera basis and FOV, false when the point is behind the view. | caller PlayerCmd_worldpointinreticle_circle"
+  },
+  {
+   "address": "140400A60",
+   "name": "Omnvar_GetClientSlotPtr",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the storage address of an omnvar slot for a client index, choosing the storage block from state flags. | caller GScr_setomnvar"
   },
   {
    "address": "1404098F0",
@@ -786,6 +954,22 @@
    "evidence": "Formats one script target's fields into a string and stores it as that target's config string. | caller GScr_target_set; callee SV_SetConfigString"
   },
   {
+   "address": "140414280",
+   "name": "Ent_SetOriginAndRelink",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes an entity origin and previous origin, then optionally runs a follow-up relink call. | caller GScr_spawnfx"
+  },
+  {
+   "address": "1404142D0",
+   "name": "Phys_SetInstanceTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores origin and angles into a physics instance, zeroes its velocity fields and optionally runs a follow-up update. | caller PlayerCmd_physics_createinstance; caller PlayerCmd_physicslaunchserver"
+  },
+  {
    "address": "140415790",
    "name": "Scr_ErrorMissingTag",
    "kind": "function",
@@ -794,12 +978,92 @@
    "evidence": "Raises a fatal error when an entity lacks the requested script tag, naming the tag. | string 141473128; callee SL_ConvertToString"
   },
   {
+   "address": "1404170B0",
+   "name": "Ent_SetModelByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves a name to a 16-bit model index stored on the entity, clearing it for an empty name. | caller PlayerCmd_setmodel"
+  },
+  {
+   "address": "140417120",
+   "name": "G_AllocEntity",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Takes a free entity from the free list once its reuse delay has passed, else a new slot, and errors at the cap. | callee Com_Error; caller GScr_spawn"
+  },
+  {
+   "address": "140417200",
+   "name": "G_TempEntity",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates a temporary event entity at a position with an event type, stamps the game time and updates its bounds. | caller GScr_bullettracer"
+  },
+  {
    "address": "140419AE0",
    "name": "Vehicle_SpawnSetup",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sets up a spawned vehicle entity and reports a bad setup for the vehicle type, called by GScr_spawnvehicle. | string 1414737F8; caller GScr_spawnvehicle"
+  },
+  {
+   "address": "1404302D0",
+   "name": "G_EntityFromRef",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves an entity reference to its entity, raising a script error when the reference is invalid or stale. | callee Scr_ErrorInternal; caller PlayerCmd_setdamagestage"
+  },
+  {
+   "address": "140433270",
+   "name": "Vehicle_IsAircraftObj",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns true when the entity's attached object has the aircraft type value 9. | caller GScr_isaircraft"
+  },
+  {
+   "address": "140440610",
+   "name": "Nav_FindRecordById",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks a linked list of 0x58-byte nav records and returns the one whose id matches. | caller GScr_destroynavrepulsor"
+  },
+  {
+   "address": "14044D5E0",
+   "name": "Weapon_IsAltName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns whether a weapon name starts with the alt_ prefix and is longer than four characters. | caller PlayerCmd_setspawnweapon; caller LUI_CoD_LuaCall_WeaponUsesEnergyBullets"
+  },
+  {
+   "address": "140452DC0",
+   "name": "Agent_GetFirstByMask",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans the 38-slot AI table for the first active entry whose mask bit is set, returning null if none. | caller GScr_getaicount"
+  },
+  {
+   "address": "140455330",
+   "name": "Agent_GetNextByMask",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Continues the AI table scan from a given entry's slot for the next active entry matching the mask. | caller GScr_getaicount"
+  },
+  {
+   "address": "140475DC0",
+   "name": "Ent_TryTeleport",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Moves an entity to a target point after distance and trace checks and returns 1 or 0 to script. | caller PlayerCmd_teleport"
   },
   {
    "address": "140481D10",
@@ -816,6 +1080,22 @@
    "by": "agent",
    "date": "2026-11-15",
    "evidence": "caller FUN_1404923E0 prints 'The save file has become corrupted (bad checksum.)' then calls it; 71-iteration loop reads 0x18 bytes of 0x30-byte sentient records from the stream; frees scriptables first (FUN_140BF81C0). Not run in a zombies match"
+  },
+  {
+   "address": "140494CE0",
+   "name": "Anim_SetKnob",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads knob weight and blend times from script arguments and applies the animation knob to the entity's anim tree. | caller PlayerCmd_setanimknob"
+  },
+  {
+   "address": "1404954A0",
+   "name": "Anim_ReleaseUseTree",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Blends out and frees the player's use-anim-tree object, then clears its pointer. | caller PlayerCmd_stopuseanimtree"
   },
   {
    "address": "140496390",
@@ -840,6 +1120,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Validates a script objective string and stores it in the objective config string slot. | string 141482F70; caller GScr_objective_string"
+  },
+  {
+   "address": "1404A2AC0",
+   "name": "MapEnt_LoadSpawnerVars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Copies a spawner's map-entity key and value pairs into script entity variables once. | caller GScr_getspawner"
   },
   {
    "address": "1404AD510",
@@ -1226,6 +1514,38 @@
    "evidence": "Checks the Lua result for codaccount_link_error and either resets the error state or sets num_errors. | string 141498028; callee LUI_CoD_LuaCall_RetrySaveData"
   },
   {
+   "address": "14054CC50",
+   "name": "Phys_ApplyImpulseScaled",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scales position, vector and magnitude by 1/32 for the physics engine and applies the impulse when magnitude is nonzero. | caller PlayerCmd_physics_applyimpulse"
+  },
+  {
+   "address": "1405525F0",
+   "name": "Phys_AnglesToQuat",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts three degree Euler angles to a quaternion using a polynomial sin/cos approximation. | caller GScr_physics_capsulecast"
+  },
+  {
+   "address": "14055A5B0",
+   "name": "Vol_ContainsPoint",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Tests a point against a volume shape (sphere, box or cylinder) using its radius, height and transform. | caller GScr_ispointinvolume"
+  },
+  {
+   "address": "14056F670",
+   "name": "Phys_InitQueryBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises a physics query result object by allocating two arrays of the requested sizes through the vtable allocator. | caller GScr_physics_raycast"
+  },
+  {
    "address": "1405784C0",
    "name": "Tt_GetClosestPoints",
    "kind": "function",
@@ -1304,6 +1624,30 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up an MP rank icon row in the rank icon csv table and registers its material handle. | string 1414A5430; callee Material_RegisterHandle"
+  },
+  {
+   "address": "1405CFA60",
+   "name": "Anim_GetEntityAnimSet",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves the entity's animation id to its animation asset header, used by the animation entry queries. | caller PlayerCmd_setanimstate; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "1405CFB10",
+   "name": "Anim_FindEntryIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Linear search of 0x30-byte anim entries for a matching id, returning its index and a found flag. | caller PlayerCmd_setanimstate"
+  },
+  {
+   "address": "1405D0CA0",
+   "name": "Cust_FindIndexByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Hashes a customization name string and looks up its index in the category table, relative to a base. | caller PlayerCmd_setcustomization"
   },
   {
    "address": "1405D9D60",
@@ -1392,6 +1736,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Finds or registers a VehicleDef name in a config string slot. | string 1414A9568; callee SV_SetConfigString"
+  },
+  {
+   "address": "1405ED8F0",
+   "name": "Anim_GetEntryForArgs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Validates script arguments and resolves an anim entry index and sub-index for the anim entry script calls. | caller PlayerCmd_getanimentry"
   },
   {
    "address": "1405EE340",
@@ -1570,6 +1922,14 @@
    "evidence": "Finds the index of a vision set by building its vision/<name>.vision path. | string 141440D60; caller PlayerCmd_visionsetnakedforplayer"
   },
   {
+   "address": "1406D74A0",
+   "name": "Anim_CopyAgentState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Packs an agent's anim-state bit fields into a struct using lookup tables for two anim fields. | caller PlayerCmd_cloneagent"
+  },
+  {
    "address": "1406EBAE0",
    "name": "BG_LoadShellShock",
    "kind": "function",
@@ -1586,12 +1946,60 @@
    "evidence": "Registers the compass, camera and client net-perf gameplay dvars, with defaults chosen per game mode. | string 1414BA388; callee Dvar_RegisterBool"
   },
   {
+   "address": "140731130",
+   "name": "Weapon_CopyRefChecked",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Copies a weapon reference and, when asked, flags it as unusable when the weapon is not valid for the player. | caller PlayerCmd_setweaponammoclip"
+  },
+  {
+   "address": "140732790",
+   "name": "Weapon_GetTotalAmmo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sums a weapon's ammo from its clip, stock and alternate sources, adding the alt-mode count when present. | caller PlayerCmd_getammocount"
+  },
+  {
+   "address": "1407328C0",
+   "name": "Weapon_IsClipOnly",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the clip-only byte from the weapon definition, resolving the alt weapon when asked. | caller GScr_isweaponcliponly"
+  },
+  {
+   "address": "14073C620",
+   "name": "Weapon_GetClipSize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Computes a weapon's clip size from its definition scaled by attachment multipliers, with an optional bonus. | caller GScr_weaponclipsize"
+  },
+  {
+   "address": "140743FC0",
+   "name": "Weapon_GetWeaponClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the weapon class from the variant's attachment list, falling back to the definition's default class. | caller GScr_weaponclass"
+  },
+  {
    "address": "140748AA0",
    "name": "Weapon_IsGauss",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Returns true when the weapon's name matches iw7_gauss_mp, gated by a game mode feature check. | string 1414C6D08; callee Com_GameMode_SupportsFeature"
+  },
+  {
+   "address": "14074B3B0",
+   "name": "Weapon_IsStateActive",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns whether a given weapon state flag (reload, switch, raise or drop) is set for the player's current weapon. | caller PlayerCmd_isreloading; caller PlayerCmd_isswitchingweapon"
   },
   {
    "address": "140768580",
@@ -1850,12 +2258,28 @@
    "evidence": "Looks up the empty_model assets once and flags the default model. | string 1414DC118; callee DB_FindXAssetHeader"
   },
   {
+   "address": "140ADAF80",
+   "name": "Weapon_GetMuzzlePosAngles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the muzzle origin and angles, cached per game time for the player. | caller PlayerCmd_getmuzzlepos; callee __security_check_cookie"
+  },
+  {
    "address": "140AE9860",
    "name": "G_AllocEntityHandle",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Allocates an entity handle from the free list and errors when none are left. | string 1414F3580; callee Com_Error"
+  },
+  {
+   "address": "140AE9B00",
+   "name": "G_SetEntityRef",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores an entity as an index and serial handle in a slot, releasing the previous handle; clears it when given null. | caller PlayerCmd__meth_8481"
   },
   {
    "address": "140AEACC0",
@@ -1866,6 +2290,30 @@
    "evidence": "Collects entities with the AI sight-line flag into a fixed list, erroring above 32. | string 1414F39A0; callee Com_GameMode_SupportsFeature"
   },
   {
+   "address": "140AED1E0",
+   "name": "Node_GetByScriptRef",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves a script node reference to its 0xb0-byte record after checking the node is in use. | caller PlayerCmd_nodeisdisconnected"
+  },
+  {
+   "address": "140AF0060",
+   "name": "Path_NodePairVisible",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks the precomputed visibility bit for a pair of path nodes via a triangular index, after range checks. | caller GScr_nodesvisible"
+  },
+  {
+   "address": "140AF3A60",
+   "name": "Scr_GetClient",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Validates a client number against the used-client bitmap and returns that client's record. | callee Scr_ErrorInternal; caller GScr_hasroomtoplaypeekout"
+  },
+  {
    "address": "140AF6310",
    "name": "G_InitSentients",
    "kind": "function",
@@ -1874,12 +2322,36 @@
    "evidence": "disasm: memset 0x2C60 of 0x145C6F5A0, stores pointer and two counts (66/24 in CP)"
   },
   {
+   "address": "140AF8090",
+   "name": "Nav_GetCachedNearestNode",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the cached nearest navigation node for an actor, running the node query once and storing the result. | caller PlayerCmd_getnearestnode"
+  },
+  {
+   "address": "140AF8640",
+   "name": "Player_SetEntityTarget",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets or clears a player's entity target, adjusting the target counter and timers; a null target clears it. | caller PlayerCmd_clearentitytarget; callee Com_GameMode_SupportsFeature"
+  },
+  {
    "address": "140B001E0",
    "name": "G_ClientDisconnect",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Disconnects a client: notifies the script disconnect event and clears its state. | string 14145ECE0; callee Scr_AddString"
+  },
+  {
+   "address": "140B09830",
+   "name": "Weapon_PushListByClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes the complete names of the loadout weapons matching a class onto the script stack. | caller PlayerCmd_getweaponslistall; callee BG_GetWeaponNameComplete; callee Scr_AddString"
   },
   {
    "address": "140B09CD0",
@@ -1898,6 +2370,22 @@
    "evidence": "Assigns an action slot to a weapon, alt mode or nightvision and returns the slot index. | string 1414F5B90; caller PlayerCmd_setactionslot"
   },
   {
+   "address": "140B0A3B0",
+   "name": "Weapon_AssignToSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a weapon by name and stores a slot index from 1 to 3 in the player's loadout. | callee G_GetWeaponForName"
+  },
+  {
+   "address": "140B10060",
+   "name": "Player_GetCustomizationName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a 64-byte customization string from player data and returns it to script. | caller PlayerCmd_getcustomizationhead"
+  },
+  {
    "address": "140B182F0",
    "name": "HudElem_Alloc",
    "kind": "function",
@@ -1906,12 +2394,52 @@
    "evidence": "Finds a free HUD element slot, initialises its fields and materials, and logs the allocation. | string 1414F8508; caller GScr_newhudelem"
   },
   {
+   "address": "140B26C40",
+   "name": "Missile_IsTargetValid",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a missile's stored target record and tests its target type. | caller PlayerCmd_missile_settargetent"
+  },
+  {
+   "address": "140B4FA60",
+   "name": "DDL_PushValueToScript",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a DDL value by its type and pushes it onto the script stack, erroring on a path mismatch. | caller GScr_getmlgsettings; callee DDL_GetType; callee Scr_AddString"
+  },
+  {
+   "address": "140B4FF10",
+   "name": "PlayerLink_Apply",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Applies a script player-link mode and its angle limits, each clamped to 0 through 180 degrees. | caller PlayerCmd_playerlinkto"
+  },
+  {
+   "address": "140B50330",
+   "name": "DDL_SetFieldFromScript",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Switches on the DDL field type and writes the script value into the matching field, erroring on a bad index. | callee DDL_GetType; caller GScr_setclientmatchdata"
+  },
+  {
    "address": "140B50690",
    "name": "SV_SendGameMessage",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats a Game Message print line and sends it to one client as a server command. | string 1414FC228; callee SV_GameSendServerCommand; caller PlayerCmd_iprintln"
+  },
+  {
+   "address": "140B50C10",
+   "name": "Scr_GetGEntityRef",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Maps a script entity number to its gentity and raises a script error on a bad number or wrong entity type. | caller PlayerCmd_setlightcolor; callee Scr_ErrorInternal"
   },
   {
    "address": "140B517B0",
@@ -1930,6 +2458,14 @@
    "evidence": "Plays an effect for the script playfx call, checking its position and up direction. | string 1414FC200; caller GScr_playfx"
   },
   {
+   "address": "140B51DD0",
+   "name": "Rumble_PlayOnPosition",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a rumble instance at a script-given position for a client, with its loop flag cleared. | caller GScr_playrumbleonposition"
+  },
+  {
    "address": "140B52300",
    "name": "SV_SendAudioZonePartial",
    "kind": "function",
@@ -1946,12 +2482,28 @@
    "evidence": "Sets the HUD warning and its notify value through the ui_hud_warning entries. | string 1414FA110; caller PlayerCmd__meth_849C"
   },
   {
+   "address": "140B52760",
+   "name": "SV_SendVisionSetUpdate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats a vision set name with its fade time and sends it as a config string or a server command. | caller GScr_visionsetnight; callee SV_SetConfigString"
+  },
+  {
    "address": "140B5CD70",
    "name": "CodCaster_LoadClientMatchData",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads the codcaster client match DDL file into the match-data buffer, once per call. | string 1414FC2C8"
+  },
+  {
+   "address": "140B5E080",
+   "name": "Snd_QueueScriptSound",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves a sound alias id from the script argument and queues a sound request, erroring on invalid ids. | caller PlayerCmd_playsound; callee Scr_ErrorInternal"
   },
   {
    "address": "140B5ECF0",
@@ -1962,12 +2514,52 @@
    "evidence": "Formats a vision-set command with fade and time values and sends it to the client. | string 1414FC290; callee SV_GameSendServerCommand"
   },
   {
+   "address": "140B615E0",
+   "name": "G_RotateEntityAboutAxis",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Applies a timed-free angle delta to an entity's orientation about one axis, used by the addpitch, addyaw and addroll commands. | caller PlayerCmd_addpitch; callee hook_engine_140CE6240"
+  },
+  {
+   "address": "140B61A80",
+   "name": "G_MoveEntityAlongAxis",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Moves an entity along one axis over a script-given duration with optional ramp times, shared by movex, movey and movez. | caller PlayerCmd_movex; callee hook_script_error_140C0B7E0"
+  },
+  {
+   "address": "140B62110",
+   "name": "G_RotateEntityAlongAxis",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rotates an entity about one axis over a script-given duration with optional ramp times, shared by rotatepitch, rotateyaw and rotateroll. | caller PlayerCmd_rotatepitch; callee hook_script_error_140C0B7E0"
+  },
+  {
+   "address": "140B67D40",
+   "name": "Weapon_AssignOffhandSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Assigns a weapon to one of the four offhand slots and records its definition value in that slot. | caller PlayerCmd_assignweaponoffhandprimary"
+  },
+  {
    "address": "140B6BFE0",
    "name": "G_LinkEntityToBone",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Links an entity to a bone of a target entity, rejecting cycles and ragdoll entities. | string 1414FDD28"
+  },
+  {
+   "address": "140B6D0A0",
+   "name": "G_UpdatePlayerLinkTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Recomputes a player's linked-entity origin and angles, used by the player link and ride-vehicle commands. | caller PlayerCmd_playerlinktoabsolute; callee Com_GameMode_SupportsFeature"
   },
   {
    "address": "140B828E0",
@@ -2098,6 +2690,14 @@
    "evidence": "its error strings 0x14150CC50/CCC0/CD50/CDD0/CE40/CEF0 name it"
   },
   {
+   "address": "140BFA250",
+   "name": "MapEnt_FindIndexByNumber",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the map entity index matching an entity number, returning 65000 when no entry matches. | caller PlayerCmd_setscriptablepartstate"
+  },
+  {
    "address": "140BFB8E0",
    "name": "Anim_GetNodeTypeName",
    "kind": "function",
@@ -2154,6 +2754,14 @@
    "evidence": "Lowercases a script string into a stack buffer and passes it to the string table lookup. | string 14150DCB0; callee tolower"
   },
   {
+   "address": "140C03DA0",
+   "name": "SL_SetStringRef",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Replaces a script string id, adding a reference to the new id and releasing the old one. | caller PlayerCmd_setvehiclelookattext"
+  },
+  {
    "address": "140C03EF0",
    "name": "SL_AllocStringEntry",
    "kind": "function",
@@ -2176,6 +2784,22 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Pushes a value onto the script stack and reports an internal overflow when the stack is full. | string 14150DF88; callee Scr_ClearOutParams"
+  },
+  {
+   "address": "140C0A240",
+   "name": "Scr_AddArray",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pops the script value stack and pushes a newly created array variable. | callee GetNewArrayVariable"
+  },
+  {
+   "address": "140C0A290",
+   "name": "Scr_AddVariable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pops the script value stack and pushes a newly created variable holding the given value. | callee GetNewVariable"
   },
   {
    "address": "140C0A2E0",
@@ -2218,6 +2842,22 @@
    "evidence": "Pushes a type-4 value onto the script stack, allocating it with Scr_AllocVector after the stack check. | string 14150DF88; callee Scr_AllocVector"
   },
   {
+   "address": "140C0B320",
+   "name": "Scr_GetLowercaseString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a script parameter to a string, lowercases it and interns the result as the new script string. | callee tolower; callee SL_GetString"
+  },
+  {
+   "address": "140C0B710",
+   "name": "Scr_GetEntityArg",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks that a script parameter is an entity and returns its entity id reference, raising a script error otherwise. | callee Scr_GetEntityIdRef; callee Scr_ErrorInternal"
+  },
+  {
    "address": "140C0C240",
    "name": "Scr_PushStackFrame",
    "kind": "function",
@@ -2232,6 +2872,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Registers the sv_clientNetPerf and frame-tracking server dvars. | string 14150E540; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "140C11730",
+   "name": "Scr_CopyStringToBuffer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a script string id to text and copies it into a caller buffer with a length limit. | callee SL_ConvertToString; callee I_strncpyz"
   },
   {
    "address": "140C12720",
@@ -2258,6 +2906,14 @@
    "evidence": "Returns a bitmask of movement types by testing animation names in order. | string 141510B60"
   },
   {
+   "address": "140C23B50",
+   "name": "Bot_LookupMemoryEventIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Searches the bot memory-event name table and returns the matching index, or 5 when no entry matches. | caller PlayerCmd_botmemoryevent; caller GScr_botgetmemoryevents"
+  },
+  {
    "address": "140C27410",
    "name": "Bot_ApplyDifficultyTable",
    "kind": "function",
@@ -2272,6 +2928,14 @@
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "disasm: memset 0x3798 of a 0x3F08 SV agent record, clears +0x3F00, fills the 66-entry sentient tables"
+  },
+  {
+   "address": "140C45230",
+   "name": "Scr_GetEntityIdArray",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a script array into a list of valid entity ids for the bot node pick commands, erroring on invalid entries. | callee Scr_GetEntityIdRef; caller PlayerCmd_botnodepick"
   },
   {
    "address": "140C508E0",
@@ -2362,6 +3026,22 @@
    "evidence": "Returns the sound alias entry at the requested offset and errors if the alias is missing. | string 141517080; callee Com_Error"
   },
   {
+   "address": "140CA44C0",
+   "name": "Snd_FindAliasByName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves a sound name to its alias entry, used by the music and surface sound commands. | caller GScr_musicplay; caller PlayerCmd_playsurfacesound"
+  },
+  {
+   "address": "140CBA010",
+   "name": "Com_HashStringLower",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Case-insensitive string hash using seed 0x1505 and multiplier 0x1003f; used by the audio Lua calls. | callee tolower"
+  },
+  {
    "address": "140CBB4B0",
    "name": "Loc_TranslateString",
    "kind": "function",
@@ -2442,6 +3122,54 @@
    "evidence": "Sets the game folder, loads default_common.cfg and config_mp.cfg, and errors on an invalid folder. | string 141521EE8; callee DB_FindXAssetHeader; caller hook_dedicated_140C56050"
   },
   {
+   "address": "140CE1CB0",
+   "name": "Mat_InvertAffineTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Inverts a 3x4 affine transform by transposing the rotation and negating the rotated translation. | caller PlayerCmd_teleportentityrelative; caller GScr_transformmove"
+  },
+  {
+   "address": "140CE1D90",
+   "name": "Mat_MultiplyAffineTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Concatenates two 3x4 affine transforms into a third, rotation and translation included. | caller PlayerCmd_teleportentityrelative; caller GScr_transformmove"
+  },
+  {
+   "address": "140CE2100",
+   "name": "Math_Mat3Multiply",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Multiplies two 3x3 rotation matrices into an output matrix. | caller GScr_combineangles"
+  },
+  {
+   "address": "140CE4070",
+   "name": "Math_QuatToMat3",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a quaternion into a 3x3 rotation matrix. | caller GScr_anglelerpquat"
+  },
+  {
+   "address": "140CE5D00",
+   "name": "Com_VectorToAngles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a direction vector into pitch and yaw angles, the vectoangles helper. | caller PlayerCmd_fireweapon"
+  },
+  {
+   "address": "140CE6020",
+   "name": "Vec_ToYawDegrees",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Converts a 2D direction vector to a yaw angle in degrees wrapped into 0 to 360. | caller GScr_vectortoyaw"
+  },
+  {
    "address": "140CE7A50",
    "name": "StringTable_FindRowMultiKey",
    "kind": "function",
@@ -2456,6 +3184,22 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Searches a table from the last row upward for a matching value in a given column. | string 141522CE0; caller GScr_tablelookuprownum"
+  },
+  {
+   "address": "140CEAB00",
+   "name": "Dvar_GetStringOrDefault",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a dvar by checksum and returns its value as a string, or the default when it is missing. | callee Dvar_ValueToString; caller GScr_getdvar"
+  },
+  {
+   "address": "140CEAD20",
+   "name": "Dvar_IsValidName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns whether a string holds only letters, digits and underscores, the check used when setting a dvar. | caller GScr_setdvar; callee isalnum"
   },
   {
    "address": "140CEAD80",
@@ -2554,6 +3298,30 @@
    "evidence": "Parses three comma-separated fields and trims leading whitespace from each. | string 141524D90; callee isspace"
   },
   {
+   "address": "140CFAEF0",
+   "name": "I_stricmp",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Case-insensitive comparison of two strings returning less, equal or greater. | caller PlayerCmd_dropweapon"
+  },
+  {
+   "address": "140CFB1B0",
+   "name": "I_strnicmp",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Case-insensitive comparison of up to a given number of characters, returning negative, zero or positive. | caller SV_MapExists; caller GScr_kick"
+  },
+  {
+   "address": "140CFCB10",
+   "name": "Com_VaFormat",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats printf-style arguments into a rotating 2 KB temporary buffer and returns it, like the va() helper. | callee __stdio_common_vsprintf; callee Com_Error"
+  },
+  {
    "address": "140CFDEA0",
    "name": "FS_BuildPath",
    "kind": "function",
@@ -2650,6 +3418,14 @@
    "evidence": "Applies suit material override transitions and raises an error on unsupported target types. | string 141529F00; callee Com_Error"
   },
   {
+   "address": "140D5ED90",
+   "name": "G_SetHiddenPartMask",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Copies a 256-bit part mask into the entity's hidden-parts field used by the hidepart commands. | caller PlayerCmd_hideallparts"
+  },
+  {
    "address": "140D72DB0",
    "name": "Anim_InsertAnimInfo",
    "kind": "function",
@@ -2664,6 +3440,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Checks in/out IK notetrack start and end pairs in an animation and reports misordered or duplicate ones. | string 14152A650; callee Com_Error"
+  },
+  {
+   "address": "140D75C10",
+   "name": "StartPoint_GetTransform",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a start point's stored transform, returning an identity rotation and zero origin when the entry is empty. | caller GScr_getstartorigin; caller GScr_getstartangles"
   },
   {
    "address": "140D81050",
@@ -2768,6 +3552,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Tells whether the current bink movie name is a filler load by its name or its _filler suffix. | string 14153D2F8; caller LUI_CoD_LuaCall_IsCurrentBinkLoadFiller"
+  },
+  {
+   "address": "140DD6850",
+   "name": "Cinematic_SetInGameInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores the in-game cinematic name and two numeric values under a lock, called by the cinematicingame script functions. | caller GScr_cinematicingame; callee I_strncpyz"
   },
   {
    "address": "140DFB0A0",
@@ -2928,6 +3720,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "zlib deflate: writes gzip header and compressed data, returning stream and buffer error codes. | string 14156D530"
+  },
+  {
+   "address": "140EB2F20",
+   "name": "RefPtr_Release",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Decrements a refcount, frees the object at zero and clears the handle. | caller PlayerCmd_getposonpath"
   },
   {
    "address": "140EB9DC0",
@@ -3762,6 +4562,22 @@
    "evidence": "Loads the AMD ADL display library and creates its control handle, returning the module or null. | string 1415FBA20"
   },
   {
+   "address": "1412BFC90",
+   "name": "I_MemSet",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills a memory block with a byte value, expanded per size as a memset. | caller GScr_setsaveddvar"
+  },
+  {
+   "address": "1412C058C",
+   "name": "Com_StrChr",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns a pointer to the first occurrence of a character in a string, or null when it is absent. | caller GScr_playfxontag"
+  },
+  {
    "address": "1412C2BD0",
    "name": "VCRT_ResolveFlsSetValue",
    "kind": "function",
@@ -3776,6 +4592,22 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Resolves InitializeCriticalSectionEx at runtime for the vcruntime lock initialization. | string 1415FCB60; callee try_get_function"
+  },
+  {
+   "address": "1412C7FE0",
+   "name": "Math_SinFloat",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Float sine with range reduction and polynomial evaluation, used by the script sin and tan builtins. | caller GScr_sin"
+  },
+  {
+   "address": "1412C8CE0",
+   "name": "Math_Acosf",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Float arccosine implementation with domain and NaN handling, called by the script acos builtin. | caller GScr_acos; callee _set_statfp"
   },
   {
    "address": "1412D7500",
