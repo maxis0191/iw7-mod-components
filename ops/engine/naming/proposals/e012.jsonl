@@ -1,0 +1,14 @@
+{"address":"140571230","name":"Phys_QueryAabb","evidence":[{"kind":"string","addr":"1414A0118"}],"reason":"Havok AABB query wrapper, named by its TtQueryAabb profiler string."}
+{"address":"140577B10","name":"Phys_GetClosestPointsQuery","evidence":[{"kind":"string","addr":"1414A0100"}],"reason":"Closest-points query, named by its TtGetClosestPoints profiler string."}
+{"address":"14057CD50","name":"Phys_CreateHinge","evidence":[{"kind":"string","addr":"1414A0280"}],"reason":"Creates a hinge constraint in code, per its Code Created Hinge string."}
+{"address":"14057FB90","name":"Phys_InitWorkerThreadContext","evidence":[{"kind":"string","addr":"1414A01B8"}],"reason":"Per-thread physics worker context setup, named by its hkWorkerThreadContext string."}
+{"address":"1405822E0","name":"Phys_CastShape","evidence":[{"kind":"string","addr":"1414A00E0"}],"reason":"Shape cast query, named by its TtCastShape profiler string."}
+{"address":"140584340","name":"Phys_RunCollideFirstRound","evidence":[{"kind":"string","addr":"1414A01F8"}],"reason":"Physics step wrapper for the collide first-round results, per its profiler strings."}
+{"address":"140584820","name":"Phys_RunSolveFinalize","evidence":[{"kind":"string","addr":"1414A0240"}],"reason":"Physics step wrapper for solve and finalize, named by its Solve/Finalize profiler string."}
+{"address":"140596640","name":"Phys_CastRay","evidence":[{"kind":"string","addr":"1414A00D0"}],"reason":"Ray cast query, named by its TtCastRay profiler string."}
+{"address":"14059C5E0","name":"Phys_RegisterSimpleCollisionCallback","evidence":[{"kind":"string","addr":"1414A17C0"}],"reason":"Registers the SimpleCollisionCallback with the collision system, per its string."}
+{"address":"1405AC530","name":"Cmd_ExecUserKeysCfg","evidence":[{"kind":"string","addr":"1414A3EB8"},{"kind":"caller","name":"LUI_CoD_LuaCall_ExecKeysCfgFrom"}],"reason":"Executes the user keys config file for MP or SP, called from the Lua keys-config entry."}
+{"address":"1405AC5C0","name":"Cmd_ExecDefaultCfgs","evidence":[{"kind":"string","addr":"1414A3E50"},{"kind":"callee","name":"Cbuf_ExecuteBuffer"}],"reason":"Executes the default common, cp, mp and sp config files through the command buffer."}
+{"address":"1405AC970","name":"FS_RegisterFastfileDvars","evidence":[{"kind":"string","addr":"1414A40B0"},{"kind":"callee","name":"Dvar_RegisterBool"}],"reason":"Registers the fast file pause and preload dvars, per their description strings."}
+{"address":"1405AF310","name":"DB_LoadGametypeFiles","evidence":[{"kind":"string","addr":"1414A48B8"},{"kind":"callee","name":"DB_ReadRawFile"}],"reason":"Reads the _gametypes.txt index and each gametype script from the gametypes folder."}
+{"address":"1405B0A10","name":"DDL_LoadCommonDataFiles","evidence":[{"kind":"string","addr":"141446440"}],"reason":"Loads the mp common, player, cp and loadout DDL files, per its ddl path strings."}

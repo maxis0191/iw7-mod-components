@@ -3140,6 +3140,22 @@
    "evidence": "Runs the subscribers of a LUI model index and reports a Lua error when a subscription fails. | string 141489440; caller LUI_Model_SetString"
   },
   {
+   "address": "1404EE180",
+   "name": "SV_InitPrecomputedLOSData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Gated on a server dvar, allocates and fills a precomputed line-of-sight table from the pmem source. | string 1414896B0; callee Dvar_FindVar"
+  },
+  {
+   "address": "1404EE2A0",
+   "name": "SV_LoadVisDistData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the per-map visibility-distance rawfile, checks its header and copies it into the caller's buffer. | string 1414896E0; callee DB_FindXAssetHeader"
+  },
+  {
    "address": "1404EE4C0",
    "name": "LUI_PoolAllocate",
    "kind": "function",
@@ -3148,12 +3164,28 @@
    "evidence": "Allocates a LUI pool slot, running Lua garbage collection and logging a warning on each retry. | string 141489750; callee hks::hksi_lua_gc"
   },
   {
+   "address": "1404F6200",
+   "name": "LUI_Tween_Update",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Applies one step of a Lua tween to its target value and fires the tween's completion callback. | string 141489D90; callee hks::hksi_luaL_unref"
+  },
+  {
    "address": "1404F63D0",
    "name": "LUI_CreateTween",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Allocates a LUITween object and stores its Lua reference, named by its own LUITween string. | string 141489D48"
+  },
+  {
+   "address": "1404F6A80",
+   "name": "LUI_Tween_Init",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Clears the tween table, fills its free-slot index and registers the tween metatable __newindex handler. | string 141489D10; callee hks::hksi_luaL_ref"
   },
   {
    "address": "1404F6B40",
@@ -3172,12 +3204,60 @@
    "evidence": "Returns the score divided by the ui_scorelimit-derived total as a fraction. | string 14148AA10"
   },
   {
+   "address": "140509370",
+   "name": "CG_UpdateTalkersHud",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the talkers HUD model and sets per-player talking flags from the session's registered users. | string 14148AA20; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "140509590",
+   "name": "CG_UpdateRingRadar",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Computes the ring radar state from the player's view angles and writes it into the HUD model. | string 14148A928; callee AngleVectors"
+  },
+  {
    "address": "14050A920",
    "name": "LUI_PushPlayerScoreInfo",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Pushes a player's score fields (extrascore, prestige, icons, dead flag) into the Lua table. | string 14148A7E0; caller LUI_CoD_LuaCall_GetPlayerScoreInfo"
+  },
+  {
+   "address": "14050B1C0",
+   "name": "CG_UpdateBroShotPlayers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the broadcast-shot player list model with rig, head, body and display data for each player. | string 14148B0A0; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "14050B550",
+   "name": "CG_UpdateMatchModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes match, scoreboard and streak fields into the HUD model, gated by front-end state and game-mode features. | string 14148ADE8; callee Com_GameMode_SupportsFeature"
+  },
+  {
+   "address": "14050B7F0",
+   "name": "CG_UpdateSpectatingModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes spectating state, follow mode and view text fields into the spectator HUD model. | string 14148AD00; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "1405104D0",
+   "name": "CG_UpdateDPadActionsModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the single-player d-pad action fields (name, active, ammo, material, callout distance) into the HUD model. | string 14148B5E0"
   },
   {
    "address": "140510A70",
@@ -3198,12 +3278,36 @@
    "review": "agree"
   },
   {
+   "address": "140512E50",
+   "name": "OER_FindErrorString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Searches a per-category table of 64 error codes and returns the matching description, or a fallback text. | string 141493B10"
+  },
+  {
    "address": "140514870",
    "name": "Publisher_DownloadFile",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up and downloads a publisher file by name, then runs its completion callback. | string 141493D90; callee Sleep"
+  },
+  {
+   "address": "140516760",
+   "name": "LUI_BuildIngameStoreItems",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the commerce id list and the in-game store item CSV into the store item table, translating names for display. | caller LUI_CoD_LuaCall_GetStoreInfo; string 141494150"
+  },
+  {
+   "address": "140517240",
+   "name": "Loot_GrantFromMasterCsv",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the DLC loot master CSV rows for a loot id and grants each listed item to the player. | string 141441F78; callee StringTable_Lookup"
   },
   {
    "address": "140517540",
@@ -3220,6 +3324,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses the entitlements table with consumable, platform and challenge entries and errors on bad data. | string 1414946A0; callee Com_Error"
+  },
+  {
+   "address": "14051AC20",
+   "name": "Entitlement_UpdatePlayerState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Per-player entitlement state machine that sets state 3 when the checks pass and reports entitlementSystemOk. | string 141494688; callee Com_FrontEnd_IsInFrontEnd"
   },
   {
    "address": "14051B0A0",
@@ -3246,12 +3358,60 @@
    "evidence": "Stores the last loot drop index and drop entries in the common data structure. | string 141494CE0; callee DDL_GetType"
   },
   {
+   "address": "14051D790",
+   "name": "Loot_ClearNewFlag",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the loot drop slot matching an item and clears its new-flag bit in the commonData bitfield. | string 141494D00; caller LUI_CoD_LuaCall_ClearNew"
+  },
+  {
+   "address": "14051DD10",
+   "name": "Loot_IsItemNew",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns whether the loot drop slot matching an item still has its new-flag bit set. | string 141494D00; caller LUI_CoD_LuaCall_IsNew"
+  },
+  {
+   "address": "14051E990",
+   "name": "Loot_PurchaseCrateRequest",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Issues the crate purchase request and on failure retries save data and reports reward_error to Lua. | string 141494CD0; caller LUI_CoD_LuaCall_PurchaseLootCrate"
+  },
+  {
+   "address": "14051ED90",
+   "name": "Loot_LoadDlcMasterItems",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the DLC loot master CSV string table row by row and counts the item ids it finds per client. | string 141441F78; callee StringTable_Lookup"
+  },
+  {
+   "address": "14051F4F0",
+   "name": "Lobby_ParseHostInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the host connection fields (address, security id and key, build name) from a lobby document. | string 141495D98; callee Sys_Milliseconds"
+  },
+  {
    "address": "14051FAD0",
    "name": "Lobby_AddPlayerFromDW",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Adds a player to the lobby list from the DW event and emits the AddPlayerFromDW status JSON. | string 141495D10"
+  },
+  {
+   "address": "14051FE20",
+   "name": "Lobby_AddPlayerFromLocal",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds a local player to the lobby player list using the party data and its player id. | string 141495CC8; callee Lobby_GetPartyData"
   },
   {
    "address": "140520230",
@@ -3286,6 +3446,14 @@
    "evidence": "Returns the debug name of a lobby state from a fixed string table. | string 141496B38"
   },
   {
+   "address": "1405211D0",
+   "name": "Lobby_RequestMatchmakingToken",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Asks Demonware for a matchmaking token for a player and stores the returned token on success. | string 141495D78"
+  },
+  {
    "address": "1405214B0",
    "name": "Lobby_GetMatchmakingStateName",
    "kind": "function",
@@ -3294,12 +3462,44 @@
    "evidence": "Returns the debug name of a matchmaking state from a fixed string table. | string 141496A08"
   },
   {
+   "address": "1405216C0",
+   "name": "Lobby_InitForInviteJoin",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores the invite target and starts the invite join flow, warning when a previous invite was still followed. | string 141495268"
+  },
+  {
+   "address": "1405217F0",
+   "name": "Lobby_InitMatchmaking",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Starts matchmaking and logs the queue, channel and state values of the search. | string 1414956F0"
+  },
+  {
+   "address": "140521F30",
+   "name": "Lobby_HandleJoinLobbyEvent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles the received join-lobby event and updates the lobby state for the joining player. | string 141496790; string 1414967B0"
+  },
+  {
    "address": "1405226C0",
    "name": "Online_LogLobbyAction",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats an online matchmaking log line (servertime, lobby_id, action, msg) and prints it through the log hook. | string 141496CE8; callee hook_logprint_140CD2E60"
+  },
+  {
+   "address": "140522940",
+   "name": "Lobby_ParseExpectedPlayers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the expected_players list from a lobby document into the pending player list, capped at 100. | string 141496778"
   },
   {
    "address": "140522A60",
@@ -3316,6 +3516,54 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses lobby host, host address, player state, attachment and lobby flags from lobby JSON. | string 141495A20"
+  },
+  {
+   "address": "140522FD0",
+   "name": "Lobby_ParseHostOrder",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rebuilds the lobby host migration order list from the lobby_host_order field of a document. | string 1414965B0"
+  },
+  {
+   "address": "140523180",
+   "name": "Lobby_ParseServerInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the server_info document and fills the common address and key fields of the lobby. | string 141495A70"
+  },
+  {
+   "address": "140523350",
+   "name": "Lobby_ParseTeamInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the teams section of a lobby document into the team lists and reports size mismatches. | string 141496600"
+  },
+  {
+   "address": "1405236F0",
+   "name": "Lobby_PostMigrationBecomeHost",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the lobby state to host after migration and starts the lobby documents fetch for the new host. | string 141495790"
+  },
+  {
+   "address": "140523A90",
+   "name": "Lobby_PumpCallbacks",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Drains the pending lobby event flags and dispatches the matching callbacks such as create and join. | string 141495510"
+  },
+  {
+   "address": "1405246A0",
+   "name": "Hks_RegisterMethods",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes each method name and function onto the Lua table as a method registration. | string 141446628; callee hks::hksi_lua_pushlstring"
   },
   {
    "address": "140524760",
@@ -3348,6 +3596,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sends the ResetLobby event with lobby state JSON, then clears lobby flags and state. | string 141495468"
+  },
+  {
+   "address": "140524E50",
+   "name": "Lobby_ResetLobbyData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resets the lobby data and state fields, reporting the state change from the current to the reset state. | string 1414954B0"
   },
   {
    "address": "140524F60",
@@ -3398,6 +3654,14 @@
    "evidence": "Sets a state field and logs the old and new state as JSON under SetState. | string 141495420"
   },
   {
+   "address": "140526130",
+   "name": "Lobby_Shutdown",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reports the shutdown and tears down the lobby, going straight to the disband path when already idle. | string 141495288"
+  },
+  {
    "address": "140527900",
    "name": "Lobby_ResetState",
    "kind": "function",
@@ -3412,6 +3676,38 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Builds the lobby attachment payload with lobby state and host address fields. | string 1414959B0; string 1414959C0"
+  },
+  {
+   "address": "140528460",
+   "name": "Lobby_UpdatePlayer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Advances a player's connection state and drops players that stayed too long in the MAY_CONNECT state. | string 141495CA8; callee Sys_Milliseconds"
+  },
+  {
+   "address": "140528900",
+   "name": "Lobby_ErasePlayer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Erases a player from the lobby and logs the erase, including the case of a player unknown to Demonware. | string 141496DA8; callee Live_GetXuid"
+  },
+  {
+   "address": "140529040",
+   "name": "Lobby_MatchesFilter",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a matchmaking filter against the version, playlist and netcode fields and returns whether all match. | string 1414957E8; string 141495800"
+  },
+  {
+   "address": "140529100",
+   "name": "Lobby_ValidateGameInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Validates the game_info block: player counts, game modes and team count. | string 141495858"
   },
   {
    "address": "14052AB70",
@@ -3438,12 +3734,52 @@
    "evidence": "Pushes the code redemption result (success or failed, with error fields) into the Lua state. | string 141497140"
   },
   {
+   "address": "14052FDC0",
+   "name": "LUI_RedeemCode_OpenPopup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens the redeeming popup menu from the redeem Lua call and sets the failure fields. | string 141497218; callee LUI_OpenMenu; caller LUI_CoD_LuaCall_RedeemCode"
+  },
+  {
+   "address": "1405300E0",
+   "name": "LUI_RedeemCode_Start",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Starts a code redemption request and reports a failed start back to the Lua menu table. | string 141497158"
+  },
+  {
+   "address": "140532CF0",
+   "name": "Inventory_ParseBalances",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the Packs, Items and Currencies tables and sums balances into the inventory slots. | string 1414971E8"
+  },
+  {
    "address": "140533410",
    "name": "Lobby_RequestDailyLogin",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Builds the DailyLogin JSON request with the client tx string and license, then sends it. | string 1414978A0"
+  },
+  {
+   "address": "1405336D0",
+   "name": "Login_ParseDailyLoginResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the daily login response into login day count, first-time flag and pack lists. | string 141497938; callee Dvar_SetBool"
+  },
+  {
+   "address": "1405342D0",
+   "name": "Contract_ReadCalendar",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the contract calendar CSV for the active game mode and looks up the current week's contracts. | string 141497AE8; callee Com_GameMode_GetActiveGameMode"
   },
   {
    "address": "140536590",
@@ -3454,12 +3790,44 @@
    "evidence": "Walks QoS endpoints, reports their success and failure counts and releases finished ones. | string 141497D40; callee Sys_Milliseconds"
   },
   {
+   "address": "1405382E0",
+   "name": "Account_StartCreation",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Backs the Lua call that starts account creation, guarded by a game-state check. | caller LUI_CoD_LuaCall_StartAccountCreation"
+  },
+  {
+   "address": "140538B30",
+   "name": "Account_OnCreateError",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles an account create error by recording the error count and offering a save-data retry. | string 141497FF0; callee LUI_CoD_LuaCall_RetrySaveData"
+  },
+  {
    "address": "140538C90",
    "name": "LUI_HandleCodAccountLinkError",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Checks the Lua result for codaccount_link_error and either resets the error state or sets num_errors. | string 141498028; callee LUI_CoD_LuaCall_RetrySaveData"
+  },
+  {
+   "address": "140538DE0",
+   "name": "Account_OnRetrieveError",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles an account retrieve error by recording the error count and offering a save-data retry. | string 141498008; callee LUI_CoD_LuaCall_RetrySaveData"
+  },
+  {
+   "address": "140538F80",
+   "name": "Account_OnRegistrationError",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles an account registration error and offers a save-data retry, called from the register Lua call. | string 141497FA0; caller LUI_CoD_LuaCall_RegisterAccount"
   },
   {
    "address": "14054CC50",
@@ -3543,12 +3911,44 @@
    "review": "unsure"
   },
   {
+   "address": "140571230",
+   "name": "Phys_QueryAabb",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Havok AABB query wrapper, named by its TtQueryAabb profiler string. | string 1414A0118"
+  },
+  {
+   "address": "140577B10",
+   "name": "Phys_GetClosestPointsQuery",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Closest-points query, named by its TtGetClosestPoints profiler string. | string 1414A0100"
+  },
+  {
    "address": "1405784C0",
    "name": "Tt_GetClosestPoints",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Implements the TtGetClosestPoints query, whose API name string the function itself references. | string 1414A0100"
+  },
+  {
+   "address": "14057CD50",
+   "name": "Phys_CreateHinge",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a hinge constraint in code, per its Code Created Hinge string. | string 1414A0280"
+  },
+  {
+   "address": "14057FB90",
+   "name": "Phys_InitWorkerThreadContext",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Per-thread physics worker context setup, named by its hkWorkerThreadContext string. | string 1414A01B8"
   },
   {
    "address": "140580270",
@@ -3567,12 +3967,92 @@
    "evidence": "Implements the TtCastRay query, whose API name string the function itself references. | string 1414A00D0"
   },
   {
+   "address": "1405822E0",
+   "name": "Phys_CastShape",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Shape cast query, named by its TtCastShape profiler string. | string 1414A00E0"
+  },
+  {
    "address": "140583280",
    "name": "Tt_CastShape",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Implements the TtCastShape query, whose API name string the function itself references. | string 1414A00E0"
+  },
+  {
+   "address": "140584340",
+   "name": "Phys_RunCollideFirstRound",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Physics step wrapper for the collide first-round results, per its profiler strings. | string 1414A01F8"
+  },
+  {
+   "address": "140584820",
+   "name": "Phys_RunSolveFinalize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Physics step wrapper for solve and finalize, named by its Solve/Finalize profiler string. | string 1414A0240"
+  },
+  {
+   "address": "140596640",
+   "name": "Phys_CastRay",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Ray cast query, named by its TtCastRay profiler string. | string 1414A00D0"
+  },
+  {
+   "address": "14059C5E0",
+   "name": "Phys_RegisterSimpleCollisionCallback",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the SimpleCollisionCallback with the collision system, per its string. | string 1414A17C0"
+  },
+  {
+   "address": "1405AC530",
+   "name": "Cmd_ExecUserKeysCfg",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Executes the user keys config file for MP or SP, called from the Lua keys-config entry. | string 1414A3EB8; caller LUI_CoD_LuaCall_ExecKeysCfgFrom"
+  },
+  {
+   "address": "1405AC5C0",
+   "name": "Cmd_ExecDefaultCfgs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Executes the default common, cp, mp and sp config files through the command buffer. | string 1414A3E50; callee Cbuf_ExecuteBuffer"
+  },
+  {
+   "address": "1405AC970",
+   "name": "FS_RegisterFastfileDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the fast file pause and preload dvars, per their description strings. | string 1414A40B0; callee Dvar_RegisterBool"
+  },
+  {
+   "address": "1405AF310",
+   "name": "DB_LoadGametypeFiles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the _gametypes.txt index and each gametype script from the gametypes folder. | string 1414A48B8; callee DB_ReadRawFile"
+  },
+  {
+   "address": "1405B0A10",
+   "name": "DDL_LoadCommonDataFiles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the mp common, player, cp and loadout DDL files, per its ddl path strings. | string 141446440"
   },
   {
    "address": "1405B0FD0",
@@ -3599,6 +4079,14 @@
    "evidence": "Reads the max rank from the rank table CSV and returns it plus one, i.e. the rank count. | string 1414A5418; callee StringTable_Lookup"
   },
   {
+   "address": "1405B1670",
+   "name": "Rank_LoadMaxRank",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the maxrank value from the rank table CSV string table and parses it as an integer. | string 1414A5418; callee StringTable_Lookup"
+  },
+  {
    "address": "1405B16C0",
    "name": "Rank_GetCpTableValue",
    "kind": "function",
@@ -3623,6 +4111,30 @@
    "evidence": "Looks up an MP rank icon row in the rank icon csv table and registers its material handle. | string 1414A5430; callee Material_RegisterHandle"
   },
   {
+   "address": "1405CC920",
+   "name": "P2P_DispatchTicketCmd",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches a command name against the p2p ticket request/response names and dispatches to the matching handler. | string 1414A5E40"
+  },
+  {
+   "address": "1405CD6E0",
+   "name": "P2P_RegisterAuthDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the p2p auth dvars (disable, allow kick, allow steam p2p) with their help texts. | string 1414A5E70; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "1405CE9C0",
+   "name": "P2P_BuildTicketResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a p2pticketresponse message by writing the xuid and ticket fields into a message buffer. | string 1414A5E58; callee MSG_Init"
+  },
+  {
    "address": "1405CFA60",
    "name": "Anim_GetEntityAnimSet",
    "kind": "function",
@@ -3641,6 +4153,14 @@
    "review": "agree"
   },
   {
+   "address": "1405D0A40",
+   "name": "CAC_LoadPartTables",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the cac heads, helmets and bodies CSV tables and returns the resulting part index. | string 1414A6490"
+  },
+  {
    "address": "1405D0CA0",
    "name": "Cust_FindIndexByName",
    "kind": "function",
@@ -3650,12 +4170,36 @@
    "review": "agree"
   },
   {
+   "address": "1405D2100",
+   "name": "Snd_BuildEquipmentAliases",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the equipment sound settings asset and builds per-equipment sound alias names from its entries. | string 1414A6D10; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "1405D2890",
+   "name": "Snd_FindEquipmentIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the index of a name inside the equipment sound settings asset, returning 0xf when not found. | string 1414A6D10; callee DB_FindXAssetHeader"
+  },
+  {
    "address": "1405D9D60",
    "name": "CG_DrawCodeWatermark",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Draws the code_watermark material on the active placement, rebuilding the watermark on a timer. | string 1414A7700; callee ScrPlace_GetActivePlacement"
+  },
+  {
+   "address": "1405D9F10",
+   "name": "R_DrawCodeWatermark",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the code_watermark asset and draws it through the GUI draw path. | string 1414A7700"
   },
   {
    "address": "1405DDDB0",
@@ -3672,6 +4216,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses the number at the start of version.txt from the asset DB once and caches it. | string 1414A7F08; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "1405DF750",
+   "name": "DS_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the ds_ connect, acquire, list expiry and keepalive dvars with their help texts. | string 1414A80C8; callee Dvar_RegisterInt"
   },
   {
    "address": "1405E44F0",
@@ -3764,6 +4316,14 @@
    "evidence": "Precaches a minimap icon for the script precache call, using the minimap icon type string. | string 1414A9DA8; caller GScr_precacheminimapicon"
   },
   {
+   "address": "1405EE3C0",
+   "name": "Player_SetNameplate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the nameplate field of a player, with the nameplate-set label passed to the setter. | string 1414A9D98; caller PlayerCmd__meth_8315"
+  },
+  {
    "address": "1405EE430",
    "name": "G_PrecacheStatusIcon",
    "kind": "function",
@@ -3779,6 +4339,30 @@
    "date": "2026-11-30",
    "evidence": "Inserts an entry into a 16-slot per-client ring buffer, optionally skipping duplicates by key. | caller GScr_queuedialog; caller PlayerCmd__meth_8252",
    "review": "agree"
+  },
+  {
+   "address": "1405F40B0",
+   "name": "R_AllocReactiveMotionBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Zeroes a memory region and creates the ReactiveMotionBuffer GPU buffers in a loop. | string 1414AA5A0; callee hook_dedicated_140DD2760"
+  },
+  {
+   "address": "1405F84B0",
+   "name": "R_CreateSubdivConstantBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the subdivision constant and patch constant buffers, each with a debug name. | string 1414AA608"
+  },
+  {
+   "address": "1405FBC80",
+   "name": "Hks_RequireCodModule",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua require-style loader for CoD modules that checks package.loaded and searches the ui paths. | string 1414AACE0; callee hks::hksi_lua_pushlstring"
   },
   {
    "address": "1405FC200",
@@ -3805,12 +4389,28 @@
    "evidence": "Dispatches a LUI processEvent call; the string and the LUI_CoD_CLoseAll caller both point to event processing. | string 1414ABEA8; caller LUI_CoD_CLoseAll"
   },
   {
+   "address": "1405FF420",
+   "name": "Hks_CallProcessEvent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the processEvent field on a Lua object and calls it with the event arguments. | string 1414ABEA8; callee hks::hks_obj_getfield"
+  },
+  {
    "address": "1405FF7C0",
    "name": "LUI_AllocAnimState",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Allocates an anim state from the LUI state pool, collecting garbage once and raising a Lua error if still full. | string 1414AB1E0; callee hks::hksi_luaL_error"
+  },
+  {
+   "address": "1405FF8E0",
+   "name": "LUI_CreateUIRoot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the UI root and reports failure with the error message it owns. | string 14144ABC0"
   },
   {
    "address": "1406002F0",
@@ -3821,12 +4421,36 @@
    "evidence": "Pushes a game message and its bold flag to the Lua game_message handler of the LUI state. | string 1414ABE18; caller CG_Utils_GameMessage"
   },
   {
+   "address": "140600400",
+   "name": "LUI_ValidateAnchors",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks Lua layout anchors and raises an error when width conflicts with left/right anchoring. | string 1414AB618; callee hks::hksi_luaL_error"
+  },
+  {
    "address": "140601630",
    "name": "LUI_HandleLuaStatus",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Handles Lua allocator status codes: out of memory raises Com_Error, -100 closes all LUI. | string 1414ABEC8"
+  },
+  {
+   "address": "1406016D0",
+   "name": "LUI_Startup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Starts the LUI subsystem from LUI_CoD_Init: logs startup, sets up state and creates the Lua state. | string 1414ABC48; caller LUI_CoD_Init"
+  },
+  {
+   "address": "140601AE0",
+   "name": "LUI_ReleaseLuaReferences",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks the element list and unrefs each element's Lua m_references table entry. | string 1414ABA88; callee hks::hksi_luaL_unref"
   },
   {
    "address": "140601D10",
@@ -3861,12 +4485,36 @@
    "evidence": "Dispatches the camera_client_changed Lua event with three arguments and releases the Lua call depth. | string 1414ABE90"
   },
   {
+   "address": "14060FEF0",
+   "name": "LUI_OnMlgSpectatorLoadoutChanged",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles the MLG spectator loadout-changed event and decrements the pending-update counter. | string 1414ABE70"
+  },
+  {
+   "address": "1406101A0",
+   "name": "LUI_OnPlayerstateClientChanged",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles the playerstate client-changed event and decrements the pending-update counter. | string 1414ABE50"
+  },
+  {
    "address": "140611210",
    "name": "LUI_PutElementOnTopOfStack",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "The function's own string is LUI_PutElementOnTopOfStack; it reorders the LUI element stack to put one element on top. | string 1414ABB70"
+  },
+  {
+   "address": "140611330",
+   "name": "LUI_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the LUI worker GC and out-of-memory error dvars. | string 1414ABB90; callee Dvar_RegisterInt"
   },
   {
    "address": "1406118D0",
@@ -3877,12 +4525,108 @@
    "evidence": "Prints Lua memory used against the limit in KB via the LUI report hook. | string 1414ABAE0; caller LUI_CoD_LuaCall_ReportMemory"
   },
   {
+   "address": "140612620",
+   "name": "LUI_UpdateGameMode",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Updates the current and previous game mode values for the UI. | string 1414ABD90"
+  },
+  {
+   "address": "140612AC0",
+   "name": "LUI_AnyActiveMenusInStack",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that returns whether any menu is active in the menu stack, under the LUI critical section. | string 1414AC420; callee LUI_EnterCriticalSection"
+  },
+  {
+   "address": "140612DA0",
+   "name": "LUI_GetSwatchIntColor",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that returns an integer swatch color, under the LUI critical section. | string 1414AC540; callee LUI_EnterCriticalSection"
+  },
+  {
+   "address": "1406132A0",
+   "name": "LUI_InitESports",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the ESports Lua memory block when the active game mode is the ESports mode. | string 1414AC660; callee Com_GameMode_GetActiveGameMode"
+  },
+  {
    "address": "140613640",
    "name": "LUI_InitUIRoot",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Creates the UIRoot0 Lua table once, sized to the display, and raises an internal startup error on failure. | string 1414AC778; caller LUI_CoD_Init"
+  },
+  {
+   "address": "140614170",
+   "name": "LUI_GetInputButtonNames",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Maps an input key code to its button name and keyboard or gamepad device name. | string 1414AC8E8"
+  },
+  {
+   "address": "140614EF0",
+   "name": "LUI_GetKeyBindingForCmd",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that looks up the key bound to a command and returns it to the script. | callee Key_GetBindingForCmd"
+  },
+  {
+   "address": "140615CA0",
+   "name": "LUI_OpenInitialMenu",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that opens the initial menu, reporting an error if that fails. | string 1414AC5C8; callee LUI_EnterCriticalSection"
+  },
+  {
+   "address": "140615DE0",
+   "name": "LUI_PreCacheGlyphs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that precaches the glyphs and reports an error when precaching fails. | string 1414AC748"
+  },
+  {
+   "address": "140615FB0",
+   "name": "LUI_QueueInput",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that queues a keyboard input event for the UI, reporting an error on failure. | string 1414ACAE8; callee LUI_EnterCriticalSection"
+  },
+  {
+   "address": "140616390",
+   "name": "LUI_QueueMouseInput",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lua method that queues a mouse input event for the UI, reporting an error on failure. | string 1414AC870; callee LUI_EnterCriticalSection"
+  },
+  {
+   "address": "140616850",
+   "name": "LUI_RegisterCacAndStencilDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the CAC-button visibility and scope-stencil dvars for the UI. | string 1414ACBE8; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "140616C20",
+   "name": "LUI_RegisterParallaxDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the LUI parallax sway and offset dvars, with values chosen per game mode. | string 1414AD538; callee Dvar_RegisterFloat"
   },
   {
    "address": "1406170E0",
@@ -3893,12 +4637,100 @@
    "evidence": "Runs a Lua garbage collection, resizes the UIRoot to the display, and updates the secondary root when it is active. | string 1414AC778; callee hks::hksi_lua_gc"
   },
   {
+   "address": "14061B5A0",
+   "name": "LUI_UpdateGamepadSticks",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Computes gamepad stick direction and magnitude per controller and pushes them to the LUI state. | string 1414AC788; callee LUI_CoD_LuaCall_RetrySaveData"
+  },
+  {
+   "address": "14061C160",
+   "name": "Hks_GetTextStyle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the m_textStyle field from a Lua object and pushes it back as a string. | string 141447620; callee hks::hks_obj_getfield"
+  },
+  {
+   "address": "14061C8D0",
+   "name": "LUI_PanicDuringInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Raises a fatal Com_Error when the LUI system fails during its init. | string 1414ACB88; callee Com_Error"
+  },
+  {
+   "address": "140638360",
+   "name": "CL_GetActivateHintString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the activate hint text for a client from its config string, translated for display. | string 141471518; callee CL_GetConfigString"
+  },
+  {
+   "address": "140675460",
+   "name": "CG_GetEntityActivateHint",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the +activate hint text for a given entity, translated for the HUD. | string 1414AE660; callee CG_GetEntity"
+  },
+  {
+   "address": "1406788B0",
+   "name": "CG_UpdateInvalidCmdHint",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the invalid-command hint model string and toggles its show flag on the HUD. | string 1414AE600; callee LUI_Model_SetString"
+  },
+  {
+   "address": "140684140",
+   "name": "CG_UpdateNameplateHealth",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Updates the per-player nameplate health models from each player's health values. | string 1414AE5C0; callee CG_GetEntity"
+  },
+  {
+   "address": "1406842E0",
+   "name": "CG_UpdatePlayerNameplate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Updates a player nameplate's rank icon and number models from the entity state. | string 1414AE588; callee CG_GetEntity"
+  },
+  {
+   "address": "1406A7230",
+   "name": "Hks_PushWeaponChange",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes the weapon change event with the weapon name and display name to the Lua state. | string 1414B0A70"
+  },
+  {
+   "address": "1406A8490",
+   "name": "Hks_GetLiveConnectionState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the live connection state and pushes its signed-in flag to the Lua state. | string 1414B0A80"
+  },
+  {
    "address": "1406A9D60",
    "name": "LUI_CompleteTextEdit",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Ends an active text edit and dispatches the text_edit_complete Lua event with immediate and cancelled arguments. | string 1414B0D40"
+  },
+  {
+   "address": "1406AA7A0",
+   "name": "CG_UpdateCurrentWeaponFields",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Refreshes the current weapon fields (ammo, dual wield, melee only, default) for the HUD each frame. | string 1414B12D8; callee Com_GameMode_SupportsFeature"
   },
   {
    "address": "1406AD8E0",
@@ -3909,12 +4741,28 @@
    "evidence": "Registers the cg.player and cg.HUD field paths for the UI, adding jackal fields only when that game mode supports them. | string 1414B1C78; callee Com_GameMode_SupportsFeature"
   },
   {
+   "address": "1406ADBD0",
+   "name": "LUI_UpdateSmallPlayerCard",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the small player card models (name, emblem, prestige) from the live player's saved data. | string 1414B1280; callee Live_GetXuid"
+  },
+  {
    "address": "1406C42B0",
    "name": "UI_FormatCountdownTime",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats a millisecond countdown as seconds or minutes, using translated countdown labels when the flag is set. | string 1414B6E30; callee UI_SafeTranslateString"
+  },
+  {
+   "address": "1406C47A0",
+   "name": "CRM_PushMessageContent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Copies the message content fields of a CRM message into the Lua state for the caller. | string 1414B3118; caller LUI_CoD_LuaCall_CRMGetMessageContent"
   },
   {
    "address": "1406D4140",
@@ -3950,12 +4798,44 @@
    "review": "agree"
   },
   {
+   "address": "1406E1010",
+   "name": "Jump_LoadSettings",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the jump settings CSV for the active game mode and parses sprint leap values. | string 1414B9F30; callee Com_GameMode_GetActiveGameMode"
+  },
+  {
+   "address": "1406E3DF0",
+   "name": "Mantle_GetStepAnimName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the mantle step animation name for a given step index from a lookup table. | string 1414B8B40"
+  },
+  {
+   "address": "1406E46B0",
+   "name": "Mantle_CheckAnimZTranslation",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a mantle animation's Z translation against the expected value and raises Com_Error if off. | string 1414B8B58; callee Com_Error"
+  },
+  {
    "address": "1406EBAE0",
    "name": "BG_LoadShellShock",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads a shell shock file by name, falls back to the default file, and loads its parameters. | string 1414C4858"
+  },
+  {
+   "address": "1406ECF60",
+   "name": "BG_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the hifi data and view kick dvars for the shared game code. | string 1414BD5D8; callee Dvar_RegisterFloat"
   },
   {
    "address": "1406F1390",
@@ -3993,6 +4873,22 @@
    "review": "agree"
   },
   {
+   "address": "140733300",
+   "name": "BG_AnimParseAnimScript",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads an anim type text file and splits it into a table of tokens, labelled BG_AnimParseAnimScript. | string 1414C66C0; callee Com_Error"
+  },
+  {
+   "address": "140733450",
+   "name": "BG_AnimLoadTypeTables",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the player and scripted anim type files through the anim type parser at init. | string 1414C6700; string 1414C6718"
+  },
+  {
    "address": "1407337A0",
    "name": "Weapon_FindByCompleteName",
    "kind": "function",
@@ -4000,6 +4896,14 @@
    "date": "2026-11-30",
    "evidence": "Scans weapon names for the first one contained in a given set and caches the last hit. | callee BG_GetWeaponNameComplete; caller PlayerCmd_setvehweapon",
    "review": "renamed by reviewer"
+  },
+  {
+   "address": "1407342A0",
+   "name": "Weapon_LoadBulletPenTable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Picks the SP or MP bullet penetration table for the active mode and loads small, medium and large entries. | string 1414C6948; callee Com_GameMode_GetActiveGameMode"
   },
   {
    "address": "140739150",
@@ -4045,6 +4949,14 @@
    "date": "2026-11-30",
    "evidence": "Returns the weapon class from the variant's attachment list, falling back to the definition's default class. | caller GScr_weaponclass",
    "review": "agree"
+  },
+  {
+   "address": "140747400",
+   "name": "Weapon_IsBa50Cal",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns whether a weapon name matches iw7_ba50cal_mpl when the game mode supports the feature. | string 1414C6D18; callee Com_GameMode_SupportsFeature"
   },
   {
    "address": "140748AA0",
@@ -4118,6 +5030,70 @@
    "review": "agree"
   },
   {
+   "address": "140754520",
+   "name": "Weapon_MatchRiotShieldName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks whether a weapon name is one of the two riot shield weapon names. | string 1414C6E60"
+  },
+  {
+   "address": "140766760",
+   "name": "Fx_ParseLevelEffectDecl",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans an fx script for level._effect[ declarations and copies each one out. | string 1414C79E0; callee I_strncpyz"
+  },
+  {
+   "address": "140766BD0",
+   "name": "Fx_ParseCreateFxFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks the createfx header and include lines, then reads the effect entries that follow. | string 1414C7948"
+  },
+  {
+   "address": "140766F40",
+   "name": "Fx_ParseOneshotEffect",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses one createOneshotEffect entry: origin, angles, fxid and delay. | string 1414C77A0"
+  },
+  {
+   "address": "1407673F0",
+   "name": "Fx_ParseExploder",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses one createExploder entry: origin, angles, fxid, delay and flag. | string 1414C77F0; callee Com_Error"
+  },
+  {
+   "address": "140767C40",
+   "name": "Fx_ParseIntervalSound",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses one createIntervalSound entry: origin, angles and delay min and max. | string 1414C7750"
+  },
+  {
+   "address": "140767F60",
+   "name": "Fx_ParseReactiveEnt",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses one createReactiveEnt entry: origin, angles, soundalias and reactive radius. | string 1414C7710"
+  },
+  {
+   "address": "140768230",
+   "name": "Fx_ParseLoopSound",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses one createLoopSound entry: origin, angles and soundalias. | string 1414C7680"
+  },
+  {
    "address": "140768580",
    "name": "Com_ParseVec3Line",
    "kind": "function",
@@ -4132,6 +5108,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Parses a pair of three-float vectors in parentheses and returns the pointer to the next line. | string 1414C7650"
+  },
+  {
+   "address": "140768AE0",
+   "name": "Fx_LoadMapFxScripts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the map fx and generated sound scripts for the current map and parses their effect entries. | string 1414C7A10; callee DB_ReadRawFile"
   },
   {
    "address": "140768E00",
@@ -4150,6 +5134,30 @@
    "evidence": "Registers the gfx_laser header and light materials through Material_RegisterHandle. | string 1414C8608; callee Material_RegisterHandle"
   },
   {
+   "address": "1407C02F0",
+   "name": "Anim_ApplyGunHandScript",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Applies an anim_gunhand left or right script line to the gun hand state. | string 1414C8950"
+  },
+  {
+   "address": "14080C060",
+   "name": "CG_RegisterCameraDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers camera dvars: death cam interpolation, kill cam fov and front-end scene near plane. | string 1414C95A0; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "14080DE10",
+   "name": "CG_RegisterNameAndChatDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers friendly name, friendly grenade and dead-chat visibility dvars. | string 1414CB158; callee Dvar_RegisterBool"
+  },
+  {
    "address": "14081BAE0",
    "name": "MotionTracker_RegisterAssets",
    "kind": "function",
@@ -4158,12 +5166,76 @@
    "evidence": "Registers motion tracker ping, pong, background and sweep materials plus the light vfx once. | string 1414CC180; callee Material_RegisterHandle"
   },
   {
+   "address": "140843F70",
+   "name": "CG_UpdateScoreboardModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Fills the scoreboard UI model with the gamertag and the FFA and team player counts. | string 1414CC9A8; callee LUI_Model_CreateModelFromPath"
+  },
+  {
    "address": "1408553F0",
    "name": "CL_UpdateSlowMotion",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads slow-motion parameters from a config string, then updates the slow-motion scale and calls Com_SetSlowMotion. | string 1414CCB80; callee CL_GetConfigString"
+  },
+  {
+   "address": "140857090",
+   "name": "CG_BuildScoreboardPlayers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rebuilds the scoreboard player list from the game state unless ui_scoreboard_freeze holds it. | string 14148AF58; callee Com_GameMode_GetActiveGameMode"
+  },
+  {
+   "address": "140873950",
+   "name": "CG_UpdatePlayerRenames",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "On a player rename, posts the rename game message and stores the new name. | string 1414CD520; callee CG_Utils_GameMessage"
+  },
+  {
+   "address": "140875470",
+   "name": "Fx_RegisterImpactEffects",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the named impact, explosion and damage effect handles at load time. | string 1414CD8F0; callee Com_GameMode_SupportsFeature"
+  },
+  {
+   "address": "140875C10",
+   "name": "Melee_LoadAnimNameTable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the melee animation name grid from melee_ format strings and stores the asset handles. | string 1414CD8A8; string 1414CD890"
+  },
+  {
+   "address": "1408760B0",
+   "name": "Sound_LoadWhizbyTable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds whizby sound asset names for each combination and stores their asset handles in a table. | string 1414CD8E0"
+  },
+  {
+   "address": "1408C1220",
+   "name": "CG_ParseDefaultVisionAlternates",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the default vision set alternates list and errors when it exceeds MAX_ALTERNATE_VISION. | string 1414CE518; callee I_strncpyz"
+  },
+  {
+   "address": "1408C37B0",
+   "name": "CG_BuildVisionFilePath",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats the vision/<name>.vision file path used to load a vision set. | string 141440D60"
   },
   {
    "address": "1408C6510",
@@ -4182,6 +5254,46 @@
    "evidence": "Checks that each active thermal, missile cam or night vision mode has a visionset and raises an error when it does not. | string 1414CE470; caller CG_DrawActiveFrame"
   },
   {
+   "address": "1408DA9F0",
+   "name": "CG_DrawDebugHud",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Draws debug text lines for the player and entity state with UI_DrawText, measured with UI_TextWidth. | string 1414CF740; callee UI_DrawText"
+  },
+  {
+   "address": "1408E0740",
+   "name": "LUI_CreateShotCounterModel",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates a LUI model bound to the cg.player.currentWeapon.shotCounter path. | string 1414CF6F0; callee LUI_Model_CreateModelFromPath"
+  },
+  {
+   "address": "140935300",
+   "name": "Anim_CacheIkTargetTags",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the tag_ik_target_left and tag_ik_target_right tags and stores them in globals. | string 14144C7D0"
+  },
+  {
+   "address": "14098FDD0",
+   "name": "CL_CheckExtrapolation",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Client extrapolation check that logs cl_extrapolate frame, snap and ping timing when prev and next snapshots differ. | string 1414CFC90"
+  },
+  {
+   "address": "14099FCA0",
+   "name": "UI_PulseTextVisibleChars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Computes how many characters of a pulse text line are visible and plays ui_pulse_text_type or delete sounds. | string 1414D02B8"
+  },
+  {
    "address": "1409A42C0",
    "name": "Cmd_ExecConfig",
    "kind": "function",
@@ -4190,12 +5302,44 @@
    "evidence": "Formats an exec command line for a config name and runs it through Cmd_ExecuteSingleCommand. | string 1414D02A8; callee Cmd_ExecuteSingleCommand"
   },
   {
+   "address": "1409A5530",
+   "name": "Gpad_GetMenuScrollStep",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the gamepad menu scroll step, accelerating from the first, rest start, rest end and accel delay dvars. | string 1414D08F8"
+  },
+  {
+   "address": "1409A6F10",
+   "name": "Gpad_ArmMenuScrollDelay",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the gamepad menu scroll delay timer for a client when the given menu is active. | string 1414D08F8"
+  },
+  {
    "address": "1409AA940",
    "name": "LUI_LoadDidYouKnow",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Picks the did-you-know CSV by active game mode and loads it, then runs related UI setup. | string 1414D33C8; caller hook_dedicated_140C56050; callee Com_GameMode_GetActiveGameMode"
+  },
+  {
+   "address": "1409AAAF0",
+   "name": "SV_ParseConnectUserinfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the connecting client userinfo keys such as protocol, checksum and challenge into player fields. | string 1414D3470; callee XUIDToString"
+  },
+  {
+   "address": "1409AFF90",
+   "name": "NET_DispatchOobResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dispatches out-of-band responses by type: challengeResponse, connectResponse, statResponse and strt_resp. | string 1414D36B8"
   },
   {
    "address": "1409B2850",
