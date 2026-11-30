@@ -5342,6 +5342,30 @@
    "evidence": "Dispatches out-of-band responses by type: challengeResponse, connectResponse, statResponse and strt_resp. | string 1414D36B8"
   },
   {
+   "address": "1409B0190",
+   "name": "NET_HandleHostCommand",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dispatches host command strings such as hostquit and fastrestart, calling the party stop path. | string 1414D3638; callee Party_StopParty"
+  },
+  {
+   "address": "1409B06E0",
+   "name": "Voice_HandleNetMessage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Routes voice network messages to voice_receive and handles the voicefail command. | string 1414D3700; callee voice_receive"
+  },
+  {
+   "address": "1409B0B80",
+   "name": "Lobby_IsDisconnectEvent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns true when the event name is one of the sign-in, Demonware, server-killed or clients-disconnected events. | string 1414D35A8"
+  },
+  {
    "address": "1409B2850",
    "name": "Lobby_BuildClientInfo",
    "kind": "function",
@@ -5358,12 +5382,52 @@
    "evidence": "Connects the client to a localhost server when a local map is loading. | string 141464C70"
   },
   {
+   "address": "1409B3480",
+   "name": "CL_ConnectToLocalhost",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Clears the waiting flag, sets the loading-map flag and connects to the localhost address. | string 141464C70"
+  },
+  {
+   "address": "1409B3570",
+   "name": "CL_StartLocalClient",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the localhost address, errors when too many clients are active, then runs the local start path. | string 141464C70; callee Com_Error"
+  },
+  {
    "address": "1409B37B0",
    "name": "CL_MainMP_LoadDidYouKnow",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads the did-you-know CSV for the active game mode during the MP map preload. | string 1414D33F0; caller CL_MainMP_ConnectAndPreloadMap"
+  },
+  {
+   "address": "1409B3880",
+   "name": "CL_RegisterTimeoutDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the client dvars for timeouts, connection attempts and host migration. | string 1414D3808; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "1409B41E0",
+   "name": "CL_SendSteamAuth",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a steamAuth message with a 64-bit id and a data block. | string 1414D36A8; callee MSG_WriteString"
+  },
+  {
+   "address": "1409B45D0",
+   "name": "NET_SendGetChallenge",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a getchallenge command from the player XUID or name and sends it out of band. | string 1414D34E0; callee NET_OutOfBandPrint"
   },
   {
    "address": "1409B71C0",
@@ -5374,12 +5438,140 @@
    "evidence": "Reads a config string and parses it as three floats. | string 141440D50; callee CL_GetConfigString"
   },
   {
+   "address": "1409C0140",
+   "name": "Con_ParseChannelList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Splits a space-separated console channel list and errors when one channel name is too long. | string 1414D5078; callee Com_Error"
+  },
+  {
+   "address": "1409C0530",
+   "name": "Con_RegisterGameMsgWindowDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the game message window filter string dvars in a loop over four windows. | string 1414D4D80; callee Dvar_RegisterString"
+  },
+  {
+   "address": "1409C1640",
+   "name": "Stats_FindPercentCompleteIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Searches a table of percent complete keys and returns the matching index, or minus one. | string 1414D5F48"
+  },
+  {
+   "address": "1409C1C70",
+   "name": "DDL_GetCachedProgressionFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Selects one of three progression DDL files and loads it into a cache slot on first use. | string 1414D6680"
+  },
+  {
+   "address": "1409C2140",
+   "name": "Settings_LoadZip",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the settings.zip.iw7 file into a fixed buffer when it fits the size limit. | string 1414D6608"
+  },
+  {
+   "address": "1409C2A20",
+   "name": "Settings_ResolveButtonLayout",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a button layout name in a preset table and returns the matching preset. | string 1414D6550"
+  },
+  {
+   "address": "1409C2AA0",
+   "name": "Stats_ReadPercentCompleteValue",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a stat value by type from a percent complete table into an output struct. | string 1414D5F48"
+  },
+  {
+   "address": "1409C2B90",
+   "name": "Settings_ResolveThumbstickLayout",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a thumbstick layout name in a preset table and returns the matching preset. | string 1414D5298"
+  },
+  {
+   "address": "1409C34D0",
+   "name": "Shoutcaster_LoadMlgSettings",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the MLG settings file when the shoutcaster-has-been-read flag is not set. | string 1414D6638"
+  },
+  {
    "address": "1409C5CC0",
    "name": "PartyClient_UpdateFrontEndMenu",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Opens the right front-end menu (system link, main or public match) based on party state. | string 1414D6C78; caller PartyClient_Frame"
+  },
+  {
+   "address": "1409C61A0",
+   "name": "Party_SendIpSack",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes an ipsack message with two counters and sends it through the party hook. | string 1414D6E58; callee MSG_WriteString"
+  },
+  {
+   "address": "1409C69F0",
+   "name": "Party_SetHostPresence",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the hostPresence state for the party, using party data from the lobby. | string 1414D6BC0; callee Lobby_GetPartyData"
+  },
+  {
+   "address": "1409C8DC0",
+   "name": "Party_SendClientPresence",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds and sends the %ipa_clientpres party presence message and stamps the send time. | string 1414D6C58; callee MSG_WriteString"
+  },
+  {
+   "address": "1409C8F50",
+   "name": "PartyClient_SendClientInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the %iclientInfo message with xuid and member info, then sends it. | string 1414D6E90; caller PartyClient_Frame"
+  },
+  {
+   "address": "1409C9110",
+   "name": "Party_SendAck",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends the %ipsack acknowledgement carrying a member index. | string 1414D6E58; callee MSG_WriteString"
+  },
+  {
+   "address": "1409C91B0",
+   "name": "Party_SendQosResults",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Packs QoS results into an %iqosres message and sends it to the host. | string 1414D6E70; callee MSG_WriteData"
+  },
+  {
+   "address": "1409C9C40",
+   "name": "Party_SendIHear",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends an %iihear reply with a member index when a registered user is found. | string 141464F30; callee Session_FindRegisteredUser"
   },
   {
    "address": "1409CAEF0",
@@ -5396,6 +5588,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Opens the lobby menu and runs the xstartlobby command for the active mode. | string 1414D31C0; callee Cbuf_ExecuteBuffer"
+  },
+  {
+   "address": "1409CE110",
+   "name": "Party_SendKeepalives",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loops over party member slots and sends %ikeepalive packets on a timer. | string 1414D95F0; callee NET_OutOfBandPrint"
   },
   {
    "address": "1409CE280",
@@ -5422,12 +5622,68 @@
    "evidence": "Posts the ui_mp_player_leave_lobby UI event with a zeroed payload. | string 1414D7238"
   },
   {
+   "address": "1409CEE90",
+   "name": "PartyTweak_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the pt_* party tweak dvars with their defaults and descriptions. | string 1414D72C0; callee Dvar_RegisterBool"
+  },
+  {
+   "address": "1409D0760",
+   "name": "Party_StartPrivateParty",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queues the xstartprivateparty command when the party is not already running. | string 1414D3660; callee Cbuf_AddText"
+  },
+  {
+   "address": "1409D0C10",
+   "name": "Party_ClearStaleMembers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Clears party member slots that have gone stale, using the clearMemberFromParty reason. | string 1414D7258; callee Sys_Milliseconds"
+  },
+  {
+   "address": "1409D3A10",
+   "name": "Party_SendNotPresent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Replies with %inotpresent when no party is running and the sender is unknown. | string 1414D99D0; callee Party_IsRunning"
+  },
+  {
+   "address": "1409D4710",
+   "name": "Party_RemoveAnonymousChallengeXuid",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Removes the party member whose anonymous challenge xuid matches the given xuid. | string 1414D98C0; callee hook_ranked_140C72500"
+  },
+  {
+   "address": "1409D47A0",
+   "name": "Party_SendAccept",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends the %ipa_accept message with a 6-byte address payload. | string 1414D98E0; callee MSG_WriteData"
+  },
+  {
    "address": "1409D4840",
    "name": "NET_SendJoinFailed",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Writes a join-failed message with a reason string and byte using MSG_* and sends it to the client. | string 1414D98B0; callee MSG_Init"
+  },
+  {
+   "address": "1409D4F70",
+   "name": "PartyHost_BroadcastPresence",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Host builds the %ipa_presence message and sends it to each registered member. | string 1414D9D88; callee Com_GameMode_GetActiveGameMode"
   },
   {
    "address": "1409D5130",
@@ -5438,12 +5694,68 @@
    "evidence": "Stores a joining player's data into a party slot, clearing any old occupant first. | string 1414D9CB8; callee Session_FindRegisteredUser"
   },
   {
+   "address": "1409D54F0",
+   "name": "PartyHost_SendGamestatePresence",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a gamestate-flagged %ipa_presence to members when the gamestate changes. | string 1414D9D88; callee PartyHost_GamestateChanged"
+  },
+  {
+   "address": "1409D6A70",
+   "name": "Party_HandleDisconnectMessage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles a member disconnect, clearing the slot and notifying the lobby party data. | string 1414D9930; callee Lobby_GetPartyData"
+  },
+  {
+   "address": "1409D7330",
+   "name": "Party_SendKickedFromParty",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends the %ikickedFromParty message to a registered member and frees its slot. | string 1414D9CE0; callee Session_IsUserRegistered"
+  },
+  {
+   "address": "1409D7410",
+   "name": "Party_SendKickedFromLobby",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a kickedFromLobby message to a registered member and frees its slot. | string 1414D6B98; callee Session_IsUserRegistered"
+  },
+  {
+   "address": "1409D7D00",
+   "name": "Party_LogPartyState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Logs party state counts to the party_state_log channel when logging is enabled. | string 1414D9A40; callee hook_logprint_140CD2E60"
+  },
+  {
+   "address": "1409D8560",
+   "name": "Party_RegisterMapPackDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the map pack group flag dvars and log_party_state. | string 1414D9A50; callee Dvar_RegisterBool"
+  },
+  {
    "address": "1409D8CE0",
    "name": "NET_SendIgo",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sends an igo connectionless message, rate limited by a millisecond timestamp per client slot. | string 1414D9D08; callee Sys_Milliseconds"
+  },
+  {
+   "address": "1409D92C0",
+   "name": "Party_SendPartyState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends the %ipartystate payload to a member in chunks of about 1229 bytes. | string 1414D9D48; callee MSG_WriteData"
   },
   {
    "address": "1409DA1F0",
@@ -5454,6 +5766,30 @@
    "evidence": "Sends the endparty message to a registered party member. | string 1414D9CF8; callee Session_IsUserRegistered"
   },
   {
+   "address": "1409DA2D0",
+   "name": "PartyHost_CheckMemberTimeouts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loops over party member slots, compares last-seen time to a timeout and drops late members with the timeout reason. | string 1414D9D38; callee Sys_Milliseconds"
+  },
+  {
+   "address": "1409DC860",
+   "name": "Party_SendMemberCommit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a member-commit message with the local xuid and sends it out of band to a party peer. | string 1414DA068; callee NET_OutOfBandData"
+  },
+  {
+   "address": "1409DCA30",
+   "name": "Party_SendMemberJoin",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a member-join message with member info, xuid and auth data for a party peer. | string 1414DA058; callee MSG_WriteData"
+  },
+  {
    "address": "1409DCCB0",
    "name": "Party_SendMemberJoinResponse",
    "kind": "function",
@@ -5462,12 +5798,124 @@
    "evidence": "Builds a %ipa_memberjoinresponse message with party, xuid and slot data and sends it. | string 1414DA098; callee MSG_Init"
   },
   {
+   "address": "1409DCF90",
+   "name": "Party_SendJoinLobbyRequest",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rate-limited (every 300 ms) build and send of a join-lobby request to the lobby host. | string 1414DA080; callee NET_OutOfBandData"
+  },
+  {
+   "address": "1409DD140",
+   "name": "Party_SendActionResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds an action response message with a status byte and sends it to a party peer. | string 1414DA0B0; callee MSG_WriteByte"
+  },
+  {
+   "address": "1409DD730",
+   "name": "Party_SendJoinRequest",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a join request carrying network, xuid and party settings and sends it out of band. | string 1414DA040; callee MSG_WriteInt64"
+  },
+  {
+   "address": "1409DF580",
+   "name": "Party_SendMakeHostRequest",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a make-host request to the chosen host, or opens the make-host failure menu when the check fails. | string 1414DA538; callee Party_FindMemberByXUID"
+  },
+  {
    "address": "1409DF700",
    "name": "Party_SendMakeHostTest",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sends a makehosttest message to a party member to test host selection. | string 1414DA510; callee Live_GetXuid"
+  },
+  {
+   "address": "1409DFA50",
+   "name": "Party_WriteSessionInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the session info block (session id, optional host fields) into an outgoing party message. | string 1414DA578; callee MSG_WriteData"
+  },
+  {
+   "address": "1409E0870",
+   "name": "Party_FormatBestHostList",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats the best-host candidate list for registered party users into a bounded text buffer. | string 1414DA598; callee Session_IsUserRegistered"
+  },
+  {
+   "address": "1409E1180",
+   "name": "Party_SendPingToMembers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends ping requests to registered party members that are due, using a per-member timestamp. | string 1414DA400; callee NET_OutOfBandPrint"
+  },
+  {
+   "address": "1409E1580",
+   "name": "Party_DispatchOobMessage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches an incoming out-of-band message name against a handler table and dispatches to the matching handler. | string 1414DA330"
+  },
+  {
+   "address": "1409E1700",
+   "name": "Party_ReportConnectionQuality",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats the local connection quality stats (ping, reliability, quit rate, hardware, NAT) and sends them as a report. | string 1414DA410; callee __security_check_cookie"
+  },
+  {
+   "address": "1409E2000",
+   "name": "Party_SendMakeHostError",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a make-host error message with the local xuid and error code and sends it to a party peer. | string 1414DA588; callee MSG_WriteInt64"
+  },
+  {
+   "address": "1409E20F0",
+   "name": "Party_SendNominee",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a nominee message with the nominated member's xuid and auth data and sends it to a party peer. | string 1414DA3D0; callee MSG_WriteData"
+  },
+  {
+   "address": "1409E2650",
+   "name": "Party_SendMigrateTo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a migrate-to message naming the new host, rate-limited by a timestamp, to every registered member. | string 1414DA3E0; callee MSG_WriteInt64"
+  },
+  {
+   "address": "1409E27D0",
+   "name": "Party_SendNoMigrate",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a no-migrate message with the party id to every registered member. | string 1414DA3F0; callee MSG_WriteString"
+  },
+  {
+   "address": "1409E2C80",
+   "name": "Party_CheckMakeHostTimeout",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks whether a pending make-host request timed out, then shows the make-host failed menu and resets state. | string 1414DA100; callee LUI_OpenMenu"
   },
   {
    "address": "1409E3020",
@@ -5486,12 +5934,28 @@
    "evidence": "Stores the party end reason and opens the party-ended menu unless it is already visible. | string 1414D6C20; callee Menu_IsMenuOpenAndVisible"
   },
   {
+   "address": "1409E6E30",
+   "name": "DB_SelectBlockDecompressor",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a block header and picks the decompressor function for its compression type, erroring on an unknown type. | string 1414DB030; callee Com_Error"
+  },
+  {
    "address": "1409E7A60",
    "name": "DB_LoadAssetFilePak",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads an assetfileN.pak for a fastfile slot and reads its header. | string 1414DB230; callee Com_Error"
+  },
+  {
+   "address": "1409E7D10",
+   "name": "DB_LoadFastFileIndex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the index file name from the fastfile name with the index extension and loads and validates the index. | string 1414DB148; callee DB_IsLocalized"
   },
   {
    "address": "1409E83B0",
@@ -5502,6 +5966,14 @@
    "evidence": "Reads and checks the IWff fastfile magic and version header. | string 1414DB068"
   },
   {
+   "address": "1409E84F0",
+   "name": "DB_ReadFastFileVersionBlock",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the first fastfile block and checks its magic header to choose the fastfile format version. | string 1414DB068; callee _alloca_probe"
+  },
+  {
    "address": "1409E89D0",
    "name": "Playlists_ClearCache",
    "kind": "function",
@@ -5510,12 +5982,84 @@
    "evidence": "Removes the cached mp_playlists directory and logs the result. | string 1414DB5C0; callee FID_conflict:_rmdir"
   },
   {
+   "address": "1409F0BF0",
+   "name": "R_CreateFrustumLightBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the index and vertex buffers for each frustum light, labelled as frustum light buffers. | string 1414DBB88; callee hook_dedicated_140DD2300"
+  },
+  {
+   "address": "1409F0DC0",
+   "name": "R_CreateGpuVisibleProbeBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the GPU buffers and views for the visible light probes, labelled with the probe buffer names. | string 1414DBA18"
+  },
+  {
+   "address": "140A17E70",
+   "name": "R_StreamXSurfaceBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Streams xsurface vertex and index buffer data and the lightmap blend verts for a surface. | string 1414DB7D0"
+  },
+  {
+   "address": "140A2D780",
+   "name": "R_StreamGpuVisibleProbes",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Streams the gpuVisibleProbes and probesData buffers, sized from the probe count. | string 1414DBA18"
+  },
+  {
+   "address": "140A2ED40",
+   "name": "R_CreateSmodelLightingBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the smodel lighting vertex buffer and its lightingValuesView, labelled by their strings. | string 1414DB9B8"
+  },
+  {
    "address": "140A77E00",
    "name": "DB_InitEmptyModelAsset",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up the empty_model assets once and flags the default model. | string 1414DC118; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "140A7E620",
+   "name": "DB_LoadFastFileHeaders",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the IWff0100 fast file header of each fastfile zone and its image file table. | string 1414DB068"
+  },
+  {
+   "address": "140A98DE0",
+   "name": "Fx_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the fx_* effect dvars (enable, draw, culling, marks) with Dvar_RegisterBool, Float and others. | string 1414DD868; callee Dvar_RegisterBool"
+  },
+  {
+   "address": "140A998A0",
+   "name": "Glass_RegisterSimpleDuration",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the glass_simple_duration int dvar, with a game-mode check picking its flags. | string 1414DEB08; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "140ABD760",
+   "name": "VectorField_HasAsset",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a vectorfields/ asset header through DB_FindXAssetHeader and returns whether it resolved. | string 1414DF710; callee DB_FindXAssetHeader"
   },
   {
    "address": "140ADAF80",
@@ -5762,6 +6306,22 @@
    "evidence": "Finds a free HUD element slot, initialises its fields and materials, and logs the allocation. | string 1414F8508; caller GScr_newhudelem"
   },
   {
+   "address": "140B18480",
+   "name": "NET_DisconnectClientSlots",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Logs a disconnect, then frees every client slot whose client number matches the given one. | string 1414F8538"
+  },
+  {
+   "address": "140B186A0",
+   "name": "NET_FreeClientSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Logs and frees a single client slot, releasing its two dvar-style strings and clearing its entry. | caller PlayerCmd_destroy; string 1414F8520"
+  },
+  {
    "address": "140B18FA0",
    "name": "G_GivePlayerWeaponAmmo",
    "kind": "function",
@@ -5778,6 +6338,14 @@
    "date": "2026-11-30",
    "evidence": "Stops a physics instance and, when it has no link, marks it state 5 at the current game time. | caller PlayerCmd_physicsstopserver",
    "review": "agree"
+  },
+  {
+   "address": "140B211A0",
+   "name": "G_RegisterGameDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the game-level dvars (gamename, g_password, g_inactivity, g_deadChat and others). | callee Dvar_RegisterString"
   },
   {
    "address": "140B26C40",
@@ -6103,6 +6671,22 @@
    "review": "agree"
   },
   {
+   "address": "140B7A7D0",
+   "name": "Dvar_LoadScriptClientData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads mp/scriptClientData.csv rows and hooks each named dvar it finds, logging the ones missing. | string 1414C48F8; callee Dvar_FindVar"
+  },
+  {
+   "address": "140B7AE30",
+   "name": "DB_LoadMapEnts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the maps/<name>.mapents asset and copies its entity data into the map-ents global. | string 141504748; callee DB_FindXAssetHeader"
+  },
+  {
    "address": "140B7D450",
    "name": "G_RegisterNotifyOnCommand",
    "kind": "function",
@@ -6120,12 +6704,52 @@
    "evidence": "Matches a map path against the playlist table and returns the entry index. | string 14144AB40; string 141504F48"
   },
   {
+   "address": "140B82B90",
+   "name": "Lobby_AppendDcidFields",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Appends cl_dcid and sv_dcid fields from party data, defaulting to 1 when there is no party. | string 141505058; callee Lobby_GetPartyData"
+  },
+  {
+   "address": "140B833F0",
+   "name": "Lobby_AppendMatchType",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Appends the matchtype field (gamebattle, private, online, systemlink) then the dcid fields. | string 141505078"
+  },
+  {
+   "address": "140B84120",
+   "name": "Newsfeed_ParseArticles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the newsfeed file's article entries, reading image width, height and the local JPEG image. | string 141505418"
+  },
+  {
+   "address": "140B84500",
+   "name": "Newsfeed_PickDefaultFeedImage",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Shuffles the news rows of the default feed image table and returns one image name. | callee StringTable_GetColumnValueForRow"
+  },
+  {
    "address": "140B84B60",
    "name": "Persistent_GetInt",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Reads a persistent data value and raises an error when its DDL type is not int. | string 141505940; callee DDL_GetType"
+  },
+  {
+   "address": "140B84CC0",
+   "name": "LiveStorage_GetPersistentData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a persistent player data value by DDL type, raising a console error if the read fails. | string 141505848; callee DDL_GetType"
   },
   {
    "address": "140B853B0",
@@ -6144,6 +6768,14 @@
    "evidence": "Splits a bracketed or dotted field path into tokens, raising Illegal specifier on overflow. | string 141505BA0; caller LUI_CoD_LuaCall_SaveCurrentSPMissions"
   },
   {
+   "address": "140B85E60",
+   "name": "Extinction_ResetBonusPool",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls the extinction_bonus_pool_reset Lua hook for a player when the bonus pool timer has run out. | string 1415057C8"
+  },
+  {
    "address": "140B86250",
    "name": "Stats_LoadOffline",
    "kind": "function",
@@ -6152,12 +6784,28 @@
    "evidence": "Loads offline stats for a player, erroring when a server connection makes that impossible. | string 1415056E0; callee Com_Error"
   },
   {
+   "address": "140B86550",
+   "name": "LiveStorage_ResetActiveStats",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resets a player's active persistent stats, after a warning menu check, and refuses while connected. | string 141505728; string 1415056B0"
+  },
+  {
    "address": "140B86CE0",
    "name": "Stats_GetSectionIndex",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Maps a stats section name (commondata, mpdata, loadouts) to its numeric index. | string 1415059B8"
+  },
+  {
+   "address": "140B87F80",
+   "name": "LiveStorage_PromptResetStatsOffline",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks the five stat slots and opens the offline reset-stats menu when a reset is needed. | string 1415056C8"
   },
   {
    "address": "140B88020",
@@ -6184,12 +6832,44 @@
    "evidence": "Loads the five mp ddl stat files for a client and runs the stats_init configs. | string 141446250; callee Cmd_ExecuteSingleCommand"
   },
   {
+   "address": "140B89D00",
+   "name": "LiveStorage_CS_AllocMemory",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the primary content server memory block once. | string 141505D28"
+  },
+  {
+   "address": "140B8A9B0",
+   "name": "LiveStorage_CS_InitContentServer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes one DW content server and reports the failure when that fails. | string 141505D60"
+  },
+  {
    "address": "140B8AAF0",
    "name": "Publisher_ParseFileCommand",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Maps a publisher file command name to its numeric code, returning false when unknown. | string 141505DD0"
+  },
+  {
+   "address": "140B8CF70",
+   "name": "TaskManager_ConstructTaskSet",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Claims a free task set slot and raises an error when all slots are in use. | string 141506290; callee Com_Error"
+  },
+  {
+   "address": "140B8D4F0",
+   "name": "Com_ShutdownForQuit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the shutdown sequence on quit: stops sounds and frees the disk cache. | caller Com_Quit_f; callee SND_StopSounds"
   },
   {
    "address": "140B8EBA0",
@@ -6199,6 +6879,38 @@
    "date": "2026-11-30",
    "evidence": "Returns the slow motion time scale product when the game mode supports it, else a default constant. | caller GScr_setslowmotion; caller CG_DrawActiveFrame; callee Com_GameMode_SupportsFeature",
    "review": "agree"
+  },
+  {
+   "address": "140B8EE80",
+   "name": "DB_ComputeConfigureCsvHash",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Hashes the raw configure.csv buffer loaded from the database. | string 141506708; callee DB_GetRawBuffer"
+  },
+  {
+   "address": "140B8F070",
+   "name": "NET_RegisterBandwidthDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the band_Nplayers bandwidth and cpu_speed_Nplayers Dvars. | string 141506BB0; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "140B8F220",
+   "name": "DB_LoadCodePreGfx",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the code_pre_gfx asset set, once. | string 141508C00; caller hook_dedicated_140E06220"
+  },
+  {
+   "address": "140B8F310",
+   "name": "Com_GameMode_ParseConsoleLines",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans console lines for coreMode, aliensMode and similar arguments and sets the desired game mode. | string 141506698; callee Com_GameMode_SetDesiredGameMode"
   },
   {
    "address": "140BAF270",
@@ -6231,6 +6943,22 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Allocates a DObj from the pool and reports when none are free. | string 141508F20"
+  },
+  {
+   "address": "140BB1490",
+   "name": "DObj_AllocFreeSlot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Takes a free DObj slot and reports when none is left. | string 141508F20"
+  },
+  {
+   "address": "140BC3CB0",
+   "name": "CL_RegisterPauseFpsDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the cl_paused and com_maxfps Dvars. | string 14150A110; callee Dvar_RegisterInt"
   },
   {
    "address": "140BF7770",
@@ -6274,6 +7002,22 @@
    "evidence": "Checks that the next script token matches the expected one and reports a parse error if not. | string 14150D360"
   },
   {
+   "address": "140BFC130",
+   "name": "AnimTreeParser_Parse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Entry point of the animation tree parser, which opens the profile scope of that name. | string 14150D658"
+  },
+  {
+   "address": "140BFC280",
+   "name": "AnimTreeParser_AddAnimation",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds an animation to the parsed tree and reports a duplicate name. | string 14150D5D0; callee FindVariable"
+  },
+  {
    "address": "140BFC4A0",
    "name": "Anim_ParseSubtreeParams",
    "kind": "function",
@@ -6282,12 +7026,28 @@
    "evidence": "Parses the parameter block of an animation subtree node and reports syntax errors. | string 14150D5E8"
   },
   {
+   "address": "140BFCB20",
+   "name": "AnimTreeParser_ExpectToken",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the next token and errors unless it matches the expected token. | string 14150D360"
+  },
+  {
    "address": "140BFCC30",
    "name": "Anim_DeclareNodeType",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Declares an animation node type and errors when the name is already declared. | string 14150D3E8"
+  },
+  {
+   "address": "140BFCDD0",
+   "name": "AnimTreeParser_ResolveFunctions",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves the parsed function names and reports the ones it cannot find. | string 14150D688; callee FindVariable"
   },
   {
    "address": "140BFDD10",
@@ -6320,6 +7080,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Lowercases a string, hashes it and returns its index in a string table, or 0 when it is not found. | caller PlayerCmd_scragentsetunittype; callee tolower"
+  },
+  {
+   "address": "140C03900",
+   "name": "Scr_VectorToString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats a float vector as a text string for the script cast. | string 14150DCD8; caller Scr_CastString"
   },
   {
    "address": "140C03DA0",
@@ -6379,6 +7147,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Pushes an entity-typed value (type 2) and bumps the entity reference count in the entity array. | string 14150DF88; callee Scr_ClearOutParams"
+  },
+  {
+   "address": "140C0A480",
+   "name": "Scr_PushStackFrameChecked",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes a script call frame and raises the stack overflow error when the stack is full. | string 14150DF88; callee Scr_ClearOutParams"
   },
   {
    "address": "140C0A500",
@@ -6485,6 +7261,22 @@
    "evidence": "Stops sounds and queues a map command into the command buffer for the pending map name, used by restart commands. | callee Cbuf_AddText; caller SV_CmdsSP_MapRestart_f"
   },
   {
+   "address": "140C133E0",
+   "name": "SV_CmdsSP_MapRestart",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the single-player map_restart command and logs its completion. | string 14150F1E0; callee Dvar_SetInt"
+  },
+  {
+   "address": "140C17BF0",
+   "name": "Agent_Spawn",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Spawns an agent; its message reports an unknown animation class, and PlayerCmd_spawnagent calls it. | string 14150FDF8; caller PlayerCmd_spawnagent"
+  },
+  {
    "address": "140C18D00",
    "name": "G_GetMaxAgents",
    "kind": "function",
@@ -6509,6 +7301,14 @@
    "evidence": "Scans a name table with a string compare and returns the matching script goal index, or 0 when none matches. | caller PlayerCmd_botsetscriptgoal"
   },
   {
+   "address": "140C237D0",
+   "name": "Bot_LookAtTypeFromName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches a name against the code_path/code_search table and returns its index, called from PlayerCmd_botlookatpoint. | string 1415107B0; caller PlayerCmd_botlookatpoint"
+  },
+  {
    "address": "140C23B50",
    "name": "Bot_LookupMemoryEventIndex",
    "kind": "function",
@@ -6518,12 +7318,36 @@
    "review": "unsure"
   },
   {
+   "address": "140C23BD0",
+   "name": "Bot_MemoryFlagFromName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up killer_camper/killer_died in a table and returns a bit flag, called from GScr_botmemoryflags. | string 141510868; caller GScr_botmemoryflags"
+  },
+  {
+   "address": "140C24B70",
+   "name": "Bot_PathingStyleFromName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches a name in a pathing-style table and returns its index, called from PlayerCmd_botsetpathingstyle. | string 141510110; caller PlayerCmd_botsetpathingstyle"
+  },
+  {
    "address": "140C24D40",
    "name": "Bot_LookupButtonIndex",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Scans a name table with a string compare and returns the matching bot button index, or 7 when none matches. | caller PlayerCmd_botpressbutton"
+  },
+  {
+   "address": "140C24DC0",
+   "name": "Bot_FlagFromName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches separation/hide_indoors style names in a table and returns the index, called from PlayerCmd_botsetflag. | string 1415108A8; caller PlayerCmd_botsetflag"
   },
   {
    "address": "140C24E40",
@@ -6550,12 +7374,36 @@
    "evidence": "Reads the bot difficulty CSV row for the chosen level and stores each bot value. | string 141510B98; callee StringTable_GetColumnValueForRow"
   },
   {
+   "address": "140C27A70",
+   "name": "SV_SetClientNameAndClan",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a client's userinfo, validates it, then stores the name and clan abbreviation on the client. | string 1414F46E0; callee Info_Validate"
+  },
+  {
    "address": "140C2A080",
    "name": "SV_InitAgentRecord",
    "kind": "function",
    "by": "zombie-limits",
    "date": "2026-11-12",
    "evidence": "disasm: memset 0x3798 of a 0x3F08 SV agent record, clears +0x3F00, fills the 66-entry sentient tables"
+  },
+  {
+   "address": "140C2E0E0",
+   "name": "Bot_SendButtonCommands",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Turns button bits into attack, goStand and stance client commands via the bot-command strings. | string 141510768"
+  },
+  {
+   "address": "140C3D5D0",
+   "name": "Bot_PersonalityFromName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches a personality name such as run_and_gun in a table, returning its index; called from PlayerCmd_botsetpersonality. | string 141510180; caller PlayerCmd_botsetpersonality"
   },
   {
    "address": "140C45230",
@@ -6566,12 +7414,84 @@
    "evidence": "Converts a script array into a list of valid entity ids for the bot node pick commands, erroring on invalid entries. | callee Scr_GetEntityIdRef; caller PlayerCmd_botnodepick"
   },
   {
+   "address": "140C4CAE0",
+   "name": "SV_TryKickClient",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Refuses to kick the host player with a message, otherwise drops the client; called from SV_CmdsMP_KickClientNum. | string 141511700; callee SV_DropClient"
+  },
+  {
+   "address": "140C4D180",
+   "name": "SV_FastRestart",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Implements the fastrestart command: resets restart flags, then reports server state to clients. | string 1414D3750; callee Com_SyncThreads"
+  },
+  {
+   "address": "140C4E600",
+   "name": "SV_ConnectBot",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a connect bot command line and direct-connects the bot, called from GScr_addmpbottoteam. | string 141511C38; caller GScr_addmpbottoteam"
+  },
+  {
+   "address": "140C4E860",
+   "name": "SV_ConnectTestClient",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a test-client connect request with a random bot name and direct-connects it, called from GScr_addtestclient. | string 141511BB0; caller GScr_addtestclient"
+  },
+  {
+   "address": "140C4FA20",
+   "name": "SV_ValidateConnectInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks protocol and checksum from connect info and sends an out-of-band reply on mismatch; called from SV_ClientMP_DirectConnect. | string 1414D3470; caller SV_ClientMP_DirectConnect"
+  },
+  {
+   "address": "140C50130",
+   "name": "SV_ShutdownClients",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loops over connected clients and drops them with the SV_Shutdown reason. | string 1415118B8; callee SV_BotIsBot"
+  },
+  {
+   "address": "140C505C0",
+   "name": "SV_SendChallengeResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Matches a challenge entry for the sender, then writes a challengeResponse message and sends it out-of-band. | string 1414D36B8; callee NET_OutOfBandData"
+  },
+  {
    "address": "140C508E0",
    "name": "NET_FormatConnectUserinfo",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats the userinfo connect string sent to the server into a buffer. | string 141511BB0"
+  },
+  {
+   "address": "140C50CC0",
+   "name": "SV_SendVoiceFail",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a voicefail out-of-band print to a client using its client slot. | string 1415118A8; callee NET_OutOfBandPrint"
+  },
+  {
+   "address": "140C51310",
+   "name": "SV_SendStartResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores a value on the client slot and sends a strt_resp out-of-band print. | string 1414D36F0; callee NET_OutOfBandPrint"
   },
   {
    "address": "140C515E0",
@@ -6588,6 +7508,30 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sends a disconnect reason to a client, either as an out-of-band print or a formatted message. | string 141511AF0; callee NET_OutOfBandPrint"
+  },
+  {
+   "address": "140C51F30",
+   "name": "SV_SendSteamAuthRequest",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes a steamauthReq message with an int64 payload and sends it out-of-band. | string 1414D3718; callee MSG_WriteInt64"
+  },
+  {
+   "address": "140C52EC0",
+   "name": "SV_SendConnectResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes a connectResponse message with a bitmask and sends it out-of-band. | string 1414D36D0; callee MSG_WriteString"
+  },
+  {
+   "address": "140C52F80",
+   "name": "SV_SendStatResponse",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes a statResponse message with a bitmask and sends it out-of-band. | string 1414D36E0; callee MSG_WriteString"
   },
   {
    "address": "140C531E0",
@@ -6614,12 +7558,84 @@
    "evidence": "Builds one message with the same fixed type byte and sends it to a single client. | callee MSG_Init; caller GScr_startpodium"
   },
   {
+   "address": "140C55310",
+   "name": "SV_RegisterServerDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the server dvars such as protocol, ds_parklist and sv_timeout. | string 141512218; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "140C56810",
+   "name": "SV_SendLoadingNewMap",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a loadingnewmap message to each connected client, then sleeps briefly; called from hook_dedicated_140C56050. | string 141512190; caller hook_dedicated_140C56050"
+  },
+  {
+   "address": "140C56BE0",
+   "name": "SV_AllocServerHunk",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the server hunk memory block under the g_serverHunkUser tag. | string 141512120"
+  },
+  {
+   "address": "140C57050",
+   "name": "SV_SetPlayerInfoConfigString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a per-client info string from XUID, name and party data and stores it as a config string. | string 1415137F0; callee SV_SetConfigString"
+  },
+  {
+   "address": "140C57430",
+   "name": "SV_UpdateMatchEndState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Pushes client scores to party data and sets the match end reason to roundsdone or hostquit. | string 1414D3698; callee G_MainMP_GetClientScore"
+  },
+  {
+   "address": "140C58860",
+   "name": "SV_HandleOutOfBandCmd",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Dispatches connectionless out-of-band commands such as getchallenge, connect and stats. | string 141513A00; callee MSG_ReadStringLine"
+  },
+  {
+   "address": "140C59000",
+   "name": "SV_UpdateHostMigration",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Per-frame host migration step that queues the backout command and refreshes dvar config strings. | string 1414D7270; callee Cbuf_AddText"
+  },
+  {
    "address": "140C5A600",
    "name": "SV_AbortHostMigration",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Aborts a host migration: picks a new host or sends migration-aborted disconnects and drops clients. | string 141513D98; callee SV_DropClient"
+  },
+  {
+   "address": "140C5AAD0",
+   "name": "SV_SendMigrateToPacket",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the %imigrateto out-of-band packet carrying party and lobby data for a client. | string 1414DA3E0; callee MSG_Init"
+  },
+  {
+   "address": "140C67F90",
+   "name": "SV_CheckServerRestartNeeded",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks snapshot counters for overflow and reports when a server restart is needed. | string 141514608; callee Com_Error"
   },
   {
    "address": "140C68550",
@@ -6646,6 +7662,30 @@
    "evidence": "disasm: hunk allocs sized from the globals set by 0x140C68A00"
   },
   {
+   "address": "140C6E0A0",
+   "name": "SV_SpawnServer",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Spawns a server map: syncs threads, exits the front end and logs SV_SpawnServer completed. | string 141515228; callee Com_SyncThreads"
+  },
+  {
+   "address": "140C6E600",
+   "name": "SV_InitServerState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the server hunk and client array, then sets the server running state and dvar. | string 141512120; callee Dvar_SetBool"
+  },
+  {
+   "address": "140C6E7B0",
+   "name": "SV_StartLevelSave",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the Start Level Save step when the sv_saveOnStartMap dvar is enabled. | string 14150F130"
+  },
+  {
    "address": "140C6EFD0",
    "name": "SaveGame_QueueRequest",
    "kind": "function",
@@ -6662,12 +7702,44 @@
    "evidence": "Walks pending commands and queues a disconnect and loadgame for the internal vid_restart entry. | string 141515620; callee Cbuf_AddText"
   },
   {
+   "address": "140C6F4F0",
+   "name": "Com_QueueVidRestart",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds an internal vid_restart entry to a queue of at most three pending commands. | string 141515620; callee I_strncpyz"
+  },
+  {
+   "address": "140C6FE40",
+   "name": "G_SendPreloadZones",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds the preloadzones list from up to eight zone names and sends it as a server command. | string 14145F250; caller GScr_preloadzones"
+  },
+  {
+   "address": "140C712C0",
+   "name": "G_ApplyTransientSet",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads or unloads transient zone sets and reports transient load or unload to clients. | string 141515AA8; caller GScr_switchtransientset"
+  },
+  {
    "address": "140C714B0",
    "name": "StartPoint_PruneTransients",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Clears the transient start-point flags whose entries are no longer in a valid state. | caller GScr_clearstartpointtransients"
+  },
+  {
+   "address": "140C75480",
+   "name": "SND_AllocSoundMemory",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns a sound memory offset for an allocation and raises an error when the buffer is exhausted. | string 1415160C0; callee Com_Error"
   },
   {
    "address": "140C755C0",
@@ -6678,12 +7750,36 @@
    "evidence": "Finds a sound allocation by address, frees it and clears its table entry. | string 141516088; callee Com_Error"
   },
   {
+   "address": "140C82990",
+   "name": "SND_InitStreamBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the sd_stream buffer and splits it into fixed-size stream slices. | string 141516348; caller hook_dedicated_140C75CA0"
+  },
+  {
    "address": "140C91EB0",
    "name": "SND_GetAliasWithOffset",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Returns the sound alias entry at the requested offset and errors if the alias is missing. | string 141517080; callee Com_Error"
+  },
+  {
+   "address": "140C9AB30",
+   "name": "SND_RestoreBufferState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stops sounds and restores the saved sound buffer size and state, warning when it exceeds 0x8000. | string 141517040; callee SND_StopSounds"
+  },
+  {
+   "address": "140C9F7D0",
+   "name": "SND_Play3DAlias",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Plays a 3D sound alias, computing its volume and listener position, and errors without an active listener. | string 1415165A0; callee Com_Error"
   },
   {
    "address": "140CA44C0",
@@ -6695,12 +7791,28 @@
    "review": "agree"
   },
   {
+   "address": "140CA4BF0",
+   "name": "SND_BuildAliasBankPath",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats the path of a sound alias bank file, choosing the .sabl or .sabs suffix. | string 141517270"
+  },
+  {
    "address": "140CA5530",
    "name": "Snd_FindSoundAliasEntry",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up a sound alias by name after the sound system init check and returns its entry, or 0 if absent. | caller GScr_soundexists"
+  },
+  {
+   "address": "140CB9C50",
+   "name": "SND_InitSoundThread",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Clears the sound state table and starts the sound thread, reporting failure to create it. | string 14151EB50"
   },
   {
    "address": "140CBA010",
