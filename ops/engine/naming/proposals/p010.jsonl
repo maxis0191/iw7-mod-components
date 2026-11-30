@@ -1,0 +1,2 @@
+{"address":"14525A248","name":"g_partyStateSmall","evidence":[{"func":"1409D5360"},{"func":"1409D5CA0"}],"reason":"Party state block of 0xcc44 bytes: allocated and zeroed in FUN_1409d5360, pointer cleared in FUN_1409d5ca0."}
+{"address":"14525A250","name":"g_partyStateLarge","evidence":[{"func":"1409D5360"},{"func":"1409D5CA0"}],"reason":"Second party state block of 0xf5b4 bytes: allocated and zeroed with its twin in FUN_1409d5360, cleared in FUN_1409d5ca0."}
