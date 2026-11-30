@@ -1,0 +1,26 @@
+{"address":"140413C90","verdict":"agree","note":"Walks both entities up the +0x2b0 parent chain to their roots and compares the roots."}
+{"address":"1404141D0","verdict":"agree","note":"Writes origin, zeroes motion fields, copies origin to +0x158 and optionally relinks the entity."}
+{"address":"140415440","verdict":"agree","note":"Builds the tag's world matrix from its index entry and writes origin and angles out."}
+{"address":"1404156C0","verdict":"agree","note":"Resolves the tag index by name, returns 0 if missing, else fills the pose by index and returns 1."}
+{"address":"1404166C0","verdict":"agree","note":"Applies per-axis scale and offset, rotates by the entity matrix and adds the origin to get world point."}
+{"address":"14041A280","verdict":"agree","note":"Loops over physics bodies in a pool, finds those inside the radius and applies a radial impulse to each."}
+{"address":"14041E680","verdict":"agree","note":"Resolves the vehicle slot, loads the definition once with the game-mode check and caches it in a table."}
+{"address":"1404247E0","verdict":"agree","note":"Maps yaw speed names (instant, faster, two more names, else default) to yaw speed values. Two names not decoded."}
+{"address":"140430360","verdict":"agree","note":"Reads script speed args, scales them by 17.6 and stores target, limit and half-limit values on the vehicle."}
+{"address":"1404304A0","verdict":"agree","note":"Writes origin and angles into the body state, re-syncs the body and its links."}
+{"address":"140431410","verdict":"agree","note":"Clears remote control on the vehicle when its type is the remote-control type."}
+{"address":"140434850","verdict":"agree","note":"Rate-limits by game time, allocates and initialises a vehicle instance from its definition."}
+{"address":"140435CA0","verdict":"unsure","note":"Returns the entity at the +0x5c reference if valid and in use. No moving-platform logic shown here.","better":"Ent_GetRefEntityIfValid"}
+{"address":"140439290","verdict":"agree","note":"Takes a pooled nav link record, sets endpoints and id, assigns an index if none is given, links it."}
+{"address":"140439450","verdict":"agree","note":"Scans the navlink pool for the given id, releases each matching record and clears its slot."}
+{"address":"14043C6E0","verdict":"agree","note":"Collects obstacles whose id matches into a list, marks them and releases each one."}
+{"address":"14043C860","verdict":"agree","note":"Maps script avoidance bits to nav flag bits; bits 0x8 and 0x10 added only when the feature is on."}
+{"address":"14043D990","verdict":"agree","note":"Projects the point onto the navmesh when ready and writes the result, else copies input and returns 0."}
+{"address":"14043DCB0","verdict":"agree","note":"Runs a navmesh containment query for the 3D point and returns the boolean result."}
+{"address":"14043DDA0","verdict":"agree","note":"Traces a 3D segment on the navmesh; returns 1 if unblocked or the hit lies at the end."}
+{"address":"14043E0E0","verdict":"agree","note":"Sets start and goal points, runs the navmesh path query and returns the result pointer."}
+{"address":"14043E380","verdict":"agree","note":"Fills an output array with random navmesh points inside a radius, checked by traces, returns the count."}
+{"address":"14043EB20","verdict":"agree","note":"Runs a navmesh query at the point; returns true when the closest distance is under a fixed 0.003."}
+{"address":"14043F0D0","verdict":"agree","note":"Greedy path pruning: keeps a corner only when the farther visible point is blocked."}
+{"address":"14043F8B0","verdict":"agree","note":"Traces a 3D segment on the navmesh and writes the hit result when an output pointer is given."}
+{"address":"14043FB10","verdict":"agree","note":"Traces a 3D segment with a filter, writes hit info when a pointer is given and returns the hit flag."}

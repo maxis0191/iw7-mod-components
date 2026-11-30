@@ -1,0 +1,4 @@
+{"address":"147702008","name":"sys_tscMsPerTick","evidence":[{"func":"140CFE400"},{"func":"140D58110"}],"reason":"Milliseconds per rdtsc tick, calibrated by a spin loop; Sys_Milliseconds and Com_LogLoadTime scale tick counts by it."}
+{"address":"1477A0188","name":"voice_initialized","evidence":[{"func":"140D59E80"},{"func":"140D59290"}],"reason":"Voice subsystem flag: set 0 at init and shutdown, gates the voice interface release in voice_shutdown."}
+{"address":"147BC4589","name":"steam_lobbyRequestPending","evidence":[{"func":"140DA6650"},{"func":"140DA7480"}],"reason":"Steam lobby request in flight: set before the matchmaking call, cleared in the lobby create result callback."}
+{"address":"14811C6D0","name":"steam_friendCount","evidence":[{"func":"140D2FCA0"},{"func":"140D2F3C0"}],"reason":"Count of entries in the Steam friend id array at 14811C6D8; bounds the loops that look up friends."}

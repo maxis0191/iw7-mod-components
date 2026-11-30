@@ -1,0 +1,7 @@
+{"address":"146B398A4","name":"sv_entityRingHead","evidence":[{"func":"140C65BD0"},{"func":"140C68E70"}],"reason":"Monotonic write index of the server entity-state ring; checked against the 0xFFFFFFFD limit and reset to 0 at init."}
+{"address":"146B398C4","name":"sv_recordRingHead","evidence":[{"func":"140C626D0"},{"func":"140C65B00"}],"reason":"Monotonic write index of the server 16-byte per-frame record ring, reset to 0 at snapshot init."}
+{"address":"147531E78","name":"bbprint_writePtr","evidence":[{"func":"140CD7B90"},{"func":"140CD5B10"}],"reason":"Write cursor into the black-box print buffer; advanced by every record write and reset to the buffer start."}
+{"address":"147531E80","name":"bbprint_bufStart","evidence":[{"func":"140CD7B90"},{"func":"140CD5B10"}],"reason":"Start pointer of the black-box print buffer, set on each record and used as the limit base."}
+{"address":"147603260","name":"dvar_readerCount","evidence":[{"func":"140CE9080"},{"func":"140CE9FC0"}],"reason":"Count of dvar lookups in flight; incremented and decremented around hash-table access, and the reset path waits for zero."}
+{"address":"147603264","name":"dvar_writeGate","evidence":[{"func":"140CE9080"},{"func":"140CE9FC0"}],"reason":"Flag set while the dvar table is walked for a reset; readers spin on Sleep(0) while it is non-zero."}
+{"address":"14665A178","name":"scr_codeBase","evidence":[{"func":"140BFD780"},{"func":"140C0A480"}],"reason":"Base address subtracted from script code pointers to form function handles, in Scr_GetFunctionHandle and the stack-frame push."}

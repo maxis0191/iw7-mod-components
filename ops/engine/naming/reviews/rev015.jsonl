@@ -1,0 +1,7 @@
+{"address":"140BB4180","verdict":"disagree","note":"General N-bit writer (count is a parameter); 32 is a fast path that ignores the bit offset, so 'Bits32' is too specific.","better":"MSG_WriteBits"}
+{"address":"140C090E0","verdict":"agree","note":"Resolves the name to an id, calls FindVariable, returns the stored value or -1 when absent."}
+{"address":"140C54250","verdict":"unsure","note":"Takes two spin flags (not released here), calls vtable slot 0 on clients with state>3; the send meaning is not shown."}
+{"address":"140C58AB0","verdict":"agree","note":"Scans connected clients, matches base address via NET_CompareBaseAdr, refreshes stored port on match, else returns 0."}
+{"address":"140CE5620","verdict":"agree","note":"Normalizes a 2D vector in place with a zero-length guard and returns the previous length."}
+{"address":"140CFB160","verdict":"agree","note":"Bounded byte-wise string compare returning -1, 0 or 1 with strncmp semantics."}
+{"address":"140D581E0","verdict":"unsure","note":"Returns 31 bits from rdtsc times a constant; no state or seed shown, so 'Random' is not settled."}

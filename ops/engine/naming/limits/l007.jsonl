@@ -1,0 +1,14 @@
+{"string_addr":"1415D2FD0","what":"registers in one Lua function","value":199}
+{"string_addr":"1415D2FD0","what":"registers in one Lua function","value":199}
+{"string_addr":"1415D2FD0","what":"registers in one Lua function","value":199}
+{"string_addr":"1415D2C50","what":"variables in one assignment list","value":128}
+{"string_addr":"1415D2CD0","what":"nested syntax levels in one chunk","value":127}
+{"string_addr":"1415D2CD0","what":"nested syntax levels in one chunk","value":127}
+{"string_addr":"1415D2A28","what":"lines in one source chunk","value":2147483646}
+{"string_addr":"1415D53A0","what":"log2 of a table hash part size","value":24}
+{"string_addr":"1415D2A28","what":"lines in one source chunk","value":2147483646}
+{"string_addr":"1415D2FD0","what":"registers in one Lua function","value":199}
+{"string_addr":"1415D4E70","what":"structure definitions in one load","value":1023}
+{"string_addr":"1415D2850","what":"nested C function calls","value":128}
+{"string_addr":"1415D2850","what":"nested C function calls","value":128}
+{"string_addr":"141610DC8","what":"bytes in one network header buffer","value":102400}

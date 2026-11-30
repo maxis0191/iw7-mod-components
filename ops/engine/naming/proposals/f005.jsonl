@@ -1,0 +1,2 @@
+{"struct":"gentity_s","offset":"0x14C","name":"currentOrigin","type":"vec3_t","evidence":[{"func":"140C22870","disp":"0x14C"},{"func":"140C44B70","disp":"0x14C"}],"reason":"World position used in distance tests against a query point and other entities (x 0x14C, y 0x150, z 0x154)."}
+{"struct":"gentity_s","offset":"0x4","name":"eType","type":"unsigned int","evidence":[{"func":"140C22870","disp":"0x4"}],"reason":"AI target scan rejects entities whose value is 5 and tests for 0x12 to choose a kind."}

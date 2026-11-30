@@ -1,0 +1,4 @@
+{"address":"145C6F00C","name":"g_nodeCount","evidence":[{"func":"140AF0AA0"},{"func":"140AEA040"}],"reason":"Node count: loops over node array at DAT_145c72220 with stride 0xb0 up to this count; cleared to 0 by the node reset."}
+{"address":"148F73090","name":"r_renderCmdBufSize","evidence":[{"func":"140E26D80"},{"func":"140E24080"}],"reason":"Set to 0x22800 at renderer init, then used as the capacity limit when appending to the render command buffer."}
+{"address":"148F730A0","name":"r_renderCmdBuf","evidence":[{"func":"140E24080"},{"func":"140E24150"}],"reason":"Pointer to the render command buffer header (used offset and data pointer) read by the append path."}
+{"address":"144BDF688","name":"phys_sceneTable","evidence":[{"func":"14055EA30"},{"func":"14055EB00"}],"reason":"Pointer to a table of 0x50-byte physics records (count at +8) read by the physics body and ground-velocity lookups."}

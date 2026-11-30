@@ -1,0 +1,4 @@
+{"address":"1453E2C28","name":"g_savedStreamPos","evidence":[{"func":"140A197F0"},{"func":"140A199C0"}],"reason":"Saves g_streamPos, runs a nested stream write, then restores it; both users do the same save and restore."}
+{"address":"1453E3FF8","name":"g_savedStreamPosAlt","evidence":[{"func":"1409EC460"},{"func":"1409ED900"}],"reason":"Saves g_streamPos before a nested stream block and restores it after; same save and restore in both users."}
+{"address":"146005398","name":"com_timescaleDvar","evidence":[{"func":"140BAE423"},{"func":"14049F4E0"},{"func":"140B8EBA0"}],"reason":"Holds the dvar handle registered as com_timescale; the timescale script getter and slow-motion scale read it."}
+{"address":"145D5C160","name":"scr_str_emblem","evidence":[{"func":"140B780E0"},{"func":"1400B1350"}],"reason":"Cached script string handle for the emblem name, set once by Scr_AllocGlobalString; helmet and paintjob DDL loaders read it."}

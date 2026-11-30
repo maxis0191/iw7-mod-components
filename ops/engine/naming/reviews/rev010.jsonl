@@ -1,0 +1,24 @@
+{"address":"140C0B320","verdict":"agree","note":"Reads a script param, lowercases it, interns the result and releases the old string.","better":""}
+{"address":"140C0B710","verdict":"agree","note":"Checks the param is an entity type, then returns its entity id ref; else script error.","better":""}
+{"address":"140C0BED0","verdict":"agree","note":"Bounds-checks the variable index and returns its 16-byte entry address, else script error.","better":""}
+{"address":"140C12720","verdict":"agree","note":"Stores map center and bounds into the map struct and sets config string 0xd86.","better":""}
+{"address":"140C132E0","verdict":"agree","note":"Stops sounds and queues a 'map %s' command via Cbuf_AddText, with pending-state checks.","better":""}
+{"address":"140C45230","verdict":"agree","note":"Fills an array of entity ids from a script array, erroring on invalid or out-of-range ids.","better":""}
+{"address":"140C54300","verdict":"agree","note":"Builds one 0x59 script message and sends it to every client in an active state.","better":""}
+{"address":"140C54790","verdict":"agree","note":"Builds the same 0x59 script message and sends it to one client via its vtable.","better":""}
+{"address":"140C6EFD0","verdict":"agree","note":"Queues a save request in a 3-slot table; returns error codes when busy or full.","better":""}
+{"address":"140C714B0","verdict":"unsure","note":"Clears transient flags by a status lookup whose table is unnamed; start-point subsystem not shown.","better":""}
+{"address":"140CA5530","verdict":"agree","note":"Checks the sound init magic, looks up an alias by name and returns its entry or 0.","better":""}
+{"address":"140CDA970","verdict":"agree","note":"Finds the nearest spline segment to a point and returns its index and clamped fraction.","better":""}
+{"address":"140CDAF70","verdict":"agree","note":"Evaluates a spline segment at a fraction and writes the position vector.","better":""}
+{"address":"140CDB3E0","verdict":"agree","note":"Reads the position vector of one spline node at offset 0x20 and writes it out.","better":""}
+{"address":"140CDB570","verdict":"agree","note":"Returns the first nonzero id field among a spline's nodes, else 0.","better":""}
+{"address":"140CDE4C0","verdict":"agree","note":"Wraps degrees into [0,360) using a multiply, truncate and subtract sequence.","better":""}
+{"address":"140CEAB00","verdict":"agree","note":"Finds a dvar by checksum and returns its string value, or the default when missing.","better":""}
+{"address":"140CEAD80","verdict":"agree","note":"Reads name and value pairs and applies them to dvars, creating missing external ones.","better":""}
+{"address":"140CFAEA0","verdict":"agree","note":"Compares two C strings; returns 0 when equal, else 1 or -1.","better":""}
+{"address":"140CFE2C0","verdict":"agree","note":"Searches a static surface table by name and returns a 6-bit index, or -1.","better":""}
+{"address":"140D34180","verdict":"agree","note":"Formats a 4 KB message and raises a fatal error through a no-return call.","better":""}
+{"address":"140EF36B0","verdict":"agree","note":"Resets an avoidance state block to defaults with NaN sentinels and random-scaled radii.","better":""}
+{"address":"1412C9A04","verdict":"agree","note":"Single-precision asin with NaN and domain error paths, using the asinf error call.","better":""}
+{"address":"1412C9C3C","verdict":"agree","note":"Single-precision fmod with NaN and domain error handling, using the fmodf error call.","better":""}

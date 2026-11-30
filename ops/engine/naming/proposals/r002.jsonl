@@ -1,0 +1,5 @@
+{"address":"140AF5BF0","name":"Zone_TransformPoint","evidence":[{"kind":"caller","name":"GScr_getzoneorigin"}],"reason":"Transforms a point in place by the zone's stored 3x4 matrix, found from the zone index in the object."}
+{"address":"140066260","name":"Player_GetStanceBlock","evidence":[{"kind":"caller","name":"PlayerCmd_setstance"}],"reason":"Returns the per-client block for a stance index: 0 stand, 1 crouch, 2 and 3 prone."}
+{"address":"1404008B0","name":"Light_UnpackCompressedDef","evidence":[{"kind":"caller","name":"PlayerCmd_setlightcolor"}],"reason":"Decodes a packed light record: three compressed vectors, two byte colours and three uints into floats."}
+{"address":"140550EC0","name":"Vis_ApplyToEntityList","evidence":[{"kind":"caller","name":"PlayerCmd_visiblesolid"}],"reason":"Walks an entity list of a set and applies the per-entity visibility or solidity call to each element."}
+{"address":"1405B1440","name":"DDL_GetStateByIndex","evidence":[{"kind":"caller","name":"LUI_CoD_LuaCall_GetRootDDLState"}],"reason":"Copies a 32-byte DDL state for an index, from a cache when it is enabled, otherwise by a fresh lookup."}

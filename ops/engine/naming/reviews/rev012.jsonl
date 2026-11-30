@@ -1,0 +1,5 @@
+{"address":"140CFE2C0","verdict":"agree","note":"Loops a 3-pointer-stride table, returns a 6-bit field (>>0x13 & 0x3f) on match, else -1. Matches the name."}
+{"address":"140D34180","verdict":"agree","note":"Formats into a 4 KB stack buffer, runs error handling, then a no-return call. Matches a formatted fatal error."}
+{"address":"140EF36B0","verdict":"agree","note":"Writes NaN sentinels, zeros, flags and random-scaled radii into a block. Matches an init for the avoid state."}
+{"address":"1412C9A04","verdict":"agree","note":"Single-precision asin: polynomial and sqrt paths, NaN handling, asinf domain error. Matches Math_Asinf."}
+{"address":"1412C9C3C","verdict":"agree","note":"Double-based fmod loop with sign handling, NaN and domain error path naming fmodf. Matches Math_Fmodf."}

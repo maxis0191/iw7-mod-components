@@ -1,0 +1,3 @@
+{"address":"143C98680","name":"g_entityHighWater","evidence":[{"func":"140417120"},{"func":"1400A9280"}],"reason":"G_AllocEntity bumps it as the next free entity slot (cap 0x7fe); readers loop over entities up to it"}
+{"address":"146B183D0","name":"scr_stackTop","evidence":[{"func":"140C0A1D0"},{"func":"140C0CDB0"}],"reason":"Script VM value stack pointer: Scr_PushValue pushes at it, VM_Execute pops back down; same meaning in all uses"}
+{"address":"1460053B0","name":"cl_pausedDvar","evidence":[{"func":"140BC3CB0"},{"func":"140294BD0"}],"reason":"Dvar handle returned by Dvar_RegisterInt(\"cl_paused\") in CL_RegisterPauseFpsDvars; readers use it as a dvar pointer"}

@@ -1,0 +1,4 @@
+{"address":"146007224","name":"dobj_poolSize","evidence":[{"func":"140BB1380"},{"func":"140BB1860"}],"reason":"Set to the pool size by the DObj pool init, zeroed on shutdown, read by DObj_Alloc to bound slot allocation."}
+{"address":"146B39890","name":"sv_agentStateRingBytes","evidence":[{"func":"140C68A00"},{"func":"140C68B00"}],"reason":"frames*clients*24, sized in SV_InitSnapshotBufferSizes and read by SV_AllocSnapshotBuffers to allocate the agent-state ring."}
+{"address":"146B398B0","name":"sv_frameRecordCount","evidence":[{"func":"140C68A00"},{"func":"140C68B00"}],"reason":"frames*clients*255 records of 16 bytes, set in SV_InitSnapshotBufferSizes and read by SV_AllocSnapshotBuffers for the per-frame ring."}
+{"address":"146B398E8","name":"sv_frameClientCount","evidence":[{"func":"140C68A00"},{"func":"140C67F90"}],"reason":"frames*clients product from the init params; read by SV_CheckServerRestartNeeded and written in SV_InitSnapshotBufferSizes."}

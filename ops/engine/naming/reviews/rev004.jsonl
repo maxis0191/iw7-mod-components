@@ -1,0 +1,26 @@
+{"address": "14002E100", "verdict": "agree", "note": "Wraps __stdio_common_vsprintf and maps a negative result to -1, as named."}
+{"address": "14003B3D0", "verdict": "agree", "note": "Sets the slot current through the energy setter only when the value changes."}
+{"address": "14003B4A0", "verdict": "agree", "note": "Converts and stores the slot max, then reapplies the current value via Energy_SetCurrent."}
+{"address": "14003B560", "verdict": "agree", "note": "Stores a converted value at slot+0x3a4, the restore-rate field beside max."}
+{"address": "14003B5A0", "verdict": "agree", "note": "Stores a converted value at slot+0x3a8, the use-rate field."}
+{"address": "140040360", "verdict": "agree", "note": "Compares the name against seven entries (default..mapflyover), not six; returns 1-based index or 0."}
+{"address": "140041760", "verdict": "agree", "note": "Returns 1 when a slot is non-zero under the filter; fading slots also count as active."}
+{"address": "140042280", "verdict": "agree", "note": "Moves playing slots to fade-out (state 2) or resets them at once when no fade time is given."}
+{"address": "1400552A0", "verdict": "unsure", "note": "Sets a timed state (type 5) and flags on the object; death meaning comes only from the caller name.", "better": "SpaceJump_BeginTimedState"}
+{"address": "140065D40", "verdict": "agree", "note": "Stores the handle returned for a suit name into a per-index table, or zero for an empty name."}
+{"address": "14006A470", "verdict": "agree", "note": "Returns the length and writes the unit vector, with a guard against zero length."}
+{"address": "14006EDF0", "verdict": "agree", "note": "Maps angles through the world-up matrix in place when the reference is enabled."}
+{"address": "14006EFD0", "verdict": "agree", "note": "Rotates a vector by the stored 3x3 world-up matrix when the reference is enabled."}
+{"address": "140070C50", "verdict": "agree", "note": "Builds and stores the world-up reference from player angles; the view refresh is in callees."}
+{"address": "1400941F0", "verdict": "agree", "note": "Packs posture, state bits and a speed-squared test against 225 into one byte."}
+{"address": "1400A6FE0", "verdict": "agree", "note": "Looks up an archetype alias by two keys in an ordered tree and returns the entry."}
+{"address": "1400A7080", "verdict": "agree", "note": "Finds the archetype alias list and picks one entry, weighted by a random roll when asked."}
+{"address": "1400A9BB0", "verdict": "unsure", "note": "Validates, swaps an agent state block into the player around a virtual call, then writes back."}
+{"address": "1400A9F30", "verdict": "unsure", "note": "Copies a stored block into the player around a virtual call and writes back; restore is not settled."}
+{"address": "14010CDB0", "verdict": "agree", "note": "Wildcard match of text against a pattern table with * and backslash escapes."}
+{"address": "140117AB0", "verdict": "unsure", "note": "Builds a constraint with bodies, type and rounded limits; 'ragdoll' comes only from the builtin name.", "better": "Phys_CreateConstraint"}
+{"address": "14011D060", "verdict": "agree", "note": "Returns whether a client slot holds a cinematic camera, gated by a feature check."}
+{"address": "140145510", "verdict": "agree", "note": "Adds the stored view offset to an entity origin and writes the result out."}
+{"address": "14027A050", "verdict": "agree", "note": "Stores the third-person result in the client state and clears view fields when it is zero."}
+{"address": "1403DAE90", "verdict": "unsure", "note": "Red-black tree insert keyed by int with free-list nodes; the 'BT' subsystem prefix is not shown in code."}
+{"address": "1403DB210", "verdict": "unsure", "note": "Red-black tree erase by int key with release to free list; the 'BT' subsystem prefix is not shown."}

@@ -1,0 +1,11 @@
+{"address":"140E30360","name":"R_AddXModelSurfaces","evidence":[{"kind":"string","addr":"141564710"},{"kind":"callee","name":"hook_renderer_140E4B0B0"}],"reason":"Builds the xmodel surface list for the renderer, profiled under its own tag string."}
+{"address":"140E45ED0","name":"R_ErrorInvalidCodeTexture","evidence":[{"kind":"string","addr":"141564F20"},{"kind":"callee","name":"Com_Error"}],"reason":"Raises a fatal error when a code texture index is not valid."}
+{"address":"140E7C0C0","name":"LUI_LoadMatchRulesDefaultFromFF","evidence":[{"kind":"string","addr":"14156DD00"},{"kind":"caller","name":"LUI_CoD_LuaCall_LoadMatchRulesDataDefault"}],"reason":"Loads the default match rules from the fast file for the LUI Lua call."}
+{"address":"140E7DAF0","name":"DDL_ComputeRecipesCrc","evidence":[{"kind":"string","addr":"1414420B0"}],"reason":"Loads mp/recipes.ddl and stores its table-driven CRC32 in the output buffer."}
+{"address":"141083EF0","name":"Phys_WorldPostCollide","evidence":[{"kind":"string","addr":"14158BF60"}],"reason":"Runs the post-collide phase of the physics world, dispatching its commands under a timing tag."}
+{"address":"141084130","name":"Phys_WorldPreSolve","evidence":[{"kind":"string","addr":"14158BFB0"}],"reason":"Runs the pre-solve phase of the physics world under its timing tag."}
+{"address":"141084490","name":"Phys_WorldPostSolve","evidence":[{"kind":"string","addr":"14158C018"}],"reason":"Runs the post-solve phase and clears scheduled body changes and contact caches."}
+{"address":"1410A0D90","name":"Phys_WorldCastShape","evidence":[{"kind":"string","addr":"141599AD0"}],"reason":"Wraps a physics world shape cast in its timing tag and forwards it to the world vtable."}
+{"address":"141126AE0","name":"Phys_FlushMessages","evidence":[{"kind":"string","addr":"1415B35B8"}],"reason":"Flushes the physics message queue under its timing tag."}
+{"address":"1411D9960","name":"Hks_ChunkId","evidence":[{"kind":"string","addr":"1415D3698"},{"kind":"callee","name":"strncpy_s"}],"reason":"Formats a Lua chunk name, producing the [string \"...\"] form for source text."}
+{"address":"1411DA980","name":"Hks_CheckStack","evidence":[{"kind":"string","addr":"1415D2FD0"}],"reason":"Raises the too-many-registers error when a Lua function exceeds the register limit."}

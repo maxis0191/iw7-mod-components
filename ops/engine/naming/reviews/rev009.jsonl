@@ -1,0 +1,26 @@
+{"address":"140B0FF30","verdict":"unsure","note":"Calls a spawn callback and stamps state 5 and time on the result; no drop logic visible in the body","better":"Entity_SpawnViaCallback"}
+{"address":"140B12390","verdict":"agree","note":"Adds a damage-scaled velocity impulse with a 50-200 timer, skipped when immunity flags are set"}
+{"address":"140B15730","verdict":"agree","note":"Scans the glass table for the entity id and returns the record and the index"}
+{"address":"140B18FA0","verdict":"unsure","note":"Large weapon-def and ammo-slot function; the ammo-add step is not visible in the decompile, only partial flow"}
+{"address":"140B194B0","verdict":"agree","note":"Stops the physics instance and sets state 5 at gameTime when the link id is -1"}
+{"address":"140B26C40","verdict":"unsure","note":"Returns whether a lookup result equals 6; name says valid, code shows a type-code comparison","better":"Missile_TargetTypeIs6"}
+{"address":"140B4F430","verdict":"disagree","note":"No cone math in the body; it is one vtable trace call between two entity args","better":"G_TraceBetweenEntities"}
+{"address":"140B4F500","verdict":"agree","note":"Reads scale, int duration and a float from script args, validates them and spawns an earthquake object"}
+{"address":"140B4FF10","verdict":"agree","note":"Sets player link mode 1 or 2 and the link flags and angle-limit bytes from script args"}
+{"address":"140B50730","verdict":"agree","note":"Reads origin, radius (clamped to 512), min and max damage and applies radius damage from script args"}
+{"address":"140B51150","verdict":"agree","note":"Checks the entity is a missile with the link flag set, then stores the flight mode value"}
+{"address":"140B511D0","verdict":"agree","note":"Walks a script array of entities and sets one bit per client number in a mask"}
+{"address":"140B513A0","verdict":"agree","note":"Clears the player link state and flags and resets the linked-state byte"}
+{"address":"140B51460","verdict":"agree","note":"Links the player to an entity after checking arg types and link state, with optional tag and angle args"}
+{"address":"140B52590","verdict":"agree","note":"Sets solid flags, then pushes the vehicle out of an overlapping entity along the view direction"}
+{"address":"140B5C2C0","verdict":"agree","note":"Starts ragdoll state when the ragdoll flag is enabled and no ragdoll is already running"}
+{"address":"140B5DF20","verdict":"agree","note":"Clears one bit in the entity flag array, the inverse of the set-bit helper"}
+{"address":"140B5DFB0","verdict":"agree","note":"Sets one bit in the entity flag array and calls a follow-up helper that must succeed"}
+{"address":"140B60F90","verdict":"agree","note":"Rotates the entity by a delta angle over a duration, adding to current angles, directly or via its link"}
+{"address":"140B61210","verdict":"agree","note":"Rotates the entity to absolute angles, wrapping the shortest delta over 360 degrees"}
+{"address":"140B6B3F0","verdict":"agree","note":"Builds a shot direction from angles with random spread and fires the bullet from an origin"}
+{"address":"140B6D0A0","verdict":"agree","note":"Recomputes the linked entity origin and angles from the player link matrix"}
+{"address":"140B7D450","verdict":"agree","note":"Registers a notify for a command key binding in a table and manages its reference count"}
+{"address":"140B8EBA0","verdict":"agree","note":"Returns the product of two slow-motion scale values when the feature is supported, else a default"}
+{"address":"140C0A240","verdict":"agree","note":"Pops the value stack and pushes a new array variable"}
+{"address":"140C0A290","verdict":"agree","note":"Pops the value stack and pushes a new variable holding the given value"}

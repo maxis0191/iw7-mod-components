@@ -1,0 +1,26 @@
+{"address":"1404402B0","verdict":"agree","note":"Allocates an avoidance record, releases any same-id record first, fills origin/angles/flags and links it in."}
+{"address":"140440560","verdict":"unsure","note":"Finds an entry by id in table DAT_144e6ecc8, frees and unlinks it; the bad-place subsystem comes only from the caller name."}
+{"address":"1404414A0","verdict":"agree","note":"Reads script bounds and flags, finds or creates a nav volume, creates an obstacle and pushes its id."}
+{"address":"1404416C0","verdict":"agree","note":"Takes bounds from the script entity, creates an obstacle from them and pushes its id to script."}
+{"address":"140443DC0","verdict":"agree","note":"Scans the 0x268-stride table for the active entry nearest the point, within a range, and returns it."}
+{"address":"140447630","verdict":"agree","note":"Feature-gated; stores two ids for the client slot and sends a type-2 network message."}
+{"address":"140447790","verdict":"agree","note":"Feature-gated; reads two 16-bit customization values from the player and sends them as type 7."}
+{"address":"1404479A0","verdict":"unsure","note":"Sends the player int at +0xec as a type-6 message; what player view means is not shown by the code."}
+{"address":"140448960","verdict":"unsure","note":"Matches a 15-entry weapon table by key and returns two summed ints; the ammo-stock meaning is not shown."}
+{"address":"140449AB0","verdict":"agree","note":"Checks script-model type and state, stores the anim id and game time, or raises a script error."}
+{"address":"140449B40","verdict":"agree","note":"Starts a script-model motion, a flag picks a named delta anim or the plain anim, then sets times and offsets."}
+{"address":"14044D5E0","verdict":"agree","note":"Returns 1 when the name starts with alt_ and is longer than four characters, else 0."}
+{"address":"14044D9F0","verdict":"agree","note":"Recursive quicksort partition with a depth limit, heapsort fallback and final insertion sort."}
+{"address":"14044EAD0","verdict":"unsure","note":"Clears a 128-byte table and copies ids whose weapon-def flag at +0xb74 is set; the for-world meaning is from the caller."}
+{"address":"140454E40","verdict":"agree","note":"Scans the 71-entry known-enemy list for a recently seen enemy inside a radius or passing a trace; returns first match."}
+{"address":"14046E3B0","verdict":"agree","note":"Converts three script angles and stores them into the player view-angle fields at +0x158..+0x160."}
+{"address":"140474230","verdict":"agree","note":"Returns whether a move between two points is allowed, using traces, and may adjust the endpoints."}
+{"address":"1404748A0","verdict":"agree","note":"Clamps yaw and pitch to per-player limits, or zeroes out-of-range angles when the flag is set."}
+{"address":"140475060","verdict":"agree","note":"Reads a target vector and step count, stores the per-step delta and starts the move state."}
+{"address":"140475DC0","verdict":"agree","note":"Checks distance and traces for an entity, teleports it to the target and returns 1 or 0."}
+{"address":"140495550","verdict":"agree","note":"Reads scripted-animation args (anim, blend, weight, rate) and starts the scripted animation on the entity."}
+{"address":"1404A0E10","verdict":"unsure","note":"Trace-checks a spawn position and spawns a generic projectile of type param_6; magic grenade comes only from the caller."}
+{"address":"140510A70","verdict":"agree","note":"Rounds size up to a 128-byte multiple, allocates from one of two pools by flag and stores pointer and size."}
+{"address":"140510AD0","verdict":"agree","note":"Frees the block into the same pool choice and clears the stored size."}
+{"address":"14054E4B0","verdict":"unsure","note":"Scales centre and two floats by 1/32 and calls FUN_140574550; the character-shape meaning is not shown here."}
+{"address":"14054E540","verdict":"agree","note":"Scales centre and a single radius by 1/32 and calls a shape query; a single radius reads as a sphere cast."}

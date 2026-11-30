@@ -1,0 +1,6 @@
+{"address":"140439290","name":"Nav_CreateLink","evidence":[{"kind":"caller","name":"GScr_createnavlink"}],"reason":"Allocates a pooled navigation link record, fills its endpoints and id, and links it into the world."}
+{"address":"140439450","name":"Nav_DestroyLink","evidence":[{"kind":"caller","name":"GScr_destroynavlink"}],"reason":"Searches the navlink pool for the given id, releases the matching record and clears its slot."}
+{"address":"140435CA0","name":"Ent_GetMovingPlatformParent","evidence":[{"kind":"caller","name":"PlayerCmd_getmovingplatformparent"}],"reason":"Returns the entity stored as parent reference when that reference is still valid, else null."}
+{"address":"140434850","name":"Vehicle_DoSpawn","evidence":[{"kind":"caller","name":"PlayerCmd_vehicle_dospawn"}],"reason":"Throttles by game time, then allocates and initialises a vehicle instance from its definition."}
+{"address":"1404247E0","name":"Player_SetYawSpeedPreset","evidence":[{"kind":"caller","name":"PlayerCmd_setyawspeedbyname"}],"reason":"Maps the speed names instant, faster and a default to preset yaw speed values."}
+{"address":"140431410","name":"Vehicle_StopRemoteControl","evidence":[{"kind":"caller","name":"PlayerCmd_remotecontrolvehicleoff"}],"reason":"Ends remote control of a vehicle when the player's current vehicle is of the remote-control type."}

@@ -1,0 +1,1 @@
+{"struct":"gentity_s","offset":"0x14C","name":"currentOrigin","type":"vec3_t","evidence":[{"func":"140AF8640","disp":"0x14C"},{"func":"140AEAB60","disp":"0x14C"}],"reason":"Squared distance between player target and entity uses these three floats at 0x14C-0x154; a second position beside origin 0x20."}

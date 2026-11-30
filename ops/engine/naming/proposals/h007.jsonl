@@ -1,0 +1,4 @@
+{"address":"140476190","name":"Scr_GetGEntity","evidence":[{"kind":"callee","name":"Scr_ErrorInternal"},{"kind":"caller","name":"PlayerCmd__meth_8547"}],"reason":"Returns the game entity for a script entity object, raising a script error when the slot is not valid."}
+{"address":"14046E4C0","name":"Player_StoreViewAnglesAndVectors","evidence":[{"kind":"callee","name":"AngleVectors"}],"reason":"Stores pitch and yaw as short angles on the player state and derives its forward, right and up vectors."}
+{"address":"140434C90","name":"Menu_LoadSaveEntries","evidence":[{"kind":"string","addr":"141475100"},{"kind":"callee","name":"Com_Error"}],"reason":"Reads the menu save entries from a stream and raises an error when the save data is corrupted."}
+{"address":"1404764B0","name":"Nav_MoveCrossesEdge","evidence":[{"kind":"caller","name":"PlayerCmd_maymovetopoint"}],"reason":"Tests whether a move, extended by 30 units, crosses any boundary edge of the navigation data."}

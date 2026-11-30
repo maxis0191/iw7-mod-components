@@ -1,0 +1,1 @@
+{"struct":"gentity_s","offset":"0x158","name":"currentAngles","type":"vec3_t","evidence":[{"func":"140AD92B0","disp":"0x158"},{"func":"140AE2B60","disp":"0x158"}],"reason":"Vec3 at 0x158 copied with origin into a snapshot (140AD92B0) and turned into axes to transform a point (140AE2B60): angles."}

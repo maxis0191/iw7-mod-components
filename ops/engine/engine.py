@@ -95,7 +95,7 @@ class Engine:
         self.db = None
         if os.path.exists(a.db):
             self.db = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
-        self.kn = load_knowledge()
+        self.kn = with_dvar_handles(load_knowledge())
         self._funcs = None
         self._image = None
 
@@ -189,13 +189,35 @@ def load_knowledge():
     return {"data": data, "by_addr": by, "entries": entries}
 
 
+def with_dvar_handles(kn):
+    """Name each console-variable handle global `dvar_<name>` from the dvar atlas (derived, not stored in the knowledge file)."""
+    path = os.path.join(LAB, "engine", "atlas", "dvars.json")
+    if not os.path.exists(path):
+        return kn
+    used = {e["name"] for e in kn["data"].get("names", [])}
+    for r in json.load(open(path, encoding="utf-8")).get("records", []):
+        ptr = r.get("pointer")
+        if not ptr:
+            continue
+        a = int(ptr, 16)
+        nm = "dvar_" + re.sub(r"[^A-Za-z0-9_]", "_", r["name"])
+        if a in kn["by_addr"] or nm in used:
+            continue
+        used.add(nm)
+        e = {"address": f"{a:X}", "name": nm, "kind": "data", "by": "dvar-atlas", "derived": True}
+        kn["by_addr"][a] = e
+        kn["data"].setdefault("names", []).append(e)
+    return kn
+
+
 def save_knowledge(data):
     os.makedirs(os.path.dirname(KNOWLEDGE), exist_ok=True)
+    data["names"] = [e for e in data["names"] if not e.get("derived")]
     data["names"].sort(key=lambda e: int(e["address"], 16))
     data["notes"].sort(key=lambda e: (int(e["address"], 16), e.get("date", "")))
-    with open(KNOWLEDGE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    sys.path.insert(0, os.path.join(HERE, "naming"))
+    import kjson
+    kjson.dump(data, KNOWLEDGE)
 
 
 def die(msg, code=2):
@@ -281,6 +303,12 @@ def cmd_decomp(e, a):
     code, ok = get_decomp(e, f[0])
     if code is None:
         die(f"{f[2]} is not decompiled yet (the export is resumable: Invoke-EngineAnalysis.ps1 -Step export)", 3)
+    if not getattr(a, "raw", False):
+        known = {int(k["address"], 16): k["name"] for k in e.kn["data"].get("names", []) if k.get("kind", "function") == "function"}
+        code = re.sub(r"\b(?:FUN|thunk_FUN)_([0-9a-fA-F]{8,9})\b", lambda m: known.get(int(m.group(1), 16), m.group(0)), code)
+        gl = {int(k["address"], 16): k["name"] for k in e.kn["data"].get("names", []) if k.get("kind") == "data"}
+        if gl:
+            code = re.sub(r"\bDAT_([0-9a-fA-F]{8,9})\b", lambda m: gl.get(int(m.group(1), 16), m.group(0)), code)
     notes = [n for n in e.kn["data"].get("notes", []) if f[0] <= int(n["address"], 16) < f[1]]
     header = [f"// {e.label(f[0]) or f[2]} at {f[0]:X}..{f[1]:X}" + ("" if ok else "  (DECOMPILATION FAILED)")]
     header += [f"// note {n['address']}: {n['text']}" for n in notes]
@@ -610,6 +638,15 @@ def cmd_struct(e, a):
         if k.get("kind") == "struct" and re.fullmatch(a.name.replace("%", ".*"), k["name"], re.I):
             res.append({"name": k["name"], "source": "knowledge", "kind": "struct", "size": k.get("size"),
                         "fields": k.get("fields", []), "note": k.get("note")})
+    for fl in e.kn["data"].get("fields", []):
+        if re.fullmatch(a.name.replace("%", ".*"), fl["struct"], re.I):
+            for s in res:
+                if s["name"].lower() == fl["struct"].lower():
+                    break
+            else:
+                s = {"name": fl["struct"], "source": "knowledge fields", "kind": "struct", "size": None, "fields": []}
+                res.append(s)
+            s.setdefault("learned", []).append(fl)
     lines = []
     for s in res:
         lines.append(f"{s['kind']} {s['name']}  size {s['size']}  ({s['source']})" + (f"  note: {s['note']}" if s.get("note") else ""))
@@ -617,6 +654,8 @@ def cmd_struct(e, a):
             off = fl.get("offset")
             lines.append(f"  +{off:#06x}  {fl.get('type', '')} {fl.get('name')}" if isinstance(off, int) else
                          f"  +?       {fl.get('type', '')} {fl.get('name')}")
+        for fl in sorted(s.get("learned", []), key=lambda f: int(f["offset"], 16)):
+            lines.append(f"  +{int(fl['offset'], 16):#06x}  {fl['type']} {fl['name']}   (learned: {fl['evidence'][:90]})")
     out(a, res, lines or ["no structure by that name"])
 
 
@@ -803,7 +842,7 @@ def main(argv=None):
 
     x = p("find", cmd_find, "text"); x.add_argument("--max", type=int, default=25)
     p("at", cmd_at, "addr")
-    p("decomp", cmd_decomp, "func")
+    x = p("decomp", cmd_decomp, "func"); x.add_argument("--raw", action="store_true", help="keep Ghidra's FUN_ names (default: show names from the knowledge file)")
     x = p("disasm", cmd_disasm, "func"); x.add_argument("--max", type=int, default=200); x.add_argument("--here", action="store_true")
     for nm in ("callers", "callees"):
         x = p(nm, (lambda e, a: cmd_callers(e, a, False)) if nm == "callers" else (lambda e, a: cmd_callers(e, a, True)), "func")

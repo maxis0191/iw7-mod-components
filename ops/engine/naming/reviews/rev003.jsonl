@@ -1,0 +1,24 @@
+{"address":"1403FFC30","verdict":"agree","note":"Projects world point to 640x480 using camera basis, FOV scale; returns false when behind view."}
+{"address":"140414280","verdict":"agree","note":"Writes origin and previous origin, zeroes related fields, calls relink only when the flag is set."}
+{"address":"1404170B0","verdict":"agree","note":"Empty name clears the 16-bit model index; otherwise resolves name to index and stores it on the entity."}
+{"address":"140440610","verdict":"agree","note":"Walks the 0x58-byte nav record list via next index and returns the record whose id matches."}
+{"address":"1404954A0","verdict":"agree","note":"Blends out the object at +0x3a0, frees it with a 0x60 size free, and clears the pointer."}
+{"address":"1404A2AC0","verdict":"agree","note":"Copies map-entity key/value pairs into script entity variables, creating or updating each variable."}
+{"address":"14055A5B0","verdict":"agree","note":"Point-in-volume test by volume type using radius and height; only the sphere branch was read in full."}
+{"address":"1405CFB10","verdict":"agree","note":"Linear search of 0x30-byte entries for the id; returns index and found flag."}
+{"address":"1405ED8F0","verdict":"agree","note":"Validates script args and resolves anim entry index and sub-index, with script error paths."}
+{"address":"1406D74A0","verdict":"agree","note":"Packs agent anim-state bit fields into the state struct, mapping two fields through lookup tables."}
+{"address":"140732790","verdict":"agree","note":"Sums clip and stock ammo, adding the alt-mode count when the alt mode flag is set."}
+{"address":"1407328C0","verdict":"agree","note":"Returns the clip-only byte from the weapon definition, resolving the alt weapon when asked."}
+{"address":"140AED1E0","verdict":"agree","note":"Checks node reference type and in-use bit, returns the 0xb0-byte record at that index."}
+{"address":"140B5E080","verdict":"unsure","note":"Validates alias id and stores it in a request from FUN_140417200; the queue step itself is not shown in code."}
+{"address":"140B615E0","verdict":"agree","note":"Validates entity class, computes sin/cos of the script angle, rotates the entity about the given axis."}
+{"address":"140B61A80","verdict":"agree","note":"Reads distance and duration from script args, validates them, moves the entity along the given axis."}
+{"address":"140B62110","verdict":"agree","note":"Reads angle and duration from script args, validates them, rotates the entity about the given axis."}
+{"address":"140C23B50","verdict":"unsure","note":"Name-to-index lookup over a string table returning 5 on miss; the memory-event subject is not shown in code."}
+{"address":"140CE1CB0","verdict":"agree","note":"Inverts a 3x4 affine: transposes rotation and negates the rotated translation."}
+{"address":"140CE1D90","verdict":"agree","note":"Concatenates two 3x4 affine transforms, rotation and translation included."}
+{"address":"140CE6020","verdict":"agree","note":"Converts a 2D vector to yaw degrees via atan2 and wraps negatives into 0 to 360; zero vector returns 0."}
+{"address":"140CFB1B0","verdict":"agree","note":"Case-insensitive bounded string compare with ASCII lowering, returns negative, zero or positive."}
+{"address":"140D75C10","verdict":"agree","note":"Reads start point transform; returns identity rotation and zero origin when the entry is empty."}
+{"address":"140DD6850","verdict":"agree","note":"Stores name under lock with three numeric values; the reason says two values, the code shows three."}

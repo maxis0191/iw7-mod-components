@@ -1,0 +1,4 @@
+{"address":"1441E7740","name":"g_streamReaderCount","evidence":[{"func":"1404B8EC0"},{"func":"1404B9040"}],"reason":"Reader count of the stream table: readers increment it and writers wait while it is nonzero."}
+{"address":"1441E7744","name":"g_streamWriterActive","evidence":[{"func":"1404B8EC0"},{"func":"1404B9040"}],"reason":"Writer-busy flag: Stream_QueueAction sets it around its append; readers spin until it clears."}
+{"address":"143F26AA0","name":"g_turretSlots","evidence":[{"func":"140412080"},{"func":"140486C60"}],"reason":"Table of 128 turret object pointers, filled by the pool init and scanned by Turret_Spawn for a free slot."}
+{"address":"143C983D0","name":"g_dvarGlassDamageToDestroy","evidence":[{"func":"1403FCEF0"},{"func":"140B15F10"}],"reason":"Dvar handle for glass_damageToDestroy, registered in the glass dvar block and read by the glass damage code."}

@@ -1,0 +1,18 @@
+{"string_addr":"1414B8029","what":"player animation entries in a loaded animation table","value":null}
+{"string_addr":"1414C6A40","what":"attachments on one weapon","value":12}
+{"string_addr":"1414CCBF1","what":"stats delta buffer size in bytes","value":55292}
+{"string_addr":"1414CF2B1","what":"first-person model slots for goggles","value":32}
+{"string_addr":"1414CF3D1","what":"first-person model slots for a knife","value":32}
+{"string_addr":"1414CF421","what":"first-person dobj slots on weapon change","value":32}
+{"string_addr":"1414CF421","what":"first-person dobj slots on weapon change","value":32}
+{"string_addr":"1414CF371","what":"rocket models attached to a weapon","value":32}
+{"string_addr":"1414CF311","what":"weapon models in the first-person view list","value":32}
+{"string_addr":"1414D2FC0","what":"key numbers in the key name table","value":256}
+{"string_addr":"1414D47E9","what":"server message buffer size in bytes","value":131072}
+{"string_addr":"1414F39A0","what":"AI sight line entities at once","value":32}
+{"string_addr":"1414F86B1","what":"entity numbers the weapon cue loader accepts","value":2048}
+{"string_addr":"1414F9B71","what":"objectives in a saved history state","value":32}
+{"string_addr":"1414F9BB1","what":"entity slots in a saved history state","value":2048}
+{"string_addr":"1414F9C21","what":"agent slots in a saved history state","value":null}
+{"string_addr":"1414F9C51","what":"entity records read from a saved history state","value":2048}
+{"string_addr":"141508FA1","what":"knots in a float graph file","value":32}

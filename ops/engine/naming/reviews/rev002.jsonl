@@ -1,0 +1,26 @@
+{"address":"14073C620","verdict":"agree","note":"Scales clip size by attachment factors at +0x198 and adds a bonus when flag 0x2000 is set."}
+{"address":"140743FC0","verdict":"agree","note":"Returns class from first attachment entry (sentinel 0xe), else definition field +0x234."}
+{"address":"14074B3B0","verdict":"unsure","note":"Checks one state byte per weapon slot; the four named states and the player link are not shown."}
+{"address":"140ADAF80","verdict":"agree","note":"Caches muzzle position per gameTime and returns position plus optional second vector."}
+{"address":"140B67D40","verdict":"agree","note":"Writes the definition value into one of four offhand slots and sets the entry's slot index."}
+{"address":"1412C058C","verdict":"agree","note":"SSE block scan for a character or NUL; returns the match pointer or null."}
+{"address":"1412C8CE0","verdict":"agree","note":"Arccos with NaN, domain-error and special-case handling."}
+{"address":"140452DC0","verdict":"agree","note":"Scans 38 entries (stride 0x1f88) for an active entry with the mask bit set."}
+{"address":"140455330","verdict":"disagree","note":"Tests the given slot first, so it is inclusive, not the next entry after it.","better":"Agent_FindFromSlotByMask"}
+{"address":"14027C6E0","verdict":"unsure","note":"Finds the 15-slot entry and returns field +0x14; that field is not shown to be stock (reserve) ammo."}
+{"address":"14054CC50","verdict":"agree","note":"Scales inputs by 1/32 and applies the impulse only when magnitude is nonzero."}
+{"address":"1405D0CA0","verdict":"agree","note":"FNV-style hash of the name, table lookup, index returned relative to a base."}
+{"address":"140AF0060","verdict":"agree","note":"Range-checks two node indices and tests the precomputed visibility bit for the pair."}
+{"address":"140494CE0","verdict":"agree","note":"Reads weight and blend times from script and applies the knob; flag bit 0 calls another routine."}
+{"address":"140AF8090","verdict":"agree","note":"Runs the node query once per actor, caches the first result and returns it."}
+{"address":"140B50330","verdict":"agree","note":"Switches on DDL field type, writes the script value into the field, errors on bad index."}
+{"address":"140B51DD0","verdict":"unsure","note":"Creates an instance at a script position for a client with loop cleared; rumble type not shown here."}
+{"address":"140BFA250","verdict":"agree","note":"Searches the map entity table by number; returns 65000 when no entry matches."}
+{"address":"140CE2100","verdict":"agree","note":"Multiplies two 3x3 matrices into the output matrix."}
+{"address":"140CE4070","verdict":"agree","note":"Normalizes the quaternion and writes the 3x3 rotation matrix."}
+{"address":"140EB2F20","verdict":"agree","note":"Decrements the refcount, frees the object at zero and clears the handle."}
+{"address":"1412C7FE0","verdict":"agree","note":"Float sine with pi/2 range reduction and polynomial; the tan use in reason is not shown here."}
+{"address":"140093B10","verdict":"unsure","note":"Generic red-black insert fixup; the physics AABB subsystem is not shown in this function."}
+{"address":"1403B3F30","verdict":"agree","note":"Sets default values into the start-point flags and two arrays of 96 entries."}
+{"address":"1403E3710","verdict":"agree","note":"Stores goal position and entity, resets goal state on change, sets the goal-set flag."}
+{"address":"1403F5150","verdict":"agree","note":"Returns client view origin and angles, offset by a matrix when the game mode feature is set."}
