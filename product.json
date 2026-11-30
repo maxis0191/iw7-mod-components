@@ -434,6 +434,7 @@
     "ops/engine/naming/reviews/rev013.jsonl",
     "ops/engine/naming/reviews/rev014.jsonl",
     "ops/engine/naming/reviews/rev015.jsonl",
+    "ops/engine/naming/script_strings.py",
     "ops/engine/naming/verify_data.py",
     "ops/engine/naming/verify_fields.py",
     "ops/engine/naming/verify_proposals.py",

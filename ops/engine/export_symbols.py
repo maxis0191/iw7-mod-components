@@ -32,7 +32,7 @@ def main():
         for ad, nm, k in names:
             w.writerow([f"0x{ad:X}", nm, k])
     labels = [{"module": a.module, "address": f"0x{ad - BASE:X}", "manual": True, "text": nm} for ad, nm, k in names]
-    json.dump({"labels": labels}, open(os.path.join(a.out, "iw7_ship.x64dbg.json"), "w", encoding="utf-8"), indent=1)
+    json.dump({"labels": labels}, open(os.path.join(a.out, "iw7_ship.x64dbg.json"), "w", encoding="utf-8"), separators=(",", ":"))
     with open(os.path.join(a.out, "iw7_ship.ghidra.csv"), "w", encoding="utf-8", newline="") as f:
         for ad, nm, k in names:
             f.write(f"{nm} 0x{ad:X}\n")
