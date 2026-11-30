@@ -1,0 +1,20 @@
+{"string_addr":"1414679E1","what":"queued fastfile load requests","value":373}
+{"string_addr":"1414679E1","what":"queued fastfile load requests","value":373}
+{"string_addr":"141467C51","what":"transient asset registrations","value":96}
+{"string_addr":"141469191","what":"client FX entity slots","value":1280}
+{"string_addr":"14146C541","what":"client character slots","value":18}
+{"string_addr":"141472F39","what":"turret entity slots","value":128}
+{"string_addr":"1414730E1","what":"game entity slots","value":2046}
+{"string_addr":"141473799","what":"vehicles at once","value":64}
+{"string_addr":"141473BB1","what":"vehicle path nodes","value":4000}
+{"string_addr":"1414771A1","what":"agent slots in a struct table","value":24}
+{"string_addr":"141479C51","what":"grenade hints per level","value":512}
+{"string_addr":"14147CFE1","what":"configstring slots","value":2048}
+{"string_addr":"141480C50","what":"AI actor slots","value":38}
+{"string_addr":"141480C68","what":"animscript slots","value":1869}
+{"string_addr":"141480C11","what":"AI actor slots in struct fixup","value":38}
+{"string_addr":"141480C11","what":"AI actor slots in struct fixup","value":38}
+{"string_addr":"14145B5C9","what":"entity numbers in a save file","value":2048}
+{"string_addr":"1414893F0","what":"LUI models dirty per frame","value":800}
+{"string_addr":"14149DC59","what":"physics volume slots","value":32}
+{"string_addr":"14149DC59","what":"physics volume slots","value":32}

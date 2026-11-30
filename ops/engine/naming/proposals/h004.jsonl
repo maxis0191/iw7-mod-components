@@ -1,0 +1,3 @@
+{"address":"140D581E0","name":"Com_RandomTsc","evidence":[{"kind":"caller","name":"GScr_setmatchdataid"}],"reason":"Returns a 31-bit pseudo-random value scaled from the CPU timestamp counter (rdtsc)."}
+{"address":"14013ACF0","name":"CG_WeaponPickupHint","evidence":[{"kind":"string","addr":"14144D018"},{"kind":"callee","name":"UI_SafeTranslateString"}],"reason":"Chooses the pickup-new-weapon or swap-weapons prompt text by gamepad and heavy-weapon flags and translates it."}
+{"address":"140119190","name":"CG_GetLocalOffsetOrigin","evidence":[{"kind":"callee","name":"CG_GetEntity"},{"kind":"callee","name":"AngleVectors"}],"reason":"Gets the local client entity and writes its origin plus a weapon-based and angle-based offset."}
