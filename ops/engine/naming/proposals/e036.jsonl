@@ -1,0 +1,10 @@
+{"address": "1410F8AE0", "name": "Phys_UpdateTransforms", "evidence": [{"kind": "string", "addr": "1414A1620"}], "reason": "Profiler scope TtUpdateTransforms, then counts transforms per body group."}
+{"address": "1410FDE50", "name": "Phys_RegisterSnapshotGrabs", "evidence": [{"kind": "string", "addr": "14159F6A0"}], "reason": "Registers the two NP world snapshot grab menu entries (binary and xml tagfile)."}
+{"address": "141101820", "name": "Phys_CollideConvexConvex", "evidence": [{"kind": "string", "addr": "14159FE08"}], "reason": "Profiled convex vs convex contact query with rotation and position limit messages."}
+{"address": "141101E30", "name": "Phys_CollideConvexVsComposite", "evidence": [{"kind": "string", "addr": "14159FEE8"}], "reason": "Profiled convex vs composite query, AABB query and hit count."}
+{"address": "1411020A0", "name": "Phys_CollideCompositeVsComposite", "evidence": [{"kind": "string", "addr": "14159FF00"}], "reason": "Profiled composite vs composite query with AABB check and hit count."}
+{"address": "141125D80", "name": "Phys_ValidateBodyAllocation", "evidence": [{"kind": "string", "addr": "1415B32C0"}], "reason": "Asserts the Havok body allocator array is still valid before a step."}
+{"address": "14112E090", "name": "Phys_SolveConstraint", "evidence": [{"kind": "string", "addr": "1415B4048"}], "reason": "Solves one Havok FX constraint and asserts on an invalid constraint."}
+{"address": "14113CC80", "name": "Phys_SolveContacts", "evidence": [{"kind": "string", "addr": "1415B4980"}], "reason": "Solves Havok FX contacts, asserting on an invalid OOBB."}
+{"address": "1411502F0", "name": "Phys_InitEventProcessor", "evidence": [{"kind": "string", "addr": "1415B4DA0"}], "reason": "Initializes the Havok FX PhysicsEventProcessor vtable, buffers and handlers."}
+{"address": "141159040", "name": "Phys_ComputeBoundingSpheres", "evidence": [{"kind": "string", "addr": "1415B5B10"}], "reason": "Profiled bounding sphere computation and static body transfer before collision."}

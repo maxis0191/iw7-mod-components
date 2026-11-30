@@ -1970,7 +1970,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Parses a text value according to its type code and pushes it onto the script stack. | callee Scr_AddInt; callee Scr_AddString"
+   "evidence": "Parses a text value according to its type code and pushes it onto the script stack. | callee Scr_AddInt; callee Scr_AddString",
+   "review": "agree"
   },
   {
    "address": "14040A9D0",
@@ -2708,7 +2709,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Performs the save commit and sends save start and saved or failed status messages to clients. | caller GScr_commitsave; callee SV_GameSendServerCommand"
+   "evidence": "Performs the save commit and sends save start and saved or failed status messages to clients. | caller GScr_commitsave; callee SV_GameSendServerCommand",
+   "review": "agree"
   },
   {
    "address": "1404923E0",
@@ -3795,7 +3797,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Backs the Lua call that starts account creation, guarded by a game-state check. | caller LUI_CoD_LuaCall_StartAccountCreation"
+   "evidence": "Backs the Lua call that starts account creation, guarded by a game-state check. | caller LUI_CoD_LuaCall_StartAccountCreation",
+   "review": "unsure"
   },
   {
    "address": "140538B30",
@@ -4574,11 +4577,12 @@
   },
   {
    "address": "140614EF0",
-   "name": "LUI_GetKeyBindingForCmd",
+   "name": "LUI_BindCapturedKeyForCmd",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Lua method that looks up the key bound to a command and returns it to the script. | callee Key_GetBindingForCmd"
+   "evidence": "Lua method that looks up the key bound to a command and returns it to the script. | callee Key_GetBindingForCmd",
+   "review": "renamed by reviewer"
   },
   {
    "address": "140615CA0",
@@ -6345,7 +6349,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Registers the game-level dvars (gamename, g_password, g_inactivity, g_deadChat and others). | callee Dvar_RegisterString"
+   "evidence": "Registers the game-level dvars (gamename, g_password, g_inactivity, g_deadChat and others). | callee Dvar_RegisterString",
+   "review": "agree"
   },
   {
    "address": "140B26C40",
@@ -6733,7 +6738,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Shuffles the news rows of the default feed image table and returns one image name. | callee StringTable_GetColumnValueForRow"
+   "evidence": "Shuffles the news rows of the default feed image table and returns one image name. | callee StringTable_GetColumnValueForRow",
+   "review": "agree"
   },
   {
    "address": "140B84B60",
@@ -6869,7 +6875,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Runs the shutdown sequence on quit: stops sounds and frees the disk cache. | caller Com_Quit_f; callee SND_StopSounds"
+   "evidence": "Runs the shutdown sequence on quit: stops sounds and frees the disk cache. | caller Com_Quit_f; callee SND_StopSounds",
+   "review": "agree"
   },
   {
    "address": "140B8EBA0",
@@ -7194,7 +7201,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Converts a script parameter to a string, lowercases it and interns the result as the new script string. | callee tolower; callee SL_GetString"
+   "evidence": "Converts a script parameter to a string, lowercases it and interns the result as the new script string. | callee tolower; callee SL_GetString",
+   "review": "agree"
   },
   {
    "address": "140C0B5B0",
@@ -7210,7 +7218,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Checks that a script parameter is an entity and returns its entity id reference, raising a script error otherwise. | callee Scr_GetEntityIdRef; callee Scr_ErrorInternal"
+   "evidence": "Checks that a script parameter is an entity and returns its entity id reference, raising a script error otherwise. | callee Scr_GetEntityIdRef; callee Scr_ErrorInternal",
+   "review": "agree"
   },
   {
    "address": "140C0BED0",
@@ -7218,7 +7227,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Bounds-checks a script variable index and returns the address of its 16-byte entry, else raises a script error. | caller GScr_getnextarraykey; callee longjmp"
+   "evidence": "Bounds-checks a script variable index and returns the address of its 16-byte entry, else raises a script error. | caller GScr_getnextarraykey; callee longjmp",
+   "review": "agree"
   },
   {
    "address": "140C0C240",
@@ -7250,7 +7260,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stores the map center and its bounds and publishes the center as a config string. | caller GScr_setmapcenter; callee SV_SetConfigString"
+   "evidence": "Stores the map center and its bounds and publishes the center as a config string. | caller GScr_setmapcenter; callee SV_SetConfigString",
+   "review": "agree"
   },
   {
    "address": "140C132E0",
@@ -7258,7 +7269,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Stops sounds and queues a map command into the command buffer for the pending map name, used by restart commands. | callee Cbuf_AddText; caller SV_CmdsSP_MapRestart_f"
+   "evidence": "Stops sounds and queues a map command into the command buffer for the pending map name, used by restart commands. | callee Cbuf_AddText; caller SV_CmdsSP_MapRestart_f",
+   "review": "agree"
   },
   {
    "address": "140C133E0",
@@ -7411,7 +7423,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Converts a script array into a list of valid entity ids for the bot node pick commands, erroring on invalid entries. | callee Scr_GetEntityIdRef; caller PlayerCmd_botnodepick"
+   "evidence": "Converts a script array into a list of valid entity ids for the bot node pick commands, erroring on invalid entries. | callee Scr_GetEntityIdRef; caller PlayerCmd_botnodepick",
+   "review": "agree"
   },
   {
    "address": "140C4CAE0",
@@ -7547,7 +7560,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Builds one message with a fixed type byte and sends it to every client in an active state. | callee MSG_WriteData; caller GScr_startpodium"
+   "evidence": "Builds one message with a fixed type byte and sends it to every client in an active state. | callee MSG_WriteData; caller GScr_startpodium",
+   "review": "agree"
   },
   {
    "address": "140C54790",
@@ -7555,7 +7569,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Builds one message with the same fixed type byte and sends it to a single client. | callee MSG_Init; caller GScr_startpodium"
+   "evidence": "Builds one message with the same fixed type byte and sends it to a single client. | callee MSG_Init; caller GScr_startpodium",
+   "review": "agree"
   },
   {
    "address": "140C55310",
@@ -7691,7 +7706,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Queues a save-game request in a table of at most three slots and returns an error code when full or busy. | caller GScr_savegame"
+   "evidence": "Queues a save-game request in a table of at most three slots and returns an error code when full or busy. | caller GScr_savegame",
+   "review": "agree"
   },
   {
    "address": "140C6F230",
@@ -7731,7 +7747,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Clears the transient start-point flags whose entries are no longer in a valid state. | caller GScr_clearstartpointtransients"
+   "evidence": "Clears the transient start-point flags whose entries are no longer in a valid state. | caller GScr_clearstartpointtransients",
+   "review": "agree"
   },
   {
    "address": "140C75480",
@@ -7804,7 +7821,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Looks up a sound alias by name after the sound system init check and returns its entry, or 0 if absent. | caller GScr_soundexists"
+   "evidence": "Looks up a sound alias by name after the sound system init check and returns its entry, or 0 if absent. | caller GScr_soundexists",
+   "review": "agree"
   },
   {
    "address": "140CB9C50",
@@ -7824,6 +7842,14 @@
    "review": "agree"
   },
   {
+   "address": "140CBB3D0",
+   "name": "DB_HasCodePostGfxFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Tries the code_post_gfx fastfile name per platform and fallback, returning whether it exists. | string 1415172C0"
+  },
+  {
    "address": "140CBB4B0",
    "name": "Loc_TranslateString",
    "kind": "function",
@@ -7840,12 +7866,52 @@
    "evidence": "Returns a localized copy of an exe string, raising an error when translation fails. | string 14151F088; callee Com_Error"
   },
   {
+   "address": "140CC0F40",
+   "name": "UI_RegisterCommonMaterials",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the white, scrollbar and cursor UI materials, then the fonts. | string 1415205D8; callee Material_RegisterHandle"
+  },
+  {
+   "address": "140CC54F0",
+   "name": "UI_DrawGametypeIcon",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the gametype image from mp/gameTypesTable.csv and draws it at the active placement. | string 141449730; callee Material_RegisterHandle"
+  },
+  {
    "address": "140CC57D0",
    "name": "UI_DrawLoadScreen",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Draws the loading screen and load bar unless a special load state is active. | string 141520688; callee UI_DrawLoadBar"
+  },
+  {
+   "address": "140CC6370",
+   "name": "MapVote_GetEntryMapName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the map name of the map vote entry a/b/c selected by the ui_mapvote dvar. | string 14151FE60; caller LUI_CoD_LuaCall_GetVoteMapImage"
+  },
+  {
+   "address": "140CC63C0",
+   "name": "MapVote_GetEntryLocalizedName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the localized display name of a map vote entry, translating @ references. | string 14151FE60; caller LUI_CoD_LuaCall_GetVoteMapName"
+  },
+  {
+   "address": "140CC8BC0",
+   "name": "UI_RegisterMenuDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the UI dvars for gamepad autodetect, net source and the credits flag. | string 14151FF20; callee Dvar_RegisterBool"
   },
   {
    "address": "140CC9C80",
@@ -7856,6 +7922,54 @@
    "evidence": "Saves the map and gametype names and sets the ui_mapname and ui_gametype dvars. | string 141458F48; callee I_strncpyz"
   },
   {
+   "address": "140CC9E60",
+   "name": "Lobby_AcceptInvite",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Accepts a party invite, disconnecting first on builds without the feature, or showing the warning. | string 1415206E8; callee Cbuf_AddText"
+  },
+  {
+   "address": "140CCA800",
+   "name": "Playlist_ChooseWeightedEntry",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Picks a playlist index by weight and returns the chosen entry, erroring when the playlist is empty. | string 141520E18; callee Com_Error"
+  },
+  {
+   "address": "140CCAC30",
+   "name": "Playlist_FindEntryByWeight",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Walks a playlist's weighted entries to the one matching the selected weight, raising an error if none. | string 141520DC0; callee Com_Error"
+  },
+  {
+   "address": "140CCBBB0",
+   "name": "Playlist_LoadTable",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses the playlists table with its protocol, gametype, category and featured keys. | string 141520AD8; callee strncmp"
+  },
+  {
+   "address": "140CCDBF0",
+   "name": "Playlist_LoadOnlineFeatured",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the online_featured_playlists setting and fills the featured playlist list. | string 141520ED8"
+  },
+  {
+   "address": "140CCDE40",
+   "name": "Playlist_ParseDefinition",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a playlist's game_info block (players, game modes, teams) and logs an error on bad entry counts. | string 141520E88"
+  },
+  {
    "address": "140CD0A10",
    "name": "UI_GetKeyBindingString",
    "kind": "function",
@@ -7864,12 +7978,36 @@
    "evidence": "Builds the displayed key text for a bound command, falling back to the unbound string. | string 14145EC38; callee UI_SafeTranslateString"
   },
   {
+   "address": "140CD19A0",
+   "name": "UI_RegisterFonts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the UI font set for the active language, with blender_pro fonts as the default. | string 141521100; callee R_RegisterFont"
+  },
+  {
    "address": "140CD20C0",
    "name": "Party_ToggleMemberMute",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Finds a party member by XUID and toggles its mute; opens the unmutable menu when blocked. | string 141521070; callee Party_FindMemberByXUID"
+  },
+  {
+   "address": "140CD37A0",
+   "name": "Com_LogHighwaterChanges",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Logs each highwater value that changed since the last call, with its name and value. | string 141521940; callee hook_logprint_140CD2E60"
+  },
+  {
+   "address": "140CD3BD0",
+   "name": "Live_ReportControllerInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes a report line per controller with xuid, username, guest flag and connection ids. | string 1415217A0; callee Live_GetXuid"
   },
   {
    "address": "140CD3F30",
@@ -7893,7 +8031,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Finds the nearest segment of a spline to a point and returns its index and the fraction along it. | caller GScr_calccsplineclosestpoint"
+   "evidence": "Finds the nearest segment of a spline to a point and returns its index and the fraction along it. | caller GScr_calccsplineclosestpoint",
+   "review": "agree"
   },
   {
    "address": "140CDAF70",
@@ -7901,7 +8040,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Evaluates a spline segment at a given fraction and writes the resulting position vector. | caller GScr_calccsplineposition"
+   "evidence": "Evaluates a spline segment at a given fraction and writes the resulting position vector. | caller GScr_calccsplineposition",
+   "review": "agree"
   },
   {
    "address": "140CDB3E0",
@@ -7909,7 +8049,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Reads the position vector of one spline point by index and writes it to the output. | caller GScr_getcsplinepointposition"
+   "evidence": "Reads the position vector of one spline point by index and writes it to the output. | caller GScr_getcsplinepointposition",
+   "review": "agree"
   },
   {
    "address": "140CDB570",
@@ -7917,7 +8058,16 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Returns the first nonzero id field among a spline's nodes, or 0 when none is set. | caller GScr_getcsplineidarray"
+   "evidence": "Returns the first nonzero id field among a spline's nodes, or 0 when none is set. | caller GScr_getcsplineidarray",
+   "review": "agree"
+  },
+  {
+   "address": "140CDB700",
+   "name": "Com_MapBaseNameFromPath",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Strips the map path prefix and suffix from a map path and sanitizes the result into a base name. | string 141521F40"
   },
   {
    "address": "140CDB7B0",
@@ -7926,6 +8076,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Builds the maps/<name>.d3dbsp path with the prefix chosen from the map name. | string 141521F28; caller hook_dedicated_140C56050"
+  },
+  {
+   "address": "140CDB970",
+   "name": "FS_AddSearchPathEntry",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds a filesystem search path entry with language variant and links it into the fs_searchpaths list. | string 141444ED0; callee SEH_GetLanguageName"
   },
   {
    "address": "140CDD4B0",
@@ -7941,7 +8099,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Wraps an angle in degrees into the range 0 to 360 by taking it modulo 360. | caller GScr_angleclamp"
+   "evidence": "Wraps an angle in degrees into the range 0 to 360 by taking it modulo 360. | caller GScr_angleclamp",
+   "review": "agree"
   },
   {
    "address": "140CE1CB0",
@@ -7998,6 +8157,14 @@
    "review": "agree"
   },
   {
+   "address": "140CE71A0",
+   "name": "Com_LookupMapTableEntry",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Selects a map table by game mode feature, finds the entry matching the given name and returns its id. | string 141522AB0; callee Com_GameMode_SupportsFeature"
+  },
+  {
    "address": "140CE7A50",
    "name": "StringTable_FindRowMultiKey",
    "kind": "function",
@@ -8014,12 +8181,37 @@
    "evidence": "Searches a table from the last row upward for a matching value in a given column. | string 141522CE0; caller GScr_tablelookuprownum"
   },
   {
+   "address": "140CE8400",
+   "name": "DLC_OnMountComplete",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Handles DLC mount completion: sets flags, then notifies the Lua side through the mount-complete hook. | string 141523FE0; callee LUI_CoD_LuaCall_RetrySaveData"
+  },
+  {
+   "address": "140CE8AE0",
+   "name": "VO_FormatCommonMtxName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats the common voice-over matrix asset name for a given index into a caller buffer. | string 141524008"
+  },
+  {
+   "address": "140CE9290",
+   "name": "Dvar_WriteChecksumLines",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes one checksum and value line per dvar into a buffer, returning failure when it runs out of space. | string 141524330; callee Dvar_ValueToString"
+  },
+  {
    "address": "140CEAB00",
    "name": "Dvar_GetStringOrDefault",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Looks up a dvar by checksum and returns its value as a string, or the default when it is missing. | callee Dvar_ValueToString; caller GScr_getdvar"
+   "evidence": "Looks up a dvar by checksum and returns its value as a string, or the default when it is missing. | callee Dvar_ValueToString; caller GScr_getdvar",
+   "review": "agree"
   },
   {
    "address": "140CEAD20",
@@ -8036,7 +8228,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Reads a list of external dvar name and value pairs and applies them to matching dvars. | callee Dvar_FindMalleableVar; callee Dvar_GenerateChecksum"
+   "evidence": "Reads a list of external dvar name and value pairs and applies them to matching dvars. | callee Dvar_FindMalleableVar; callee Dvar_GenerateChecksum",
+   "review": "agree"
   },
   {
    "address": "140CEC690",
@@ -8045,6 +8238,14 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sets an external boolean dvar, registering it first when it does not exist. | string 1415242C0; callee Dvar_FindMalleableVar"
+  },
+  {
+   "address": "140CECA70",
+   "name": "Dvar_SetExternalFromString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets an existing dvar from a string, or registers an external dvar when none exists under that name. | string 1415242E8; callee Dvar_FindMalleableVar"
   },
   {
    "address": "140CECE70",
@@ -8069,6 +8270,30 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Sets an existing malleable dvar, or registers it as an External Dvar when missing. | string 1415242C0; callee Dvar_FindMalleableVar"
+  },
+  {
+   "address": "140CEDDF0",
+   "name": "Dvar_ParseColorToBytes",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Parses four float components and stores them as clamped byte values, as a colour dvar does. | string 141524210"
+  },
+  {
+   "address": "140CEF880",
+   "name": "MemFile_CloseSegment",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Ends a memory-file segment, raising the out-of-memory error when the segment allocation fails. | string 141524380; callee Com_Error"
+  },
+  {
+   "address": "140CEFCB0",
+   "name": "MemFile_ReadByte",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads one byte from a memory file and raises a fatal error when the read runs past the file end. | string 1415243A8; callee Com_Error"
   },
   {
    "address": "140CEFD50",
@@ -8132,7 +8357,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Compares two C strings and returns 0 when they are equal, otherwise a nonzero sign value. | caller DB_AssetEntryTable_FindAsset"
+   "evidence": "Compares two C strings and returns 0 when they are equal, otherwise a nonzero sign value. | caller DB_AssetEntryTable_FindAsset",
+   "review": "agree"
   },
   {
    "address": "140CFAEF0",
@@ -8162,6 +8388,14 @@
    "review": "agree"
   },
   {
+   "address": "140CFDD30",
+   "name": "StreamFile_ReadChunked",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a stream file in chunks of at most 1 MB, reporting a read error when the read fails. | string 141525078; caller hook_dedicated_140CFDC40"
+  },
+  {
    "address": "140CFDEA0",
    "name": "FS_BuildPath",
    "kind": "function",
@@ -8175,7 +8409,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Looks up a surface type by name in a static table and returns its 6-bit index, or -1 when absent. | caller PlayerCmd_setsurfacetype; caller PlayerCmd_playsurfacesound"
+   "evidence": "Looks up a surface type by name in a static table and returns its 6-bit index, or -1 when absent. | caller PlayerCmd_setsurfacetype; caller PlayerCmd_playsurfacesound",
+   "review": "agree"
   },
   {
    "address": "140CFE7E0",
@@ -8186,6 +8421,22 @@
    "evidence": "Lists files in a directory matching an extension, using first and next file search. | string 1415256D0; callee FID_conflict:_findfirst64"
   },
   {
+   "address": "140D032E0",
+   "name": "VCS_InitOutputResources",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the VCS output image and the LUT and upload buffer resources it needs. | string 141525748; callee hook_dedicated_1400C1210"
+  },
+  {
+   "address": "140D03A60",
+   "name": "Particle_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the particle system's bool and float dvars for enable, draw, update and physics options. | string 141525A60; callee Dvar_RegisterBool"
+  },
+  {
    "address": "140D12F00",
    "name": "FX_LoadSystemState",
    "kind": "function",
@@ -8194,12 +8445,44 @@
    "evidence": "Reads a saved FX system state and checks its version before loading it. | string 141526940"
   },
   {
+   "address": "140D2DA20",
+   "name": "Gpad_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the game pad deadzone and stick dvars, then the menu scroll repeat dvars. | string 1415281E0; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "140D2E4E0",
+   "name": "Sys_DetectCpuInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Detects the CPU vendor and version through cpuid and fills the CPU info fields. | string 141528658; callee strcmp"
+  },
+  {
+   "address": "140D2E690",
+   "name": "Sys_GetMemoryStatus",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads available and total physical memory, using GlobalMemoryStatusEx when present and the older call otherwise. | string 141528608; string 1415285F8"
+  },
+  {
    "address": "140D2EE30",
    "name": "Sys_RegisterSystemDvars",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Registers the sys_ dvars for CPU speed, system memory, GPU and configuration checksum. | string 141528708; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "140D30440",
+   "name": "Lobby_InviteSteamFriend",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sends a Steam matchmaking invite to a friend and opens the invite-sent popup when it succeeds. | string 141528A40; callee LUI_OpenMenu"
   },
   {
    "address": "140D30CF0",
@@ -8218,12 +8501,28 @@
    "evidence": "When the ClickToContinue flag is set, posts a left button down message to the game window. | string 141528C10"
   },
   {
+   "address": "140D31780",
+   "name": "Lobby_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the Steam, private match and voice packet dvars used by the lobby code. | string 141528DF8; callee Dvar_RegisterBool"
+  },
+  {
    "address": "140D31D80",
    "name": "LUI_ShowPartyEnded",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Stores the party-end reason and opens the party-ended menu. | string 1414D6C20; callee LUI_OpenMenu"
+  },
+  {
+   "address": "140D33350",
+   "name": "Lobby_CheckHostMigration",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a client's host state and queues a host migration command through the command buffer when needed. | string 1415291C0; callee Cbuf_AddText"
   },
   {
    "address": "140D337D0",
@@ -8255,7 +8554,24 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Formats a message into a 4 KB stack buffer and raises a fatal error through a no-return call. | caller Scr_AddInt; caller AllocVariable"
+   "evidence": "Formats a message into a 4 KB stack buffer and raises a fatal error through a no-return call. | caller Scr_AddInt; caller AllocVariable",
+   "review": "agree"
+  },
+  {
+   "address": "140D343A0",
+   "name": "Steam_GetLanguageId",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the language id from the Steam app language, cached after the first lookup. | caller LUI_CoD_LuaCall_GetLanguage; string 141529208"
+  },
+  {
+   "address": "140D347C0",
+   "name": "FS_SetLanguageZonePaths",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the localized zone and raw video paths, falling back to the non-localized set when the zone folder is missing. | string 1415293D8; callee SEH_GetCurrentLanguageName"
   },
   {
    "address": "140D34D40",
@@ -8266,12 +8582,44 @@
    "evidence": "Sets iw7_ship.exe as the restart executable and queues Com_Quit through the command buffer. | string 141529418; caller LUI_CoD_LuaCall_PatchRestart"
   },
   {
+   "address": "140D59BB0",
+   "name": "Voice_RegisterWinVoiceDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the winvoice_mic_* microphone dvars (mute, level, threshold, scaler, loopback) at startup. | string 141529A10; callee Dvar_RegisterBool"
+  },
+  {
+   "address": "140D5B180",
+   "name": "Sys_StartWindowAndInputThreads",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Starts the window thread and the input thread and waits for each to signal ready, reporting failures. | string 141529E50; callee Sleep"
+  },
+  {
+   "address": "140D5BD56",
+   "name": "Sys_WindowMessageLoop",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the game window and runs the GetMessage/Translate/Dispatch loop, reporting GetMessage failures. | string 141529D40"
+  },
+  {
    "address": "140D5C2B0",
    "name": "DObj_ApplySuitMaterialOverride",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Applies suit material override transitions and raises an error on unsupported target types. | string 141529F00; callee Com_Error"
+  },
+  {
+   "address": "140D5E470",
+   "name": "Camo_MatchColorMapIds",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Lazily resolves the colorMap and camoColorMap string ids and checks whether a pair of ids matches them. | string 141529F68; callee _Init_thread_header"
   },
   {
    "address": "140D5ED90",
@@ -8316,12 +8664,28 @@
    "evidence": "Builds the ik_in and ik_out notetrack names for each hand and looks up their string handles. | string 14152ACC8; callee SL_FindString"
   },
   {
+   "address": "140D882F0",
+   "name": "Ragdoll_RegisterDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the ragdoll_enable, ragdoll_max_simulating and ragdoll_fixedMemoryThreshold dvars. | string 14152AF20; callee Dvar_RegisterBool"
+  },
+  {
    "address": "140D92800",
    "name": "NET_AdrToString",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats a network address as text, handling loopback and unregistered addresses. | string 14152C1C0; string 14152C1F0"
+  },
+  {
+   "address": "140D99D10",
+   "name": "Stats_IsLeaderboardWriteAllowed",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the allow_write_leaderboards value from save data and defaults to allowed when it is missing. | string 14152C3A8; callee LUI_CoD_LuaCall_RetrySaveData"
   },
   {
    "address": "140D9A070",
@@ -8340,6 +8704,22 @@
    "evidence": "Formats a duration with days, hours, minutes and fractional seconds using localized unit strings. | string 14152C468; callee UI_SafeTranslateString"
   },
   {
+   "address": "140DA4FA0",
+   "name": "Cac_LookupCallingCard",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up a calling card row in mp/callingCards.csv by its index and returns the value. | string 141510BE0; callee StringTable_Lookup"
+  },
+  {
+   "address": "140DA5030",
+   "name": "Cac_LookupPatchInt",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads column 7 of mp/cac/patches.csv for an index and converts it to an integer. | string 141510BC8; callee FID_conflict:atoi"
+  },
+  {
    "address": "140DA5150",
    "name": "CAC_LookupPatchString",
    "kind": "function",
@@ -8356,12 +8736,52 @@
    "evidence": "Formats an id and looks up its name in the mp/cac/patches.csv string table. | string 141510BC8; callee StringTable_Lookup; caller LUI_CoD_LuaCall_GetPlayerEmblem"
   },
   {
+   "address": "140DA52C0",
+   "name": "Cac_LookupPatchString",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads column 2 of mp/cac/patches.csv for an index and returns it as a string. | string 141510BC8; callee StringTable_Lookup"
+  },
+  {
+   "address": "140DA6150",
+   "name": "Lobby_ReadSteamLobbyData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the dw_serialized_addr, dw_sec_kid, dw_sec_key and game_mode values from the Steam lobby data. | string 14152E748; callee FID_conflict:atoi"
+  },
+  {
+   "address": "140DA6490",
+   "name": "Steam_VerifyAccountAuthorized",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks that Steam is running and the account owns the game; otherwise reports the not-authorized error. | string 14152E630"
+  },
+  {
+   "address": "140DA6BD0",
+   "name": "SV_DropSteamConnectFailClients",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Every 10 seconds counts Steam connect failures per client and drops a client that keeps failing. | string 14152E6B8; callee Cbuf_AddText"
+  },
+  {
    "address": "140DA6EE0",
    "name": "Lobby_SetSteamLobbyData",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Writes serialized address, security kid and key and game mode into the Steam matchmaking lobby data. | string 14152E748; callee Lobby_GetPartyData"
+  },
+  {
+   "address": "140DA7560",
+   "name": "Steam_WriteAppIdFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Rewrites steam_appid.txt with the game app id and sets the SteamAppId environment variable. | string 14152E5B0; callee FID_conflict:_putenv_s"
   },
   {
    "address": "140DA7760",
@@ -8372,6 +8792,14 @@
    "evidence": "Writes a name_hash.stat save file through Steam remote storage after the save-data retry check. | string 14152E7F8; callee LUI_CoD_LuaCall_RetrySaveData"
   },
   {
+   "address": "140DA8720",
+   "name": "Steam_LaunchViaSteamUrl",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "For iw7_ship.exe, builds a steam://run/ URL for the game app id and launches it through Steam. | string 141529418; callee I_strncpyz"
+  },
+  {
    "address": "140DA9AD0",
    "name": "G_LookupGlobalCounter",
    "kind": "function",
@@ -8380,12 +8808,84 @@
    "evidence": "Looks up a global counter value in mp/globalcounters.csv and returns it as an integer. | string 14152EA00; callee StringTable_Lookup"
   },
   {
+   "address": "140DAA180",
+   "name": "Stats_LoadGlobalCounters",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the mp/globalcounters.csv rows into the global counter tables, reading ids with atoi. | string 14152EA00; callee StringTable_GetColumnValueForRow"
+  },
+  {
+   "address": "140DAE670",
+   "name": "Dvar_RegisterRegionLookupTimeout",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the region lookup timeout dvar with its default value at init. | string 14152FA80; callee Dvar_RegisterInt"
+  },
+  {
+   "address": "140DB9C70",
+   "name": "PlayerProfile_CacheForXuid",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds or claims a per-player cache slot by xuid and fills it from the profile file or a given block. | string 1415358A0; callee Live_GetXuid"
+  },
+  {
+   "address": "140DBBC50",
+   "name": "PlayerData_FrontEndSync",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "In the front end, loads or saves the per-player metplayerdata block keyed by xuid on a 5-minute timer. | string 141535B78; callee Com_FrontEnd_IsInFrontEnd"
+  },
+  {
+   "address": "140DC07A0",
+   "name": "Cohort_ShouldCheckSampling",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the shouldCheckCohortSampling flag for the current cohort. | string 14153C2B8"
+  },
+  {
+   "address": "140DC0830",
+   "name": "Cohort_ShouldLogData",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the shouldLogCohortData flag once and caches the result. | string 14153C2E8"
+  },
+  {
+   "address": "140DC2F70",
+   "name": "Live_RegisterQosEarlyOutDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the qos early-out dvars: probe minimums, percentage and first update delay. | string 141536A00; callee Dvar_RegisterInt"
+  },
+  {
    "address": "140DC6700",
    "name": "NET_GetOnlineAddress",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Returns our online address through the Demonware hook, raising an error when the network state is invalid. | string 14153C288; callee Com_Error"
+  },
+  {
+   "address": "140DC67B0",
+   "name": "Live_XuidInSamplePercent",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Hashes the xuid with a salt into 0-99 and tells whether it falls under a given sample fraction. | string 14153C2D8; callee Live_GetXuid"
+  },
+  {
+   "address": "140DC69A0",
+   "name": "Cohort_ReadSamplingFlags",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the cohort check and log flags and applies them to the cohort state. | string 14153C300"
   },
   {
    "address": "140DD0B90",
@@ -8404,12 +8904,52 @@
    "evidence": "decomp: ID3D11Device vtable +0x18 CreateBuffer (usage 1, bind 8), +0x38 CreateShaderResourceView(format,buffer,count)"
   },
   {
+   "address": "140DD4DD0",
+   "name": "Bink_ValidateNonlocalizedAudio",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads the bink nonlocalized audio table and checks every row, returning pass or fail. | string 14153D390; callee StringTable_GetColumnValueForRow"
+  },
+  {
+   "address": "140DD4E60",
+   "name": "Bink_OpenMovie",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens a Bink movie directly or through the file reader, and logs BinkOpen errors. | string 14153D380"
+  },
+  {
+   "address": "140DD4F70",
+   "name": "Bink_ReadMovieFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Opens a bik file by name, reads it into a buffer and reports open, size or short-read failures. | string 14153D330"
+  },
+  {
+   "address": "140DD5B60",
+   "name": "R_Cinematic_ResizeBinkTextures",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resets the cinematic bink texture slots and rebuilds their UV scale for a new size. | string 14153D310"
+  },
+  {
    "address": "140DD5FC0",
    "name": "Bink_IsFillerLoad",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Tells whether the current bink movie name is a filler load by its name or its _filler suffix. | string 14153D2F8; caller LUI_CoD_LuaCall_IsCurrentBinkLoadFiller"
+  },
+  {
+   "address": "140DD62E0",
+   "name": "R_Cinematic_CreateBinkTextures",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the cinematic bink textures and sets their UV scale from the frame size. | string 14153D310"
   },
   {
    "address": "140DD6850",
@@ -8421,12 +8961,92 @@
    "review": "agree"
   },
   {
+   "address": "140DE33E0",
+   "name": "R_AllocSceneBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates the scene buffer pools and per-buffer arrays with the renderer allocator. | string 14153D840"
+  },
+  {
+   "address": "140DFB040",
+   "name": "R_RegisterSunspriteSizeOverride",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the sunsprite size override dvar, with a game-mode dependent maximum. | string 1415472E0; callee Dvar_RegisterFloat"
+  },
+  {
    "address": "140DFB0A0",
    "name": "R_RegisterUmbraWindDvars",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Registers the Umbra occlusion and pixel threshold dvars and the reactive motion wind dvars. | string 14153E720; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "140E02270",
+   "name": "R_FindDefaultImages",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the built-in fallback images such as black, white and identity normal map. | string 141547948; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "140E042B0",
+   "name": "R_AddBlendState",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up an existing blend state or appends a new one to the table, raising an error when it is full. | string 141553F78; callee Com_Error"
+  },
+  {
+   "address": "140E043D0",
+   "name": "R_FindConstantBufferConfig",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds or creates a constant buffer size configuration per primitive type and errors when none is left. | string 141553EE8"
+  },
+  {
+   "address": "140E05170",
+   "name": "R_InitGpuDriverInfo",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises AMD AGS and parses the driver version numbers into renderer globals. | string 141553F90; callee agsInit"
+  },
+  {
+   "address": "140E05300",
+   "name": "R_CreateGlobalConstantBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the globalShadowConstantBuffer and globalLightConstantBuffer constant buffers. | string 141553E48"
+  },
+  {
+   "address": "140E058B0",
+   "name": "R_CreateSmodelConstantBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the smodel world matrix, lighting, probe and misc object constant buffers. | string 141553E68"
+  },
+  {
+   "address": "140E05A10",
+   "name": "R_CreateSharedConstantBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the sharedConstantBuffer32 and sharedConstantBuffer128 constant buffers. | string 141553F48"
+  },
+  {
+   "address": "140E072B0",
+   "name": "R_ResetLostDevice",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Recreates the swap chain and window association after a lost Direct3D device, logging failures. | string 141553FB0"
   },
   {
    "address": "140E07B90",
@@ -8437,12 +9057,84 @@
    "evidence": "Reads the window position from the vid_xpos and vid_ypos state, or from the live window rectangle. | string 141460CB0; callee Dvar_FindVar"
   },
   {
+   "address": "140E08DD0",
+   "name": "Vid_VerifyResolutionDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads the vid_width and vid_height dvars, checks them against a computed value and exits on mismatch. | string 141460C90; callee Dvar_FindVar"
+  },
+  {
+   "address": "140E09040",
+   "name": "R_AddDynamicLightSurfs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds the dynamic light surfaces to the render command list, its own name used in the error path. | string 1415541C0"
+  },
+  {
+   "address": "140E117C0",
+   "name": "R_InitSubdivResources",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the subdivision compute shaders and default materials and sets up the 0x800 entry free list. | string 14155A2F0; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "140E119F0",
+   "name": "R_FindDigitalDistortMaterial",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the digital_distort material through the asset database and errors if it is missing. | string 141557148; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "140E11A40",
+   "name": "R_FindNightvisionMaterials",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Looks up the nightvision overlay and grain materials through the asset database and errors if missing. | string 14145D6C0; callee DB_FindXAssetHeader"
+  },
+  {
+   "address": "140E16A90",
+   "name": "R_CreateSkinningTensionBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the skinning tension view, buffer and read-write view GPU resources. | string 141562880"
+  },
+  {
    "address": "140E20080",
    "name": "R_InitReflectionInstanceBuffers",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Allocates the ReflectionInstanceData and ReflectionInstanceView buffers. | string 141562A00"
+  },
+  {
+   "address": "140E20140",
+   "name": "R_CreateReflectionGridBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the ReflectionGridData buffer with its view and read-write view. | string 141562A30"
+  },
+  {
+   "address": "140E22180",
+   "name": "R_CreateReflectionProbeLightGridBuffers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the reflection probe light grid sampling request buffer and its constant buffer. | string 141562C80"
+  },
+  {
+   "address": "140E23800",
+   "name": "R_RegisterReflectionProbeDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the r_reflectionProbeLightingStagesPerFrame int dvar. | string 141562D68; callee Dvar_RegisterInt"
   },
   {
    "address": "140E26880",
@@ -8461,12 +9153,28 @@
    "evidence": "Adds the surfaces of a brush model to the renderer, using the profile label of the same name. | string 141564688; callee hook_renderer_140E4B0B0"
   },
   {
+   "address": "140E2C6A0",
+   "name": "R_AddBModelSurfacesCamera",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds brush model surfaces for the camera, with a motion blur variant, to the render list. | string 141564668"
+  },
+  {
    "address": "140E2CCE0",
    "name": "R_AddDObjSurfaces",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Adds the surfaces of a skinned object to the renderer, using the profile label of the same name. | string 141564740; callee hook_renderer_140E4B0B0"
+  },
+  {
+   "address": "140E2D000",
+   "name": "R_AddDObjSurfacesCamera",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds dobj surfaces for the camera, with a motion blur variant, to the render list. | string 141564728"
   },
   {
    "address": "140E30360",
@@ -8477,6 +9185,46 @@
    "evidence": "Builds the xmodel surface list for the renderer, profiled under its own tag string. | string 141564710; callee hook_renderer_140E4B0B0"
   },
   {
+   "address": "140E30550",
+   "name": "R_AddXModelSurfacesCamera",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Adds xmodel surfaces for the camera, with a motion blur variant, to the render list. | string 1415646F0"
+  },
+  {
+   "address": "140E34060",
+   "name": "R_ResolveScene",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Waits for the render thread through R_SyncRenderThread and then resolves the scene, per its debug label. | string 141564758; callee R_SyncRenderThread"
+  },
+  {
+   "address": "140E40530",
+   "name": "R_LoadSunFile",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a per-map sun definition file through the filesystem and frees it afterwards. | string 141564E80; callee FS_ReadFile"
+  },
+  {
+   "address": "140E405A0",
+   "name": "R_RegisterSunDvars",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the sun sprite shader, size and flare dvars with the dvar system. | string 141564840; callee Dvar_RegisterFloat"
+  },
+  {
+   "address": "140E41080",
+   "name": "R_QueueSparkSurface",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Queues a spark surface entry into a fixed-size renderer buffer, with a renderer fallback when full. | string 141564EA0; callee hook_renderer_140E4B0B0"
+  },
+  {
    "address": "140E45ED0",
    "name": "R_ErrorInvalidCodeTexture",
    "kind": "function",
@@ -8485,12 +9233,76 @@
    "evidence": "Raises a fatal error when a code texture index is not valid. | string 141564F20; callee Com_Error"
   },
   {
+   "address": "140E4B060",
+   "name": "R_RegisterWarningRepeatDvar",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the per-frame warning repeat delay dvar. | string 141567878; callee Dvar_RegisterFloat"
+  },
+  {
    "address": "140E56D60",
    "name": "R_InitRenderTargetNames",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Fills a table of named render target and sampler strings such as postEffect0, sceneAlbedo and smaaEdges. | string 141568950"
+  },
+  {
+   "address": "140E5E9C0",
+   "name": "R_RunOccQueryPass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the occlusion query pass under its debug label, gated by a renderer flag. | string 141569530"
+  },
+  {
+   "address": "140E60D30",
+   "name": "R_RunInPlaceBlurCopy",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the in-place blur copy post pass under its debug label. | string 1415695C0"
+  },
+  {
+   "address": "140E63BD0",
+   "name": "R_RunPostFx",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the post-processing chain of colour targets, logging from the postfx source file. | string 14156A168"
+  },
+  {
+   "address": "140E69440",
+   "name": "R_ClassifyWaterSheeting",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns a water sheeting mode from the water and analog parameter values. | string 14156A0F0; callee hook_renderer_140E4B0B0"
+  },
+  {
+   "address": "140E69600",
+   "name": "R_CreateSmaaWorkQueues",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the SMAA work queue and indirect argument buffers with their view labels. | string 141569FF0; callee hook_dedicated_1405F0790"
+  },
+  {
+   "address": "140E6BA10",
+   "name": "R_RenderExpShadowDepth",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Renders exponential shadow map depth for a light, under its debug label. | string 14156A798; callee hook_renderer_140E4B0B0"
+  },
+  {
+   "address": "140E6CCC0",
+   "name": "R_CreateSpotShadowTargets",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Creates the spot shadow array render target and its downsampling constant buffer. | string 14156A1C8"
   },
   {
    "address": "140E758B0",
@@ -8603,7 +9415,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Resets an avoidance state block to default values with NaN sentinels and random-scaled radii. | caller PlayerCmd_setavoidanceradius"
+   "evidence": "Resets an avoidance state block to default values with NaN sentinels and random-scaled radii. | caller PlayerCmd_setavoidanceradius",
+   "review": "agree"
   },
   {
    "address": "140EF5D90",
@@ -8630,12 +9443,60 @@
    "evidence": "Submits a task graph to the task scheduler; the function's own name string is referenced. | string 141578100"
   },
   {
+   "address": "140F05A70",
+   "name": "Hk_DotWriteNode",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes one graphviz DOT node line with label and peripheries attributes. | string 141578148; string 141578128"
+  },
+  {
    "address": "140F08980",
    "name": "Hk_ReportError",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Formats a Havok error message for hkError.cpp and breaks into the debugger or aborts. | string 1415787C8"
+  },
+  {
+   "address": "140F0B7D0",
+   "name": "Hk_GetNextThreadJob",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled TtGetNextJob: fetches the next task job for a thread from its job queue. | string 141578940"
+  },
+  {
+   "address": "140F0F730",
+   "name": "Hk_ReleaseTaskSemaphore",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled TtReleaseSemaphore: releases a waiting task thread by setting its semaphore flag. | string 14149E010"
+  },
+  {
+   "address": "140F0FEB0",
+   "name": "Hk_FinishTaskAndGetNext",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled Tt/FinishTaskAndGetNext: marks the current task finished and fetches the next one. | string 14149E078"
+  },
+  {
+   "address": "140F12DD0",
+   "name": "Hk_ClassifyTypeName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Maps a Havok type-name prefix (enum, flags, hkArray, hkStringPtr...) to its type kind code. | string 141578F18"
+  },
+  {
+   "address": "140F160D0",
+   "name": "Hk_HardwareInfoInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes hkHardwareInfo, reading the CPU vendor and failing on unknown vendors. | string 141528658; string 141579208"
   },
   {
    "address": "140F163D0",
@@ -8646,12 +9507,92 @@
    "evidence": "Counts physical cores through GetLogicalProcessorInformation, capped at twelve, falling back to the processor count. | string 141579268; string 1415285F8"
   },
   {
+   "address": "140F1A5E0",
+   "name": "Hk_WriteStackTrace",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Writes the stack trace of a captured context, or the No stack trace text when none exists. | string 1415795B8"
+  },
+  {
+   "address": "140F1AB20",
+   "name": "Hk_ReportModuleFileName",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Gets the executable file name with GetModuleFileNameA and passes it formatted as Win32 to a callback. | string 1415799F0"
+  },
+  {
    "address": "140F1AD80",
    "name": "Havok_LoadStackTracer",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Loads dbghelp and kernel32 and resolves the Sym and StackWalk64 entry points for the Havok stack tracer. | string 141579598"
+  },
+  {
+   "address": "140F1F700",
+   "name": "Hk_ResolveVirtualObjectClass",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Finds the most derived class of a virtual object; on failure reports the error and returns HK_NULL. | string 141579F88"
+  },
+  {
+   "address": "140F23460",
+   "name": "Hk_StartupWinsock",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Calls WSAStartup once and reports a fatal error when it fails. | string 14157A1B0"
+  },
+  {
+   "address": "140F2CDD0",
+   "name": "Hk_GetMemberSize",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Returns the byte size of a class member by its type, recursing into arrays and structures. | string 14157B130"
+  },
+  {
+   "address": "140F2E120",
+   "name": "Hk_ValidatePackfileHeader",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a packfile header magic, pointer size, endian and padding against this platform. | string 14157B1F8"
+  },
+  {
+   "address": "140F30DC0",
+   "name": "Hk_CheckPackfileVersion",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Reads a packfile header and checks its hk_2013.2 version string. | string 14157B7D0"
+  },
+  {
+   "address": "140F36EF0",
+   "name": "Hk_BuildDebugDisplayGeometry",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Builds debug display geometry from a source list and reports an error when a source has no geometry. | string 14157C210"
+  },
+  {
+   "address": "140F47A70",
+   "name": "Hk_ValidateSimdTree",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks SimdTree node invariants: node 0 invalid, AABB bounds valid, node index in range. | string 141580F70"
+  },
+  {
+   "address": "140F4A8F0",
+   "name": "Hk_SimdTreeAllocNode",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Allocates a node in the SimdTree node array under a lock, growing the array when it is full. | string 141581150"
   },
   {
    "address": "140F4EFD0",
@@ -8668,6 +9609,54 @@
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Converts a Havok mesh vertex buffer between vertex formats, erroring on unsupported pairs. | string 1415883B8"
+  },
+  {
+   "address": "140FB8550",
+   "name": "Hk_CompoundShapeEnsureAabb",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a compound shape for enabled instances and sets a dummy AABB when it has none. | string 141588830"
+  },
+  {
+   "address": "140FB9C10",
+   "name": "Hk_BuildCompoundAabbTree",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the compound tree build phases: insert AABBs, rebuild the SAH tree and map instances. | string 1415887F8"
+  },
+  {
+   "address": "140FDD040",
+   "name": "Phys_CompoundShape_SetDummyAabb",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets a dummy AABB on a compound shape that has no enabled or no instances, per its two warning messages. | string 141588830; string 141588880"
+  },
+  {
+   "address": "141013E50",
+   "name": "Phys_StaticMeshTree_BuildChecked",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the mesh build, removes or marks degenerate triangles, promotes vertices, and prints build statistics. | string 14158A3A8; string 14158A3E0"
+  },
+  {
+   "address": "141016010",
+   "name": "Phys_StaticMeshInput_RemoveDegenerateTriangles",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Removes degenerated triangles from the input geometry, as its single message states. | string 14158A7A0"
+  },
+  {
+   "address": "141018360",
+   "name": "Phys_MeshCompress_PromoteVertices",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Promotes vertices to satisfy the compression error constraint and reports how many were promoted. | string 14158A7E0; string 14158A7F0"
   },
   {
    "address": "141079AB0",
@@ -8742,12 +9731,44 @@
    "evidence": "Builds the solve task pair and queues the body and constraint solve jobs. | string 14158BFE8"
   },
   {
+   "address": "14108D380",
+   "name": "Phys_ActionManagerInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the action manager vtable and fields, then registers its callbacks under the ActionManager name. | string 14158C528"
+  },
+  {
    "address": "14109BA50",
    "name": "Phys_BodyBufferAlloc",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Takes a free body slot from the body buffer and initialises it, failing when the buffer is full. | string 141599820"
+  },
+  {
+   "address": "14109DA30",
+   "name": "Phys_MaterialLibraryInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Sets the material library vtable and fields, then fills the preset trigger materials. | string 141599890"
+  },
+  {
+   "address": "14109E8E0",
+   "name": "Phys_ConstraintBufferAlloc",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Takes a constraint slot from the free list, or reports that the constraint buffer is full and asserts. | string 1415998F8"
+  },
+  {
+   "address": "14109FFF0",
+   "name": "Phys_ShapeManagerInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Stores the shape manager owner and registers its callbacks under the hknpShapeManager name. | string 141599960"
   },
   {
    "address": "1410A04E0",
@@ -8774,6 +9795,22 @@
    "evidence": "Wraps a physics world shape cast in its timing tag and forwards it to the world vtable. | string 141599AD0"
   },
   {
+   "address": "1410A0E80",
+   "name": "Phys_WorldPointQuery",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs a point query on the physics world inside its profiler scope, dispatching through a vtable call. | string 141599AE8"
+  },
+  {
+   "address": "1410A0F50",
+   "name": "Phys_WorldGetClosestPoints",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs a closest-points query on the physics world inside its profiler scope, dispatching through a vtable call. | string 141599B00"
+  },
+  {
    "address": "1410A5BB0",
    "name": "Phys_GetClosestPoints",
    "kind": "function",
@@ -8790,6 +9827,14 @@
    "evidence": "Profiled update step run before collision detection, named by its task label. | string 14159A5F0"
   },
   {
+   "address": "1410B5A90",
+   "name": "Phys_DoVehicle",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the vehicle step in its profiler scope: updates components, then applies the result. | string 1414A1F38"
+  },
+  {
    "address": "1410B5C60",
    "name": "Phys_ApplyVehicleForces",
    "kind": "function",
@@ -8798,12 +9843,44 @@
    "evidence": "Vehicle task that applies the forces of vehicle bodies. | string 14159A620"
   },
   {
+   "address": "1410B6190",
+   "name": "Phys_UpdateComponents",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Updates the physics components inside its profiler scope, filling local buffers for the vehicle step. | string 1414A1F48"
+  },
+  {
    "address": "1410B6470",
    "name": "Phys_SimulateVehicle",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Vehicle simulation task that steps the vehicle state. | string 14159A608"
+  },
+  {
+   "address": "1410BBA90",
+   "name": "Phys_MotionBufferAlloc",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Takes a motion slot from the free list, or reports that the motion buffer is full and asserts. | string 14159A7B8"
+  },
+  {
+   "address": "1410C5100",
+   "name": "Phys_ConstraintCollisionFilterInit",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes the constraint collision filter and registers its two callbacks under its name. | string 141591460"
+  },
+  {
+   "address": "1410CA600",
+   "name": "Phys_DescribeMotionWeldTOICommand",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Formats a motion weld TOI command's body ids, normal and four positions into a debug string. | string 14159B8C8"
   },
   {
    "address": "1410D16F0",
@@ -8822,12 +9899,100 @@
    "evidence": "Post-solve task that runs deactivation and island updates after the solver. | string 14158C018"
   },
   {
+   "address": "1410D27F0",
+   "name": "Phys_CleanInactiveCaches",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the inactive-cache cleanup of the collide stage inside its profiler scope. | string 14159BDA0"
+  },
+  {
+   "address": "1410D29F0",
+   "name": "Phys_ProcessSecondRoundResults",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Processes the second round of collide results inside its profiler scope. | string 14159BD10"
+  },
+  {
+   "address": "1410D2B10",
+   "name": "Phys_ProcessFirstRoundResults",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Processes the first round of collide results inside its profiler scope. | string 14159BCA8"
+  },
+  {
    "address": "1410F1930",
    "name": "Phys_PrepareSecondRoundNarrowPhase",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Prepares the second-round narrow phase, activation and constraint setup for the step. | string 14159E248"
+  },
+  {
+   "address": "1410F4CB0",
+   "name": "Phys_RegisterManifoldTimers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the NP manifold timer entries, with and without borders, in the profiler. | string 14159E998"
+  },
+  {
+   "address": "1410F5FD0",
+   "name": "Phys_RegisterShapeTimers",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the NP shape timer entries, normal and low detail, in the profiler. | string 14159EB50"
+  },
+  {
+   "address": "1410F8AE0",
+   "name": "Phys_UpdateTransforms",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiler scope TtUpdateTransforms, then counts transforms per body group. | string 1414A1620"
+  },
+  {
+   "address": "1410FDE50",
+   "name": "Phys_RegisterSnapshotGrabs",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Registers the two NP world snapshot grab menu entries (binary and xml tagfile). | string 14159F6A0"
+  },
+  {
+   "address": "141101820",
+   "name": "Phys_CollideConvexConvex",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled convex vs convex contact query with rotation and position limit messages. | string 14159FE08"
+  },
+  {
+   "address": "141101E30",
+   "name": "Phys_CollideConvexVsComposite",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled convex vs composite query, AABB query and hit count. | string 14159FEE8"
+  },
+  {
+   "address": "1411020A0",
+   "name": "Phys_CollideCompositeVsComposite",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled composite vs composite query with AABB check and hit count. | string 14159FF00"
+  },
+  {
+   "address": "141125D80",
+   "name": "Phys_ValidateBodyAllocation",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Asserts the Havok body allocator array is still valid before a step. | string 1415B32C0"
   },
   {
    "address": "1411260E0",
@@ -8854,12 +10019,36 @@
    "evidence": "Updates the list of allocated body indices for the Fx allocator. | string 1415B3EF0"
   },
   {
+   "address": "14112E090",
+   "name": "Phys_SolveConstraint",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Solves one Havok FX constraint and asserts on an invalid constraint. | string 1415B4048"
+  },
+  {
    "address": "141135CC0",
    "name": "Phys_FxResolveEffect",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Looks up the required Fx effect in the pipeline and stores it, raising an error when it is missing. | string 1415B3CB0"
+  },
+  {
+   "address": "14113CC80",
+   "name": "Phys_SolveContacts",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Solves Havok FX contacts, asserting on an invalid OOBB. | string 1415B4980"
+  },
+  {
+   "address": "1411502F0",
+   "name": "Phys_InitEventProcessor",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initializes the Havok FX PhysicsEventProcessor vtable, buffers and handlers. | string 1415B4DA0"
   },
   {
    "address": "141150700",
@@ -8870,12 +10059,100 @@
    "evidence": "Fx task that updates deactivation groups, named by its profiler label. | string 1415B4DD0"
   },
   {
+   "address": "141159040",
+   "name": "Phys_ComputeBoundingSpheres",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Profiled bounding sphere computation and static body transfer before collision. | string 1415B5B10"
+  },
+  {
+   "address": "141162B60",
+   "name": "Phys_HkfxPhysicsShape_Construct",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Constructs the physics-FX shape, sets its vtable and looks up the required effect, failing with a fatal error if missing. | string 1415B3CB0"
+  },
+  {
+   "address": "1411631C0",
+   "name": "Phys_HkfxPhysicsShape_ConstructComposite",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Composite variant of the physics-FX shape constructor: sets the composite flag and resolves the required effect. | string 1415B3CB0"
+  },
+  {
    "address": "141169300",
    "name": "Phys_FxValidateLicense",
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
    "evidence": "Checks the Havok Fx product key and reports when it is invalid or expired. | string 1415B6560"
+  },
+  {
+   "address": "14116A620",
+   "name": "Phys_HkfxClosestPointsQuery",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Records a profiler event for the closest-points query and forwards the body data to the physics-FX query. | string 1415B67E8"
+  },
+  {
+   "address": "141170060",
+   "name": "Phys_HkfxPressureSolve",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the pressure solver stage of the physics-FX step, with profiling markers and a Jacobian buffer check. | string 1415B6850"
+  },
+  {
+   "address": "141170EB0",
+   "name": "Phys_HkfxPostSolve",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Runs the post-solve stage of the physics-FX step: boundaries, core distance and divergence passes. | string 1415B6970"
+  },
+  {
+   "address": "141172D20",
+   "name": "Font_GlyphDictLookup",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Resolves the glyph dictionary object of a font through its loader callback, caching the result on the font. | string 1415B6B30"
+  },
+  {
+   "address": "141177030",
+   "name": "Font_LoadTrueTypeOrCff",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Loads an embedded font table, choosing the TrueType or CFF path from the table signature. | string 1415B6B18"
+  },
+  {
+   "address": "141187C70",
+   "name": "Font_HasKaiShoFace",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Checks a fixed list of up to eight font face names and reports whether the KaiSho face is present. | string 1415B75D0"
+  },
+  {
+   "address": "14118D9C0",
+   "name": "Font_InitType1Face",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Initialises a Type 1 font face from a PostScript font header, reading its font data and offsets. | string 1415B8918"
+  },
+  {
+   "address": "14118E640",
+   "name": "Font_ScanType1Dictionary",
+   "kind": "function",
+   "by": "haiku",
+   "date": "2026-11-30",
+   "evidence": "Scans Type 1 font dictionary tokens such as the end-of-font and font directory markers, with a strncmp per token. | string 1415B8980"
   },
   {
    "address": "1411CB6D0",
@@ -9495,7 +10772,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Single-precision arcsine with a domain error path, called from the GScr_asin script builtin. | caller GScr_asin; callee _handle_nanf"
+   "evidence": "Single-precision arcsine with a domain error path, called from the GScr_asin script builtin. | caller GScr_asin; callee _handle_nanf",
+   "review": "agree"
   },
   {
    "address": "1412C9C3C",
@@ -9503,7 +10781,8 @@
    "kind": "function",
    "by": "haiku",
    "date": "2026-11-30",
-   "evidence": "Single-precision floating-point remainder (fmod) with NaN and domain error handling. | caller GScr_bbreportspawntypes; callee _handle_nanf"
+   "evidence": "Single-precision floating-point remainder (fmod) with NaN and domain error handling. | caller GScr_bbreportspawntypes; callee _handle_nanf",
+   "review": "agree"
   },
   {
    "address": "1412D7500",

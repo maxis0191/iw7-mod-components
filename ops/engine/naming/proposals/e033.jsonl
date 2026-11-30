@@ -1,0 +1,18 @@
+{"address":"140F05A70","name":"Hk_DotWriteNode","evidence":[{"kind":"string","addr":"141578148"},{"kind":"string","addr":"141578128"}],"reason":"Writes one graphviz DOT node line with label and peripheries attributes."}
+{"address":"140F0B7D0","name":"Hk_GetNextThreadJob","evidence":[{"kind":"string","addr":"141578940"}],"reason":"Profiled TtGetNextJob: fetches the next task job for a thread from its job queue."}
+{"address":"140F0F730","name":"Hk_ReleaseTaskSemaphore","evidence":[{"kind":"string","addr":"14149E010"}],"reason":"Profiled TtReleaseSemaphore: releases a waiting task thread by setting its semaphore flag."}
+{"address":"140F0FEB0","name":"Hk_FinishTaskAndGetNext","evidence":[{"kind":"string","addr":"14149E078"}],"reason":"Profiled Tt/FinishTaskAndGetNext: marks the current task finished and fetches the next one."}
+{"address":"140F12DD0","name":"Hk_ClassifyTypeName","evidence":[{"kind":"string","addr":"141578F18"}],"reason":"Maps a Havok type-name prefix (enum, flags, hkArray, hkStringPtr...) to its type kind code."}
+{"address":"140F160D0","name":"Hk_HardwareInfoInit","evidence":[{"kind":"string","addr":"141528658"},{"kind":"string","addr":"141579208"}],"reason":"Initializes hkHardwareInfo, reading the CPU vendor and failing on unknown vendors."}
+{"address":"140F1A5E0","name":"Hk_WriteStackTrace","evidence":[{"kind":"string","addr":"1415795B8"}],"reason":"Writes the stack trace of a captured context, or the No stack trace text when none exists."}
+{"address":"140F1AB20","name":"Hk_ReportModuleFileName","evidence":[{"kind":"string","addr":"1415799F0"}],"reason":"Gets the executable file name with GetModuleFileNameA and passes it formatted as Win32 to a callback."}
+{"address":"140F1F700","name":"Hk_ResolveVirtualObjectClass","evidence":[{"kind":"string","addr":"141579F88"}],"reason":"Finds the most derived class of a virtual object; on failure reports the error and returns HK_NULL."}
+{"address":"140F23460","name":"Hk_StartupWinsock","evidence":[{"kind":"string","addr":"14157A1B0"}],"reason":"Calls WSAStartup once and reports a fatal error when it fails."}
+{"address":"140F2CDD0","name":"Hk_GetMemberSize","evidence":[{"kind":"string","addr":"14157B130"}],"reason":"Returns the byte size of a class member by its type, recursing into arrays and structures."}
+{"address":"140F2E120","name":"Hk_ValidatePackfileHeader","evidence":[{"kind":"string","addr":"14157B1F8"}],"reason":"Checks a packfile header magic, pointer size, endian and padding against this platform."}
+{"address":"140F30DC0","name":"Hk_CheckPackfileVersion","evidence":[{"kind":"string","addr":"14157B7D0"}],"reason":"Reads a packfile header and checks its hk_2013.2 version string."}
+{"address":"140F36EF0","name":"Hk_BuildDebugDisplayGeometry","evidence":[{"kind":"string","addr":"14157C210"}],"reason":"Builds debug display geometry from a source list and reports an error when a source has no geometry."}
+{"address":"140F47A70","name":"Hk_ValidateSimdTree","evidence":[{"kind":"string","addr":"141580F70"}],"reason":"Checks SimdTree node invariants: node 0 invalid, AABB bounds valid, node index in range."}
+{"address":"140F4A8F0","name":"Hk_SimdTreeAllocNode","evidence":[{"kind":"string","addr":"141581150"}],"reason":"Allocates a node in the SimdTree node array under a lock, growing the array when it is full."}
+{"address":"140FB8550","name":"Hk_CompoundShapeEnsureAabb","evidence":[{"kind":"string","addr":"141588830"}],"reason":"Checks a compound shape for enabled instances and sets a dummy AABB when it has none."}
+{"address":"140FB9C10","name":"Hk_BuildCompoundAabbTree","evidence":[{"kind":"string","addr":"1415887F8"}],"reason":"Runs the compound tree build phases: insert AABBs, rebuild the SAH tree and map instances."}

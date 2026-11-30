@@ -1,0 +1,26 @@
+{"address":"14040A320","verdict":"agree","note":"Switches on the type code, parses the text and pushes int, float, vec3 or string to the script stack."}
+{"address":"140492360","verdict":"agree","note":"Sends gamesavestart, runs the save commit, then sends gamesaved or gamesavefailed to clients."}
+{"address":"1405382E0","verdict":"unsure","note":"Gated on game state; sends a request built with a call_of_duty_news tag, not clearly an account creation."}
+{"address":"140614EF0","verdict":"disagree","note":"Handles a captured key press: unbinds and binds the key to a command, then notifies Lua key_bound; it does not just look up.","better":"LUI_BindCapturedKeyForCmd"}
+{"address":"140B211A0","verdict":"agree","note":"Registers gamename, g_password, g_inactivity, g_deadChat and other game dvars via Dvar_RegisterString/Int/Bool."}
+{"address":"140B84500","verdict":"agree","note":"Shuffles news rows of the default feed image table and returns the image name of a picked row."}
+{"address":"140B8D4F0","verdict":"agree","note":"Quit shutdown sequence: stops sounds, frees disk_cache, shuts down subsystems."}
+{"address":"140C0B320","verdict":"agree","note":"Converts a script parameter to a string, lowercases it and interns it as the new script string."}
+{"address":"140C0B710","verdict":"agree","note":"Validates a script parameter as an entity object and pushes its entity ref, else raises a script error."}
+{"address":"140C0BED0","verdict":"agree","note":"Bounds-checks a script variable index, returns its 16-byte entry address, else raises a script error."}
+{"address":"140C12720","verdict":"agree","note":"Stores map center and bounds, publishes center as config string 0xd86 via SV_SetConfigString."}
+{"address":"140C132E0","verdict":"agree","note":"Stops sounds and queues a 'map <name>' command into Cbuf after an optional local server check."}
+{"address":"140C45230","verdict":"agree","note":"Converts a script array into up to 1024 valid entity ids, raising a script error on invalid entries."}
+{"address":"140C54300","verdict":"agree","note":"Builds one message with fixed type byte 0x59 and sends it to every client in active state."}
+{"address":"140C54790","verdict":"agree","note":"Builds the same fixed-type message and sends it to a single client."}
+{"address":"140C6EFD0","verdict":"agree","note":"Queues a save request in a 3-slot table, returning error codes when busy, full or disallowed."}
+{"address":"140C714B0","verdict":"agree","note":"Clears transient start-point flags for entries whose state no longer matches."}
+{"address":"140CA5530","verdict":"agree","note":"Checks sound system init, looks up the alias by name and returns its entry or 0."}
+{"address":"140CDA970","verdict":"agree","note":"Finds the nearest spline segment to a point and returns its index and fraction along it."}
+{"address":"140CDAF70","verdict":"agree","note":"Evaluates a spline segment at a fraction parameter and writes the position vector."}
+{"address":"140CDB3E0","verdict":"agree","note":"Reads the position vector of one spline node by index into the output."}
+{"address":"140CDB570","verdict":"agree","note":"Returns the first nonzero id field among a spline's nodes, or 0 when none is set."}
+{"address":"140CDE4C0","verdict":"agree","note":"Wraps a degree value into [0,360) by modulo arithmetic on the float."}
+{"address":"140CEAB00","verdict":"agree","note":"Looks up a dvar by checksum, returns its value as string, or the default when absent."}
+{"address":"140CEAD80","verdict":"agree","note":"Iterates external dvar name/value pairs; sets matching dvars and creates External Dvar entries otherwise."}
+{"address":"140CFAEA0","verdict":"agree","note":"Compares two C strings and returns 0 when equal, 1 or -1 by sign of the first difference."}
