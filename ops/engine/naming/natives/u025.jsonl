@@ -1,0 +1,15 @@
+{"address":"140B03D00","guess":"takes no arg; if self's record flag at +0xc is negative, calls a release helper on it and a cleanup thunk","confidence":"low"}
+{"address":"140481260","guess":"takes no args; clears bit 4 of the flags at +0x18 in self's state block and zeroes the global counter DAT_143c9e16c","confidence":"medium"}
+{"address":"140481140","guess":"takes 0 or 1 arg; sets bit 4 of self's state flags, and with an int arg fills a global list of up to 6 values for that id","confidence":"low"}
+{"address":"140B41F00","guess":"returns a float: 0 unless a check on self passes, then the float from a getter on self with selector 2","confidence":"low"}
+{"address":"140B46990","guess":"returns a float: 0 unless a check on self passes, then the float from a second getter on self with selector 2","confidence":"low"}
+{"address":"140B3D140","guess":"takes one int arg; sets bit 0x80 of the word at +0x51bc in self's state block when nonzero, clears it when zero","confidence":"high"}
+{"address":"1403E1B60","guess":"takes an int selector; traces a 64-unit segment centred on self along a direction and returns a constant string: clear, blocked, or another for selector 1","confidence":"low"}
+{"address":"1403E3370","guess":"takes one int flag; sets a boolean on self's sub-object at +0x1320 through a vtable call, true when the flag is nonzero","confidence":"low"}
+{"address":"1403E05D0","guess":"avoidance setter: reads the avoid data of self's sub-object at +0x1320, overrides it with optional numeric args 0 to 2, and writes it back","confidence":"low"}
+{"address":"140B53C90","guess":"takes a vector arg 0 and a float arg 1; sets self's vector at +0x34 to the vector normalized and scaled by the float, then calls an apply helper","confidence":"medium"}
+{"address":"140B428A0","guess":"takes strings 0 and 1, optional strings 2 to 5 and optional entity 6; hashes the strings and passes them with the entity to a handler on self's +0x4d4 record","confidence":"low"}
+{"address":"140B430B0","guess":"takes no args; calls a reset helper on self's +0x4d4 sub-record, the one that the call with strings fills","confidence":"low"}
+{"address":"14042EBA0","guess":"vehicle only; takes an int arg; sets the bool at +0x2b1 of the vehicle state to true when the arg equals 1","confidence":"medium"}
+{"address":"14042EB20","guess":"vehicle only; takes an int arg; sets the bool at +0x2b0 of the vehicle state to true when the arg equals 1","confidence":"medium"}
+{"address":"1404705A0","guess":"takes one 32-bit arg 0 (int or float bits) and stores it at offset 0x1eec of self's client record","confidence":"medium"}

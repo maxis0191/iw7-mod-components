@@ -1,0 +1,15 @@
+{"address":"1404729B0","guess":"self: if the client's short at +0x1878 is set, calls a client helper (FUN_140469510); no args","confidence":"low"}
+{"address":"140B0E5A0","guess":"optional string arg 0 'enemy' or 'friendly' (default friendly); flags self for 3 s and sends a bit mask of matching clients","confidence":"medium"}
+{"address":"140B55A80","guess":"3 string args: a sound alias, then two strings resolved to an index; sends a sound temp event from self, errors if alias missing","confidence":"medium"}
+{"address":"140B01B20","guess":"self: clears bit 0x400 in the player's client flag word at +0x88c; no args","confidence":"low"}
+{"address":"14049C330","guess":"self: zeroes the per-player slot in global table DAT_145688300 for self's entity number; no args","confidence":"low"}
+{"address":"140B56EC0","guess":"arg0 int, arg1 means-of-death index, arg2 weapon name; runs a weapon damage routine on self and returns its int result","confidence":"low"}
+{"address":"140B35EA0","guess":"self: clears bit 0x2 of the player's client flag word at +0x1c; no args","confidence":"medium"}
+{"address":"140B36560","guess":"arg0 int: stores a bool (arg != 0) at client +0x5228; errors unless client flag bit 0x4 is set","confidence":"medium"}
+{"address":"140B362D0","guess":"arg0 int: sets or clears bit 0x8 of client flag word +0x1c by arg != 0; errors unless client bit 0x4 is set","confidence":"medium"}
+{"address":"14049BFF0","guess":"self: clears bit 0x40 of the player's client flag word at +0x1c; no args","confidence":"medium"}
+{"address":"14049BF40","guess":"self: sets bit 0x40 of the player's client flag word at +0x1c; no args","confidence":"medium"}
+{"address":"14049C0A0","guess":"arg0 int: sets or clears bit 0x80 of the client flag word +0x1c according to arg != 0","confidence":"medium"}
+{"address":"140B57A40","guess":"needs game-mode feature 0x15; sets client mask +0x284 to 0x7ff if arg0 is undefined, else to an int from the args","confidence":"low"}
+{"address":"14049C2B0","guess":"arg0 vector: stores it in self's entity-number slot of global table DAT_145688300 and marks that slot used","confidence":"medium"}
+{"address":"140B014D0","guess":"arg0 int effect id, arg1 vector origin, optional arg2/arg3 vectors; plays a script effect hidden from self","confidence":"medium"}

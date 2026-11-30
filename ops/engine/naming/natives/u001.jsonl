@@ -1,0 +1,15 @@
+{"address":"14046F690","guess":"returns an int from a player-state lookup on self (engine call FUN_14045fc80); takes no args, the lookup's meaning is unclear","confidence":"low"}
+{"address":"1404727F0","guess":"arg 0 vector; sets self's stored vector to a linked entity's position plus an offset, then returns the check's output vector when it passes","confidence":"low"}
+{"address":"1404728F0","guess":"args: vector 0, vector 1; sets self's stored vector from arg 1, runs the check on arg 0 and returns the check's output vector when it passes","confidence":"medium"}
+{"address":"140B36DA0","guess":"args: vector 0, float 1, const strings 2 and up (max 4); runs a move-style check from self's origin, returns its output vector when it passes","confidence":"low"}
+{"address":"140B375E0","guess":"args: vector 0, vector 1, int 2, strings 3 and up; stores vector 1 on self, runs the check from self's origin, returns its vector if it passes","confidence":"low"}
+{"address":"140473730","guess":"args: vector 0, float 1, int 2; runs an engine check on self with the float and the int as a flag, returns its int result","confidence":"low"}
+{"address":"140B0B270","guess":"arg 0 int delay; copies self's agent and animation state into a new engine command timed at now plus delay, links it to a reserved scriptable when one exists","confidence":"low"}
+{"address":"140473640","guess":"arg 0 client; returns 1 if that client is in self's tracked list and lies in front of self (positive 2D dot of the direction vectors), else 0","confidence":"medium"}
+{"address":"140480230","guess":"no args; clears flag bit 0x02000000 in self's state word at +0x14; no return value, the opposite of the setter at 1404801E0","confidence":"medium"}
+{"address":"1404802E0","guess":"no args; clears bit 0x1 of self's state word at +0x18; no return value","confidence":"medium"}
+{"address":"140480110","guess":"no args; clears bit 0x1 of self's state word at +0x14; no return value","confidence":"medium"}
+{"address":"140B58110","guess":"arg 0 entity; must be a script_model (else script error); sets bit 0x40000000 in its word at +0x1c8, either way","confidence":"medium"}
+{"address":"1404801E0","guess":"no args; sets flag bit 0x02000000 in self's state word at +0x14; no return value, the opposite of 140480230","confidence":"medium"}
+{"address":"14047FF30","guess":"arg 0 int; stores nonzero as a boolean byte at self offset 0x6b7a; no return value","confidence":"medium"}
+{"address":"140470360","guess":"arg 0 int; stores nonzero as a boolean at +0x2d of a sub-object of self (FUN_140453a20); self must be in state 1 at +0x19f8 else script error","confidence":"low"}

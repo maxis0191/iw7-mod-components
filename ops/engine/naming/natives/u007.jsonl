@@ -1,0 +1,15 @@
+{"address":"14049C920","guess":"updates a named player record: arg 1 lowercase string, args 2-3 vectors, int args 4-7 set flag bits 2,4,8,1; optional arg 8 matching a jostle string sets bit 16","confidence":"medium"}
+{"address":"140B5ACB0","guess":"adds a life entry to the player's data-driven lives array (lifeCount, capped at 0x1db) from int args 0,2,3,4 and a vector; needs at least 5 args","confidence":"low"}
+{"address":"140473B30","guess":"returns an int state read from self's entity object (slot table, stride 0x3f8); errors if self is not a live entity","confidence":"low"}
+{"address":"140473B80","guess":"returns a different int state read from self's entity object, same slot lookup as its sibling; errors if self is not live","confidence":"low"}
+{"address":"140B37430","guess":"returns an int test of self's origin against client arg 0 through self's client object (probably visibility or reach); errors if no client","confidence":"low"}
+{"address":"14048DFC0","guess":"sends action code 5 to self's slot object, found by entity number; errors if self is not in use","confidence":"low"}
+{"address":"140480060","guess":"clears bit 0x40 in self's client flags at offset 0x88c; errors if self is not in use","confidence":"medium"}
+{"address":"140480010","guess":"sets bit 0x40 in self's client flags at offset 0x88c; errors if self is not in use","confidence":"medium"}
+{"address":"14049BD30","guess":"clears bit 0x800000 in self's entity flags at offset 0x14; errors if self is not in use","confidence":"medium"}
+{"address":"14049BC50","guess":"sets bit 0x800000 in self's entity flags at offset 0x14; errors if self is not in use","confidence":"medium"}
+{"address":"14049BE90","guess":"clears bit 0x1000000 in self's entity flags at offset 0x14; errors if self is not in use","confidence":"medium"}
+{"address":"14049BDE0","guess":"sets bit 0x1000000 in self's entity flags at offset 0x14; errors if self is not in use","confidence":"medium"}
+{"address":"140B600E0","guess":"resets a script mover (model, brushmodel, origin, weapon, light, vehicle) to vector arg 0 origin, optional vector arg 1 angles; state 10, time stamped","confidence":"medium"}
+{"address":"140B606F0","guess":"applies a physics impulse to a type-3 body entity: vector arg 0 is the point, vector arg 1 the direction scaled by its length; syncs self transform first","confidence":"low"}
+{"address":"140B5F050","guess":"syncs self's origin and angles into its two physics instances (ids from the entity); errors if either id is missing","confidence":"medium"}

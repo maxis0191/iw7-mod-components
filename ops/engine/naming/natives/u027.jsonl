@@ -1,0 +1,15 @@
+{"address":"140498550","guess":"returns an int from FUN_140043b20 for self when self has a client or record; script error otherwise; takes no args","confidence":"low"}
+{"address":"140498F20","guess":"returns 1 or 0: 1 if self's linked entity slot holds a live entity of type 0x1d with flag 0x4 set and valid state; no args","confidence":"low"}
+{"address":"1403F7F50","guess":"per-player record table: int arg 0 and int arg 1 required, optional int arg 2 picks a sub-entry; fires along self view angles or ticks a countdown","confidence":"low"}
+{"address":"1403F88A0","guess":"returns int from the per-player record table for id int arg 0; optional int arg 1 picks a sub-entry; returns nothing when no match","confidence":"low"}
+{"address":"140B60C30","guess":"links self to optional entity arg 0 (its index goes in self link field, 0x7ff clears; sets target flag 0x10); self must be model/origin/light/weapon/vehicle","confidence":"medium"}
+{"address":"140B0E310","guess":"returns 1 if entity arg 0 passes two checks against self (FUN_140447020, FUN_14044e4f0), else 0; undefined if arg has no data","confidence":"low"}
+{"address":"140B0E4A0","guess":"returns 1 if self has the named item (string arg 0 via Cust_FindIndexByName kind 1); optional string arg 1 also needs a second named item; else 0","confidence":"medium"}
+{"address":"140B0F030","guess":"takes exactly one arg, converts it via FUN_140b4f810 and returns the int FUN_14044e400 gives for self; detail of the test unclear","confidence":"low"}
+{"address":"14047FA90","guess":"sets flag 0x100 in self's state word at +0x10: int arg 0 nonzero clears it, zero sets it; exactly one arg required","confidence":"medium"}
+{"address":"140B48EA0","guess":"takes string arg 0 (non-empty) and int arg 1, looks up that name and returns a new script array of up to 10 floats; empty or unknown name is an error","confidence":"medium"}
+{"address":"140B3F690","guess":"sets a flag on self (entity type 0x1c) via FUN_1403f9820: optional int arg 0, nonzero means true, default false","confidence":"medium"}
+{"address":"14042B890","guess":"sets the vehicle flag at +0x8a1 to true when int arg 0 is 0, false otherwise; self must be a script_vehicle","confidence":"medium"}
+{"address":"140470690","guess":"stores optional entity arg 0 (or none) as a reference on self's record at +0x1f72 and sets flag byte +0x1f70 to 1; no return value","confidence":"medium"}
+{"address":"140470740","guess":"clears flag byte +0x1f70 on self's record after FUN_14046b790 (likely releases the stored reference); no args, no return","confidence":"medium"}
+{"address":"140C45900","guess":"returns an int computed from self's state via FUN_140c23430 and FUN_140c219f0; error if FUN_140c3bcd0 says self is not ready; no args","confidence":"low"}

@@ -1,0 +1,15 @@
+{"address":"14046FDE0","guess":"returns 1 if the self player's internal object has type code 0x193, else 0; errors if the player state at 0x19f8 is not 1","confidence":"low"}
+{"address":"14046FBC0","guess":"returns 1 if the self player's internal object has type 0x191 or 0x192 and its entity is the player's linked entity, else 0; no args","confidence":"medium"}
+{"address":"14047FCB0","guess":"returns 1 if the self entity's client state words at 0x664 or 0x698 are in ranges 10-11 or 17-19, else 0; no args","confidence":"medium"}
+{"address":"14042F730","guess":"drives a script vehicle toward a vector target: args vector, float, optional float 0-1 and float speed (x17.6); calls the vehicle move routine","confidence":"low"}
+{"address":"140B04D00","guess":"returns 1 if bit 0x400 is set in the self client words at 0x51d8 or 0x51c0, else 0; no args","confidence":"low"}
+{"address":"140B0D1E0","guess":"gives the self entity the weapon named by string arg 0, looked up by name; errors if the name is unknown","confidence":"medium"}
+{"address":"14049AFE0","guess":"fires or aims a shot from the self entity toward its linked target or up to 3 vector args; errors if entity flag 0x19e4 is set","confidence":"low"}
+{"address":"14046F030","guess":"clears bit 0x2 of the word at +0xd8 of the self player's object; no args","confidence":"medium"}
+{"address":"14046EFF0","guess":"sets bit 0x2 of the word at +0xd8 of the self player's object; no args","confidence":"medium"}
+{"address":"140B43250","guess":"clears bit 0x4 of the word at +0x14 of the self entity's linked object (off_143D22780 slot, else DAT_143d227a0 slot); no args","confidence":"medium"}
+{"address":"140B42E70","guess":"sets bit 0x4 of the word at +0x14 of the self entity's linked object (same lookup as its pair); no args","confidence":"medium"}
+{"address":"140499FB0","guess":"sets the self entity state to 5 with the current game time, stores the vector arg 0 at +0x24 as target; requires exactly one vector arg","confidence":"medium"}
+{"address":"14049C380","guess":"sends the self client a server command for a lerped field of view change: arg 0 float fov, arg 1 float seconds (x1000, rounded); needs feature 0x5d","confidence":"medium"}
+{"address":"14049C6C0","guess":"registers a named entry: args vector, lowercase string, two vectors, int flag, optional mode string; stores a ref on self at +0x164; needs feature 0x61","confidence":"low"}
+{"address":"14049CE30","guess":"sets a bool at +0x4a8c of the self entity's linked object at +0x170 from int arg 0 (nonzero is true); needs feature 0x61","confidence":"medium"}

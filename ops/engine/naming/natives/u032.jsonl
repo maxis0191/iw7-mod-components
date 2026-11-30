@@ -1,0 +1,15 @@
+{"address":"140481520","guess":"sets self's model from string arg 0 by name, then calls a utility hook on the entity with flag 1","confidence":"medium"}
+{"address":"140481560","guess":"stores an int looked up from non-empty string arg 0 into the player's client state at +0x4800","confidence":"low"}
+{"address":"140B60F00","guess":"for a mover-type entity (brushmodel, model, origin, weapon, light, vehicle): sets its type field to 6 and calls setmoverweapon","confidence":"medium"}
+{"address":"140498C10","guess":"returns the object number mapped from the player's client slot, or undefined when none; a helper may act on it","confidence":"low"}
+{"address":"14049CA90","guess":"writes localized formatted text (arg 0) into a per-player config string slot; int arg 1 is the slot index; needs 2 args","confidence":"medium"}
+{"address":"14042BAB0","guess":"returns the script_vehicle's stored vector at +0x2c0; the vehicle subtype must be 9","confidence":"low"}
+{"address":"140472180","guess":"sets self's movement mode from string arg 0: interpolate, target (needs a 2nd arg), or default clears the mode bits","confidence":"medium"}
+{"address":"140499DA0","guess":"for a type-29 entity: int arg 0 nonzero clears flag 0x10; zero sets it, clears a low bit and calls a helper","confidence":"low"}
+{"address":"140B03750","guess":"returns a world vector for self: the client's vector, or the linked entity's; a helper may adjust it","confidence":"low"}
+{"address":"14042BB30","guess":"for a script_vehicle: adds vector arg 0 to the vehicle vector at +0x134, and vector arg 1 (if given) to +0x164","confidence":"medium"}
+{"address":"140B07580","guess":"takes one int arg: nonzero sets, zero clears a fixed bit (shifted by 9) in the entity flag word at +0x890","confidence":"medium"}
+{"address":"140481460","guess":"clears bit 0x10 of the flag word at +0x18 on self's linked state; takes no args","confidence":"medium"}
+{"address":"1404813A0","guess":"sets bit 0x10 of the flag word at +0x18 on self's linked state; takes no args","confidence":"medium"}
+{"address":"1404814C0","guess":"clears bit 0x20 of the flag word at +0x18 on self's linked state; takes no args","confidence":"medium"}
+{"address":"140481400","guess":"sets bit 0x20 of the flag word at +0x18 on self's linked state; takes no args","confidence":"medium"}

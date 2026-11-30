@@ -1,0 +1,15 @@
+{"address":"140B42B30","guess":"for self player: returns int 0 or 1 from a state check; arg 0 int id, optional arg 1 string name","confidence":"low"}
+{"address":"140B437E0","guess":"returns a string converted from the id stored in self's player state; no args","confidence":"low"}
+{"address":"140B488F0","guess":"returns an object with two keys from self's player state, each a name mapped to an array; no args","confidence":"medium"}
+{"address":"140B38E70","guess":"clears the scripted state of the handle held for self; returns undefined when no handle; no args","confidence":"low"}
+{"address":"140B02980","guess":"gives self the weapon named by string arg 0; an alt_ prefix sets a flag; sends event 0xc5 to the entity","confidence":"medium"}
+{"address":"140B02DF0","guess":"sets byte at offset 0x520d of self's player state to 1 (flag meaning unknown); no args","confidence":"medium"}
+{"address":"14042AEE0","guess":"sets a float 0 to 2 (arg 0) on the entity indexed by the vehicle's field 0x59 minus one; errors outside range","confidence":"low"}
+{"address":"14042AA10","guess":"vehicle motion command: sets mode 4, passes up to three optional float args (defaults 1.0, 0.1, 1.0)","confidence":"low"}
+{"address":"14042B420","guess":"vehicle: stores int arg 0 (must be 1 or more) as a 16-bit index in its state; errors below 1","confidence":"medium"}
+{"address":"14042B4B0","guess":"vehicle: clears the 16-bit index set by the companion native to 0; no args","confidence":"medium"}
+{"address":"14042B530","guess":"vehicle drives its spline: float arg 0 speed (default 0.1); optional vector arg 1 snaps to nearest point","confidence":"low"}
+{"address":"14046F2C0","guess":"entity visibility reset: zeroes two fields, clears visibility lists 0 and 1, sets a state bit; no args","confidence":"low"}
+{"address":"1403F8570","guess":"fires a registered slot of self's component table that matches int arg 0, using the entity's forward vector","confidence":"low"}
+{"address":"1403F83A0","guess":"fires every active registered slot of self's component table along the entity's forward vector; no args","confidence":"low"}
+{"address":"140B49A50","guess":"sets bit 0x02000000 of self's flags from int arg 0: nonzero sets it, zero clears it","confidence":"medium"}

@@ -1,0 +1,15 @@
+{"address":"140B03660","guess":"returns 1 or 0 from a check on self's player state object (FUN_14004c3a0); no args; the check itself is unclear","confidence":"low"}
+{"address":"140494320","guess":"returns a 4-float array read from a per-player record; needs game mode feature 0x1a, else script error; no args","confidence":"low"}
+{"address":"140B35B40","guess":"arg 0: vector; errors if self has no slot at +0x178; returns 1 or 0 from a check on self and the vector","confidence":"medium"}
+{"address":"140B03BA0","guess":"arg 0: weapon name string; moves that held weapon into offhand slot 5 of self; errors if self does not hold it","confidence":"high"}
+{"address":"14049A0B0","guess":"arg 0: vector sets self's stored vector at +0x58 (normalized); int 0 zeroes it; only for entity type 0x1d","confidence":"medium"}
+{"address":"140498760","guess":"if self's linked entity (+0x540, +0x544) is valid and active, calls FUN_140c0a360 on it; else returns undefined; no args","confidence":"low"}
+{"address":"140B09640","guess":"sets bit 0x2 in self's weapon flags (+0x890) when the held weapon state is active and found in its table; no args","confidence":"low"}
+{"address":"140470BE0","guess":"uses vector arg 3 as a direction to find a player exit point with strings 0,1,7,8; returns [point, int] or undefined","confidence":"medium"}
+{"address":"140471310","guess":"searches a cover or corner point for a move to vector arg 0, with optional vectors args 2,3 and strings 5,6,9,10; returns a struct or undefined","confidence":"low"}
+{"address":"140B44AC0","guess":"sets bit 0x20 on self's flags at +0x5c; entity type 6 only, else script error; no args","confidence":"medium"}
+{"address":"140B44EE0","guess":"sets bit 0x8 on self's flags at +0x5c; entity type 6 only, else script error; no args","confidence":"medium"}
+{"address":"140B45140","guess":"clears bit 0x8 on self's flags at +0x5c; entity type 6 only, else script error; no args","confidence":"medium"}
+{"address":"14049BEE0","guess":"arg 0: int; sets bit 0x08000000 in self's turret slot flags when nonzero, clears it when zero; turret index at +0x178","confidence":"medium"}
+{"address":"140B05450","guess":"arg 0: weapon name; returns a const string from that weapon's inventory slot record; needs weapon type 1, else error","confidence":"low"}
+{"address":"140B07090","guess":"no args; returns a string built from self's weapon-slot record (index at +0x860) when a check passes, else an empty string","confidence":"low"}

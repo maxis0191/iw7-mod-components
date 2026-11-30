@@ -78,6 +78,9 @@ Lanes beside plain naming (same pattern: worklist, helper proposals, checker, me
 | Name index | `names_index.py` | `docs/ENGINE-NAMES.md` |
 | Console variables | `ops/engine/dvars_doc.py`, `naming/dvar_globals.py` | `docs/ENGINE-DVARS.md` (2,577 dvars with type, default, range); each dvar handle global is named `dvar_<name>` |
 | Lua UI natives | `ops/engine/lui_api.py` | `docs/LUI-API.md` (873 natives, argument count and result kind) |
+| Unknown script natives | `naming/unknown_natives.py` | `docs/UNKNOWN-NATIVES.md`: 516 natives whose script name is unknown (`_meth_XXXX`), each with a helper's reading of what it does and a confidence; guesses, not proofs |
+| Script string ids | `naming/script_strings.py` | about 1,500 globals named `scr_str_<text>` (the ids used by notify/waittill); the three initialiser functions are `Scr_InitGlobalStrings*` |
+| Asset handle globals | `naming/asset_globals.py` | `mat_<name>`, `font_<name>`, `snd_<name>` globals from `Material_RegisterHandle`, `R_RegisterFont` and sound alias lookups |
 | Debugger symbols | `ops/engine/export_symbols.py` | `ops/engine/symbols/`: csv, x64dbg labels (RVA from 0x140000000), Ghidra and IDA name files; names and addresses only |
 
 The checker resolves names given as evidence through the knowledge file too (a name that is only in the knowledge file is not in the
