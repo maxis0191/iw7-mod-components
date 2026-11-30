@@ -8,7 +8,10 @@ Writes in <folder>:
     iw7_ship.ghidra.csv         name,address                 (Ghidra: script ImportSymbolsScript.py reads "name address" pairs)
     iw7_ship.ida.idc            MakeName calls for IDA
 """
-import argparse, csv, json, os
+import argparse, csv, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import engine
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KN = os.path.join(HERE, "knowledge", "engine-knowledge.json")
@@ -20,7 +23,7 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--module", default="iw7_ship.exe")
     a = p.parse_args()
-    kn = json.load(open(KN, encoding="utf-8"))
+    kn = engine.with_dvar_handles(engine.load_knowledge())["data"]
     names = sorted(((int(e["address"], 16), e["name"], e.get("kind", "function")) for e in kn["names"] if e.get("kind", "function") in ("function", "data")))
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "iw7_ship.symbols.csv"), "w", encoding="utf-8", newline="") as f:

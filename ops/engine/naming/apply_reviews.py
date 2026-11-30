@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kjson
 import argparse, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,8 +44,7 @@ def main():
                     kn["names"].remove(e)
                     stats["removed"] += 1
     kn["names"].sort(key=lambda e: int(e["address"], 16))
-    with open(KNOWLEDGE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(kn, f, indent=1, ensure_ascii=False)
+    kjson.dump(kn, KNOWLEDGE)
         f.write("\n")
     print(stats)
 

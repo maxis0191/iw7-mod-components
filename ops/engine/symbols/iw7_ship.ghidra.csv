@@ -562,6 +562,7 @@ Anim_RegisterAlienFunctions 0x140495E30
 Anim_RegisterCivilianFunctions 0x140496060
 Anim_RegisterDogFunctions 0x1404961D0
 Scr_SetScriptAndLabel 0x140496390
+GScr_settimescale 0x14049F500
 Anim_SetupAlienFunctions 0x14049FDE0
 Anim_SetupCoverFunctions 0x14049FF00
 Anim_SetupCivilianFunctions 0x1404A0160

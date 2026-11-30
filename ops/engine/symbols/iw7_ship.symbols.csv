@@ -563,6 +563,7 @@ address,name,kind
 0x140496060,Anim_RegisterCivilianFunctions,function
 0x1404961D0,Anim_RegisterDogFunctions,function
 0x140496390,Scr_SetScriptAndLabel,function
+0x14049F500,GScr_settimescale,function
 0x14049FDE0,Anim_SetupAlienFunctions,function
 0x14049FF00,Anim_SetupCoverFunctions,function
 0x1404A0160,Anim_SetupCivilianFunctions,function

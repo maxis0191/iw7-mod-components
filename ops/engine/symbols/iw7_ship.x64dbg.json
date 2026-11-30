@@ -3386,6 +3386,12 @@
   },
   {
    "module": "iw7_ship.exe",
+   "address": "0x49F500",
+   "manual": true,
+   "text": "GScr_settimescale"
+  },
+  {
+   "module": "iw7_ship.exe",
    "address": "0x49FDE0",
    "manual": true,
    "text": "Anim_SetupAlienFunctions"

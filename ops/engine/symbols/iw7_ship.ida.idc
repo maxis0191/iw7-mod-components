@@ -564,6 +564,7 @@ static main() {
   MakeName(0x140496060, "Anim_RegisterCivilianFunctions");
   MakeName(0x1404961D0, "Anim_RegisterDogFunctions");
   MakeName(0x140496390, "Scr_SetScriptAndLabel");
+  MakeName(0x14049F500, "GScr_settimescale");
   MakeName(0x14049FDE0, "Anim_SetupAlienFunctions");
   MakeName(0x14049FF00, "Anim_SetupCoverFunctions");
   MakeName(0x1404A0160, "Anim_SetupCivilianFunctions");

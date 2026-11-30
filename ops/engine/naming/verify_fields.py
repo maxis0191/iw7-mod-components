@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kjson
 import argparse, datetime, json, os, re, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,8 +82,7 @@ def main():
             fields.append({"struct": e["struct"], "offset": e["offset"], "name": e["name"], "type": e["type"], "by": e["by"], "date": today,
                            "evidence": (e["reason"] + " | " if e["reason"] else "") + "; ".join(f"disp {x['disp']} in {x['func']}" for x in e["evidence"])})
         fields.sort(key=lambda f: (f["struct"], int(f["offset"], 16)))
-        with open(KNOWLEDGE, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(kn, f, indent=1, ensure_ascii=False); f.write("\n")
+        kjson.dump(kn, KNOWLEDGE)
         print(f"merged {len(ok)} fields")
 
 

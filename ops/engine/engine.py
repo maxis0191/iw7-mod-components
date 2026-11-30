@@ -95,7 +95,7 @@ class Engine:
         self.db = None
         if os.path.exists(a.db):
             self.db = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
-        self.kn = load_knowledge()
+        self.kn = with_dvar_handles(load_knowledge())
         self._funcs = None
         self._image = None
 
@@ -189,13 +189,35 @@ def load_knowledge():
     return {"data": data, "by_addr": by, "entries": entries}
 
 
+def with_dvar_handles(kn):
+    """Name each console-variable handle global `dvar_<name>` from the dvar atlas (derived, not stored in the knowledge file)."""
+    path = os.path.join(LAB, "engine", "atlas", "dvars.json")
+    if not os.path.exists(path):
+        return kn
+    used = {e["name"] for e in kn["data"].get("names", [])}
+    for r in json.load(open(path, encoding="utf-8")).get("records", []):
+        ptr = r.get("pointer")
+        if not ptr:
+            continue
+        a = int(ptr, 16)
+        nm = "dvar_" + re.sub(r"[^A-Za-z0-9_]", "_", r["name"])
+        if a in kn["by_addr"] or nm in used:
+            continue
+        used.add(nm)
+        e = {"address": f"{a:X}", "name": nm, "kind": "data", "by": "dvar-atlas", "derived": True}
+        kn["by_addr"][a] = e
+        kn["data"].setdefault("names", []).append(e)
+    return kn
+
+
 def save_knowledge(data):
     os.makedirs(os.path.dirname(KNOWLEDGE), exist_ok=True)
+    data["names"] = [e for e in data["names"] if not e.get("derived")]
     data["names"].sort(key=lambda e: int(e["address"], 16))
     data["notes"].sort(key=lambda e: (int(e["address"], 16), e.get("date", "")))
-    with open(KNOWLEDGE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    sys.path.insert(0, os.path.join(HERE, "naming"))
+    import kjson
+    kjson.dump(data, KNOWLEDGE)
 
 
 def die(msg, code=2):

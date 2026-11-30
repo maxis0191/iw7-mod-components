@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kjson
 import argparse, datetime, json, os, re, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -106,8 +109,7 @@ def main():
             kn["names"].append({"address": e["address"], "name": e["name"], "kind": "function", "by": e["by"], "date": today,
                                 "evidence": (e["reason"] + " | " if e["reason"] else "") + ev})
         kn["names"].sort(key=lambda e: int(e["address"], 16))
-        with open(KNOWLEDGE, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(kn, f, indent=1, ensure_ascii=False); f.write("\n")
+        kjson.dump(kn, KNOWLEDGE)
         print(f"merged {len(take)} names")
 
 

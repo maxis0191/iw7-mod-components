@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kjson
 import datetime, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,8 +31,7 @@ def main():
                             "evidence": f"the pointer returned by the registration of console variable {r['name']} in {r['registered_in']['addr']}"})
         added += 1
     kn["names"].sort(key=lambda e: int(e["address"], 16))
-    with open(KN, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(kn, f, indent=1, ensure_ascii=False)
+    kjson.dump(kn, KN)
         f.write("\n")
     print(f"{added} dvar pointer globals named, {skipped} skipped")
 

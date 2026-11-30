@@ -28,7 +28,7 @@ def main():
             out.append(f"- `{e['name']}` 0x{e['address']}" + (" ?" if e.get("review") == "unsure" else ""))
         out.append("")
     allg = [e for e in kn["names"] if e.get("kind") == "data"]
-    nd = sum(1 for e in allg if e.get("by") == "dvar-atlas")
+    nd = len(json.load(open(os.path.join(os.environ.get("USERPROFILE", ""), "Documents", "IW7-RE-Lab", "engine", "atlas", "dvars.json"), encoding="utf-8"))["records"]) if os.path.exists(os.path.join(os.environ.get("USERPROFILE", ""), "Documents", "IW7-RE-Lab", "engine", "atlas", "dvars.json")) else 0
     glob = sorted((e for e in allg if e.get("by") != "dvar-atlas"), key=lambda e: int(e["address"], 16))
     if glob:
         out += [f"## Globals ({len(glob)} named by reading, plus {nd} console-variable handles named `dvar_<name>`, see ENGINE-DVARS.md)", ""]
