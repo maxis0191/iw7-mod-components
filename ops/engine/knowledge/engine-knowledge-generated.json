@@ -1,6 +1,13 @@
 {
  "schema": "iw7.engine-knowledge-generated/1",
  "names": [
+  {"address": "1405E3000", "name": "DS_RegisterDvars2", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 8 console variables, 8 with prefix ds_"},
+  {"address": "1409A4320", "name": "CON_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 8 console variables, 8 with prefix con_"},
+  {"address": "140B20ED0", "name": "G_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 15 console variables, 12 with prefix g_"},
+  {"address": "140C997E0", "name": "SND_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 8 console variables, 8 with prefix snd_"},
+  {"address": "140CDD310", "name": "FS_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 9 console variables, 9 with prefix fs_"},
+  {"address": "140CE7EC0", "name": "Validate_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 15 console variables, 15 with prefix validate_"},
+  {"address": "140DF62C0", "name": "R_RegisterDvars", "kind": "function", "by": "dvar-registrar", "date": "2026-11-30", "evidence": "registers 376 console variables, 351 with prefix r_"},
   {"address": "141C08A60", "name": "mat_emblem_bg_default", "kind": "data", "by": "asset-init", "date": "2026-11-30", "evidence": "assigned the handle loaded by name"},
   {"address": "141FA7840", "name": "mat_gfx_tracer_thermal", "kind": "data", "by": "asset-init", "date": "2026-11-30", "evidence": "assigned the handle loaded by name"},
   {"address": "141FA7850", "name": "mat_gfx_laser_hdr", "kind": "data", "by": "asset-init", "date": "2026-11-30", "evidence": "assigned the handle loaded by name"},
