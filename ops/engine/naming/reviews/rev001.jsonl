@@ -1,0 +1,26 @@
+{"address":"140CFCB10","verdict":"agree","note":"Rotating 2 KB buffer, vsprintf into it and returns it, as va() does."}
+{"address":"140CFAEF0","verdict":"agree","note":"Case-insensitive bounded string compare returning -1/0/1."}
+{"address":"140C03DA0","verdict":"agree","note":"Adds ref to new script string id, drops ref on old one, stores new id."}
+{"address":"140AF3A60","verdict":"agree","note":"Checks type 2 and used-client bitmap, returns that client record."}
+{"address":"140417200","verdict":"agree","note":"Allocates entity via G_AllocEntity, sets event type, time, flags and position."}
+{"address":"1412BFC90","verdict":"agree","note":"Byte-fill memset with size-specialised paths."}
+{"address":"140AE9B00","verdict":"agree","note":"Releases old index+serial ref, stores new entity index and serial, clears on null."}
+{"address":"140400A60","verdict":"unsure","note":"Returns per-client slot address from client stride; the omnvar term is not shown in the code.","better":"ClientState_GetSlotPtr"}
+{"address":"140CBA010","verdict":"agree","note":"Lowercased djb-style hash, seed 0x1505, multiplier 0x1003f, zero mapped to 1."}
+{"address":"1405525F0","verdict":"agree","note":"Degree Euler angles to quaternion via polynomial sin/cos approximation."}
+{"address":"14056F670","verdict":"unsure","note":"Allocates two arrays of 8 and 4 byte elements; no physics identifier in the code.","better":"QueryBuffers_Init"}
+{"address":"140417120","verdict":"agree","note":"Reuses free-list entity past its delay, else new slot, errors at cap."}
+{"address":"14003B050","verdict":"agree","note":"Normalises float3 in place, guards zero length, returns original length."}
+{"address":"1404302D0","verdict":"agree","note":"Validates entity number, type and serial, errors on invalid or stale ref."}
+{"address":"140433270","verdict":"unsure","note":"Checks object type value 9; nothing in the code shows that 9 means aircraft.","better":"Entity_HasObjType9"}
+{"address":"140B50C10","verdict":"agree","note":"Maps script number to gentity, errors on high word set or type not 10; no range check."}
+{"address":"140CA44C0","verdict":"agree","note":"Hashes sound name, looks up alias entry, returns it or 0."}
+{"address":"1403F5F90","verdict":"unsure","note":"Finds index of a hook value in a pointer table; the table is not shown to hold means-of-death.","better":"ScrHookTable_FindIndex"}
+{"address":"1404142D0","verdict":"unsure","note":"Writes origin and angles and zeroes motion fields of a 0x3f8 struct; physics not shown.","better":"Entity_SetOriginAngles"}
+{"address":"140B4FA60","verdict":"agree","note":"Reads DDL value by type, pushes it to script stack, errors on path mismatch."}
+{"address":"140B52760","verdict":"agree","note":"Formats vision name with fade time, sends config string or server command."}
+{"address":"140CE5D00","verdict":"agree","note":"Direction vector to pitch and yaw, roll zero, the vectoangles helper."}
+{"address":"140CEAD20","verdict":"agree","note":"True when string holds only alphanumerics and underscore."}
+{"address":"140D5ED90","verdict":"unsure","note":"Copies a 256-bit mask into entity field +0xcc; nothing shows it is hidden parts."}
+{"address":"1405CFA60","verdict":"agree","note":"Maps entity anim id to asset name, returns asset header of type 0x22."}
+{"address":"140731130","verdict":"agree","note":"Copies weapon ref, optionally validates it and flags invalid use."}
