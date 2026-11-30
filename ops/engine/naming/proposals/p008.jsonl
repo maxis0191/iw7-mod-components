@@ -1,0 +1,5 @@
+{"address":"143C98688","name":"g_freeEntityHead","evidence":[{"func":"140417120"},{"func":"14048FD60"}],"reason":"Free-list head of game entities: G_AllocEntity pops the next pointer at +0x310 from it, else takes a new slot."}
+{"address":"143F24A20","name":"bot_navRepulsorFreeHead","evidence":[{"func":"140401740"},{"func":"140402310"}],"reason":"Free-list head of nav repulsor pool: create pops from it, destroy pushes the entry back."}
+{"address":"148B2D5B0","name":"r_defaultImageZero","evidence":[{"func":"140E02270"},{"func":"1404C1FA0"}],"reason":"Image asset header of \"$zero\" set in R_FindDefaultImages and read by renderer users."}
+{"address":"148B2D600","name":"r_cloudShadowsImage","evidence":[{"func":"140E02270"},{"func":"1404C2480"}],"reason":"Image asset header of \"cloud_shadows\" looked up once in R_FindDefaultImages and read later."}
+{"address":"143C98670","name":"omnvar_globalSlotBase","evidence":[{"func":"1403FCC10"},{"func":"140400A60"}],"reason":"Omnvar slot table base set in init; Omnvar_GetClientSlotPtr falls back to it, indexed by slot*8."}

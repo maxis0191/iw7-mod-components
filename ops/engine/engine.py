@@ -283,10 +283,10 @@ def cmd_decomp(e, a):
         die(f"{f[2]} is not decompiled yet (the export is resumable: Invoke-EngineAnalysis.ps1 -Step export)", 3)
     if not getattr(a, "raw", False):
         known = {int(k["address"], 16): k["name"] for k in e.kn["data"].get("names", []) if k.get("kind", "function") == "function"}
-        code = re.sub(r"(?:FUN|thunk_FUN)_([0-9a-fA-F]{8,9})", lambda m: known.get(int(m.group(1), 16), m.group(0)), code)
+        code = re.sub(r"\b(?:FUN|thunk_FUN)_([0-9a-fA-F]{8,9})\b", lambda m: known.get(int(m.group(1), 16), m.group(0)), code)
         gl = {int(k["address"], 16): k["name"] for k in e.kn["data"].get("names", []) if k.get("kind") == "data"}
         if gl:
-            code = re.sub(r"DAT_([0-9a-fA-F]{8,9})", lambda m: gl.get(int(m.group(1), 16), m.group(0)), code)
+            code = re.sub(r"\bDAT_([0-9a-fA-F]{8,9})\b", lambda m: gl.get(int(m.group(1), 16), m.group(0)), code)
     notes = [n for n in e.kn["data"].get("notes", []) if f[0] <= int(n["address"], 16) < f[1]]
     header = [f"// {e.label(f[0]) or f[2]} at {f[0]:X}..{f[1]:X}" + ("" if ok else "  (DECOMPILATION FAILED)")]
     header += [f"// note {n['address']}: {n['text']}" for n in notes]
