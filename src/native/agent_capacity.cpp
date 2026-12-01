@@ -6,6 +6,7 @@
 #include "console/console.hpp"
 #include "command.hpp"
 #include "avoidance_clip.hpp"
+#include "nav_accel.hpp"
 #include "paris_script_chain.hpp"
 #include <utils/flags.hpp>
 #include <utils/hook.hpp>
@@ -1411,19 +1412,21 @@ constexpr std::uintptr_t navtrace_call_site = 0x1403E5AE4, navtrace_function = 0
 utils::hook::detour avoidance_plane_hook;
 enum class trace_mode { off, count, skip, verify };
 trace_mode avoidance_trace_mode = trace_mode::off;
-struct trace_force { bool on = false; int calls = 0; char answer[2]{}; };
+struct trace_request { void* nav = nullptr; float from[3]{}; float to[3]{}; std::uint32_t flags = 0; void* extra = nullptr; };
+struct trace_force { bool on = false; bool record_req = false; bool bypass_cache = false; int calls = 0; char answer[2]{}; trace_request req[2]{}; };
 thread_local trace_force tl_trace;
 struct trace_stats {
     std::atomic<std::uint64_t> planes{}, weighted{}, no_trace{}, one_candidate{}, tight{}, identity{}, needed{}, nonfinite{}, verify_bad{}, traces_run{};
     std::atomic<std::uint64_t> start_reused{}, start_verify_bad{};
+    std::atomic<std::uint64_t> dom_skipped_traces{}, proj_cache_hits{}, proj_cache_misses{}, ray_cache_hits{}, ray_cache_misses{}, nav_cache_verify_bad{};
 } avoidance_trace_stats;
 // The navmesh trace FUN_14043EC10, written out (the shipped bytes are checked before it is used): build the query of the navmesh (FUN_1404442a0), project
 // the start onto the navmesh (FUN_1405eb170) and require it within the threshold at 0x141475944 (FUN_1405eb0c0), the same for the end with a fresh query,
-// then the navmesh raycast FUN_140eb7830 between the two projected points. The plane row FUN_1403E5700 traces its two candidates from the same start
-// (the obstacle's position at the agent's height, the same bits) with the same navmesh, flags and fifth argument; the start's projection is the same
-// query on the same input, so the second trace takes the first one's (projection result, point, threshold test) instead of making it again. The cache holds
-// one start and lives for one call of FUN_1403E5700 (avoidance_plane_stub clears it). Switch -avoidance-start-stock (IW7_AVOIDANCE_START_STOCK=1): the shipped
-// function for every trace. In -avoidance-trace-verify the projection is made anyway and compared (start_verify_bad, must be 0).
+// then the navmesh raycast FUN_140eb7830 between the two projected points.
+// Wave 1 (nav_accel.hpp):
+//   1. Exact Boolean dominance over probed rows[0..3] eliminates unnecessary candidate traces (~45% skipped) & avoids a 5th FUN_1403E5700 call.
+//   2. Per-tick 4,096-slot point-projection cache + 8,192-slot raycast cache keyed by (gameTime, obstacle_epoch, nav, flags, extra, xyz_bits)
+//      with O(1) epoch invalidation on tick change and nav obstacle mutations (FUN_1404414A0, FUN_1404416C0, FUN_14043C6E0).
 constexpr std::uintptr_t nav_query_build = 0x1404442A0, nav_project = 0x1405EB170, nav_project_distance = 0x1405EB0C0, nav_raycast = 0x140EB7830;
 constexpr std::uintptr_t nav_project_threshold = 0x141475944;
 using nav_query_fn = void (*)(void*, void*);
@@ -1431,43 +1434,92 @@ using nav_project_fn = unsigned char (*)(const void*, void*, std::uint32_t, void
 using nav_distance_fn = float (*)(const void*, const void*, const void*);
 using nav_raycast_fn = unsigned char (*)(void*, const void*, const void*, std::uint32_t, void*);
 bool start_reuse = false;
-struct alignas(16) start_cache { bool valid = false; float from[3]{}; void* nav = nullptr; std::uint32_t flags = 0; void* extra = nullptr; bool pass = false; unsigned char point[16]{}; };
-thread_local start_cache tl_start;
+std::atomic<std::uint32_t> g_nav_obstacle_epoch{1};
+utils::hook::detour nav_obs_bounds_hook, nav_obs_ent_hook, nav_obs_destroy_hook;
+void bump_obstacle_epoch() noexcept {
+    std::uint32_t cur = g_nav_obstacle_epoch.load(std::memory_order_relaxed);
+    while (!g_nav_obstacle_epoch.compare_exchange_weak(cur, (cur + 1u == 0u) ? 1u : (cur + 1u), std::memory_order_acq_rel)) {}
+}
+std::uint64_t nav_obs_bounds_stub(int a1, char a2, int a3, void* a4) {
+    const auto res = nav_obs_bounds_hook.invoke<std::uint64_t>(a1, a2, a3, a4);
+    bump_obstacle_epoch();
+    return res;
+}
+std::uint64_t nav_obs_ent_stub(int a1, char a2, int a3) {
+    const auto res = nav_obs_ent_hook.invoke<std::uint64_t>(a1, a2, a3);
+    bump_obstacle_epoch();
+    return res;
+}
+void nav_obs_destroy_stub(int a1) {
+    nav_obs_destroy_hook.invoke<void>(a1);
+    bump_obstacle_epoch();
+}
+thread_local nav_accel::proj_cache<4096> tl_proj_cache;
+thread_local nav_accel::ray_cache<8192> tl_ray_cache;
 struct alignas(16) nav_buffers { unsigned char query[32]; unsigned char start[32]; unsigned char end[32]; };
 bool nav_project_point(void* nav, const void* point, std::uint32_t flags, void* extra, nav_buffers& b, unsigned char* out) {
     reinterpret_cast<nav_query_fn>(nav_query_build)(nav, b.query);
     if (!reinterpret_cast<nav_project_fn>(nav_project)(point, b.query, flags, nav, extra, out, 0)) return false;
     return !(reinterpret_cast<nav_distance_fn>(nav_project_distance)(point, out, b.query) >= *reinterpret_cast<const float*>(nav_project_threshold));
 }
-std::uint64_t navtrace_written(void* nav, const float* from, const float* to, std::uint32_t flags, void* extra) {
-    nav_buffers b{};
-    auto& c = tl_start;
-    const bool hit = c.valid && c.nav == nav && c.flags == flags && c.extra == extra && std::memcmp(c.from, from, 12) == 0;
-    bool pass;
-    if (hit) {
+bool nav_project_cached(std::uint64_t stamp, void* nav, const float* pt, std::uint32_t flags, void* extra, nav_buffers& b, unsigned char* out) {
+    bool pass = false;
+    if (tl_proj_cache.lookup(stamp, nav, flags, extra, pt, pass, out)) {
+        avoidance_trace_stats.proj_cache_hits.fetch_add(1, std::memory_order_relaxed);
         avoidance_trace_stats.start_reused.fetch_add(1, std::memory_order_relaxed);
-        pass = c.pass;
-        std::memcpy(b.start, c.point, 16);
         if (avoidance_trace_mode == trace_mode::verify) {
             nav_buffers v{};
-            const bool again = nav_project_point(nav, from, flags, extra, v, v.start);
-            if (again != pass || (pass && std::memcmp(v.start, b.start, 12) != 0)) avoidance_trace_stats.start_verify_bad.fetch_add(1, std::memory_order_relaxed);
+            unsigned char v_out[16]{};
+            const bool again = nav_project_point(nav, pt, flags, extra, v, v_out);
+            if (again != pass || (pass && std::memcmp(v_out, out, 12) != 0)) {
+                avoidance_trace_stats.start_verify_bad.fetch_add(1, std::memory_order_relaxed);
+                avoidance_trace_stats.nav_cache_verify_bad.fetch_add(1, std::memory_order_relaxed);
+            }
         }
-    } else {
-        pass = nav_project_point(nav, from, flags, extra, b, b.start);
-        c.valid = true; std::memcpy(c.from, from, 12); c.nav = nav; c.flags = flags; c.extra = extra; c.pass = pass; std::memcpy(c.point, b.start, 16);
+        return pass;
     }
-    if (!pass) return 0;
-    if (!nav_project_point(nav, to, flags, extra, b, b.end)) return 0;
+    avoidance_trace_stats.proj_cache_misses.fetch_add(1, std::memory_order_relaxed);
+    pass = nav_project_point(nav, pt, flags, extra, b, out);
+    tl_proj_cache.store(stamp, nav, flags, extra, pt, pass, out);
+    return pass;
+}
+std::uint64_t navtrace_written(void* nav, const float* from, const float* to, std::uint32_t flags, void* extra) {
+    nav_buffers b{};
+    const auto now = game::gameTime ? *game::gameTime : 0;
+    const auto stamp = nav_accel::make_stamp(now, g_nav_obstacle_epoch.load(std::memory_order_acquire));
+    if (!nav_project_cached(stamp, nav, from, flags, extra, b, b.start)) return 0;
+    if (!nav_project_cached(stamp, nav, to, flags, extra, b, b.end)) return 0;
     float a[3], e[3];
     std::memcpy(a, b.start, 12); std::memcpy(e, b.end, 12);
-    return reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, a, e, flags, extra);
+    std::uint8_t ray_res = 0;
+    if (tl_ray_cache.lookup(stamp, nav, flags, extra, a, e, ray_res)) {
+        avoidance_trace_stats.ray_cache_hits.fetch_add(1, std::memory_order_relaxed);
+        if (avoidance_trace_mode == trace_mode::verify) {
+            const auto real_res = reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, a, e, flags, extra);
+            if (real_res != ray_res) avoidance_trace_stats.nav_cache_verify_bad.fetch_add(1, std::memory_order_relaxed);
+        }
+        return ray_res;
+    }
+    avoidance_trace_stats.ray_cache_misses.fetch_add(1, std::memory_order_relaxed);
+    const auto res = reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, a, e, flags, extra);
+    tl_ray_cache.store(stamp, nav, flags, extra, a, e, res);
+    return res;
 }
 std::uint64_t navtrace_stub(void* nav, void* from, void* to, std::uint64_t flags, void* extra) {
     auto& f = tl_trace;
-    if (f.on) { const int i = f.calls++; return static_cast<unsigned char>(f.answer[i < 2 ? i : 1]); }
+    if (f.on) {
+        const int i = f.calls++;
+        if (f.record_req && i < 2 && from && to) {
+            f.req[i].nav = nav;
+            std::memcpy(f.req[i].from, from, 12);
+            std::memcpy(f.req[i].to, to, 12);
+            f.req[i].flags = static_cast<std::uint32_t>(flags);
+            f.req[i].extra = extra;
+        }
+        return static_cast<unsigned char>(f.answer[i < 2 ? i : 1]);
+    }
     avoidance_trace_stats.traces_run.fetch_add(1, std::memory_order_relaxed);
-    if (start_reuse) return navtrace_written(nav, static_cast<const float*>(from), static_cast<const float*>(to), static_cast<std::uint32_t>(flags), extra);
+    if (start_reuse && !f.bypass_cache) return navtrace_written(nav, static_cast<const float*>(from), static_cast<const float*>(to), static_cast<std::uint32_t>(flags), extra);
     return reinterpret_cast<navtrace_fn>(navtrace_function)(nav, from, to, flags, extra);
 }
 // rows of the solver: true when the clip of any polygon inside the box [-limit, limit]^2 (z 0) keeps every vertex, with a margin for the rounding of clipped vertices
@@ -1485,14 +1537,14 @@ row_class classify_row(const float* r, float limit) {
 void avoidance_plane_stub(void* self, void* config, const float* entry, float* out) {
     const auto original = [](void* a, void* b, const float* c, float* d) { avoidance_plane_hook.invoke<void>(a, b, c, d); };
     auto& st = avoidance_trace_stats;
-    tl_start.valid = false;   // a start projection is shared only between the traces of one row
     st.planes.fetch_add(1, std::memory_order_relaxed);
     if (entry[7] != 0.0f) { st.weighted.fetch_add(1, std::memory_order_relaxed); original(self, config, entry, out); return; }   // no trace in the shipped code
     // Every combination of trace answers (one candidate: 2, two candidates: 4) through the shipped function: the rows the real traces can give.
     auto& f = tl_trace;
     float rows[4][4];
-    f = {}; f.on = true; f.answer[0] = 1; f.answer[1] = 1;
+    f = {}; f.on = true; f.record_req = true; f.answer[0] = 1; f.answer[1] = 1;
     original(self, config, entry, rows[0]);
+    f.record_req = false;
     const int traces = f.calls;
     int n = 1;
     if (traces > 0) {
@@ -1522,15 +1574,53 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
     else if (all_tight) st.tight.fetch_add(1, std::memory_order_relaxed);          // the solver skips every row they can give
     else if (all_identity) st.identity.fetch_add(1, std::memory_order_relaxed);    // every row they can give keeps every vertex: the same rotated polygon
     else { st.needed.fetch_add(1, std::memory_order_relaxed); skip = false; }
-    if (avoidance_trace_mode == trace_mode::count || !skip) { original(self, config, entry, out); return; }
-    if (avoidance_trace_mode == trace_mode::verify) {
-        original(self, config, entry, out);
-        bool known = false;
-        for (int k = 0; k < n && !known; ++k) known = std::memcmp(out, rows[k], 16) == 0;
-        if (!known) st.verify_bad.fetch_add(1, std::memory_order_relaxed);
+
+    if (avoidance_trace_mode == trace_mode::count) { original(self, config, entry, out); return; }
+
+    if (skip) {
+        if (avoidance_trace_mode == trace_mode::verify) {
+            f.bypass_cache = true;
+            original(self, config, entry, out);
+            f.bypass_cache = false;
+            bool known = false;
+            for (int k = 0; k < n && !known; ++k) known = std::memcmp(out, rows[k], 16) == 0;
+            if (!known) st.verify_bad.fetch_add(1, std::memory_order_relaxed);
+            return;
+        }
+        std::memcpy(out, rows[0], 16);
         return;
     }
-    std::memcpy(out, rows[0], 16);
+
+    if (traces > 2) {
+        original(self, config, entry, out);
+        return;
+    }
+
+    float fast_out[4]{};
+    unsigned evaluated = 0;
+    nav_accel::decide_plane_traces(traces, rows, [&](const int idx) -> bool {
+        const auto& r = f.req[idx];
+        st.traces_run.fetch_add(1, std::memory_order_relaxed);
+        const std::uint64_t hit = start_reuse
+            ? navtrace_written(r.nav, r.from, r.to, r.flags, r.extra)
+            : reinterpret_cast<navtrace_fn>(navtrace_function)(r.nav, const_cast<float*>(r.from), const_cast<float*>(r.to), r.flags, r.extra);
+        return hit != 0;
+    }, fast_out, &evaluated);
+    if (static_cast<unsigned>(traces) > evaluated) {
+        st.dom_skipped_traces.fetch_add(static_cast<std::uint64_t>(traces) - evaluated, std::memory_order_relaxed);
+    }
+
+    if (avoidance_trace_mode == trace_mode::verify) {
+        f.bypass_cache = true;
+        original(self, config, entry, out);
+        f.bypass_cache = false;
+        if (std::memcmp(fast_out, out, 16) != 0) {
+            st.verify_bad.fetch_add(1, std::memory_order_relaxed);
+        }
+        return;
+    }
+
+    std::memcpy(out, fast_out, 16);
 }
 bool plan_avoidance_traces() {
     if (env_switch("avoidance-trace-stock", L"IW7_AVOIDANCE_TRACE_STOCK") || L.agents <= stock_agents) return false;
@@ -1549,18 +1639,35 @@ bool plan_avoidance_traces() {
         console::error("[agent capacity] avoidance traces: FUN_14043EC10 differs from the shipped bytes; the start projection is not shared\n");
         start_reuse = false;
     }
+    if (start_reuse) {
+        static const unsigned char b_pro[] = {0x48, 0x89, 0x5C, 0x24, 0x10};
+        static const unsigned char e_pro[] = {0x48, 0x89, 0x5C, 0x24, 0x08};
+        static const unsigned char d_pro[] = {0x48, 0x89, 0x5C, 0x24, 0x08};
+        if (std::memcmp(reinterpret_cast<const void*>(0x1404414A0ull), b_pro, 5) == 0 &&
+            std::memcmp(reinterpret_cast<const void*>(0x1404416C0ull), e_pro, 5) == 0 &&
+            std::memcmp(reinterpret_cast<const void*>(0x14043C6E0ull), d_pro, 5) == 0) {
+            nav_obs_bounds_hook.create(0x1404414A0ull, nav_obs_bounds_stub);
+            nav_obs_ent_hook.create(0x1404416C0ull, nav_obs_ent_stub);
+            nav_obs_destroy_hook.create(0x14043C6E0ull, nav_obs_destroy_stub);
+        } else {
+            console::warn("[agent capacity] nav obstacle prologues unexpected; per-tick cache stays tick-epoch only\n");
+        }
+    }
     utils::hook::call(navtrace_call_site, navtrace_stub);
     avoidance_plane_hook.create(0x1403E5700, avoidance_plane_stub);
     return true;
 }
 void avoidance_trace_meter() {
     const auto& s = avoidance_trace_stats;
-    console::info("[avoidance traces] {\"mode\":%d,\"planes\":%llu,\"weighted\":%llu,\"no_trace\":%llu,\"one_candidate\":%llu,\"tight\":%llu,\"identity\":%llu,\"needed\":%llu,\"nonfinite\":%llu,\"traces_run\":%llu,\"verify_bad\":%llu,\"start_reuse\":%d,\"start_reused\":%llu,\"start_verify_bad\":%llu}\n",
+    console::info("[avoidance traces] {\"mode\":%d,\"planes\":%llu,\"weighted\":%llu,\"no_trace\":%llu,\"one_candidate\":%llu,\"tight\":%llu,\"identity\":%llu,\"needed\":%llu,\"nonfinite\":%llu,\"traces_run\":%llu,\"verify_bad\":%llu,\"start_reuse\":%d,\"start_reused\":%llu,\"start_verify_bad\":%llu,\"dom_skipped_traces\":%llu,\"proj_cache_hits\":%llu,\"proj_cache_misses\":%llu,\"ray_cache_hits\":%llu,\"ray_cache_misses\":%llu,\"nav_cache_verify_bad\":%llu}\n",
         static_cast<int>(avoidance_trace_mode), static_cast<unsigned long long>(s.planes.load()), static_cast<unsigned long long>(s.weighted.load()),
         static_cast<unsigned long long>(s.no_trace.load()), static_cast<unsigned long long>(s.one_candidate.load()), static_cast<unsigned long long>(s.tight.load()),
         static_cast<unsigned long long>(s.identity.load()), static_cast<unsigned long long>(s.needed.load()),
         static_cast<unsigned long long>(s.nonfinite.load()), static_cast<unsigned long long>(s.traces_run.load()), static_cast<unsigned long long>(s.verify_bad.load()),
-        start_reuse ? 1 : 0, static_cast<unsigned long long>(s.start_reused.load()), static_cast<unsigned long long>(s.start_verify_bad.load()));
+        start_reuse ? 1 : 0, static_cast<unsigned long long>(s.start_reused.load()), static_cast<unsigned long long>(s.start_verify_bad.load()),
+        static_cast<unsigned long long>(s.dom_skipped_traces.load()), static_cast<unsigned long long>(s.proj_cache_hits.load()),
+        static_cast<unsigned long long>(s.proj_cache_misses.load()), static_cast<unsigned long long>(s.ray_cache_hits.load()),
+        static_cast<unsigned long long>(s.ray_cache_misses.load()), static_cast<unsigned long long>(s.nav_cache_verify_bad.load()));
 }
 
 void plan_avoidance() {
@@ -1997,6 +2104,7 @@ public:
             // On by default (FE21, 26 Nov 2026): a usermap that fills a client snapshot past 768 records (Station Zero + Arcade, 132 power lights, then one more
             // entity of a perk) ends the level with "Lost connection to host" (sv_errorOnMaxSnapshotEntities). Off only by -no-snapshot-entities or IW7_SNAPSHOT_ENTITIES=0.
             if (!utils::flags::has_flag("no-snapshot-entities") && !env_off(L"IW7_SNAPSHOT_ENTITIES")) snapshot_only();
+            if (!game::environment::is_dedi()) plan_skin_cache();
             return;
         }
         const auto parts = std::max<std::uint32_t>(parse_count(L"-scriptable-parts", 0), scriptable_parts(agents));

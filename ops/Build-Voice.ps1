@@ -255,6 +255,18 @@ cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\console_writer
 if errorlevel 1 exit /b 1
 "$runtime\console-writer-test.exe"
 if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\nav_accel_test.cpp" /Fe:"$runtime\nav-accel-test.exe" /Fo:"$runtime\nav-accel-test.obj"
+if errorlevel 1 exit /b 1
+"$runtime\nav-accel-test.exe"
+if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\spatial_grid_test.cpp" /Fe:"$runtime\spatial-grid-test.exe" /Fo:"$runtime\spatial-grid-test.obj"
+if errorlevel 1 exit /b 1
+"$runtime\spatial-grid-test.exe"
+if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\modpack_policy_test.cpp" /Fe:"$runtime\modpack-policy-test.exe" /Fo:"$runtime\modpack-policy-test.obj"
+if errorlevel 1 exit /b 1
+"$runtime\modpack-policy-test.exe"
+if errorlevel 1 exit /b 1
 cl /nologo /std:c++17 /EHsc /W4 /WX /Od "$repo\tests\native\audio_output_probe.cpp" /Fe:"$runtime\audio-output-probe.exe" /Fo:"$runtime\audio-output-probe.obj" ole32.lib uuid.lib ksuser.lib mmdevapi.lib
 if errorlevel 1 exit /b 1
 "$runtime\audio-output-probe.exe" --self-test
@@ -320,7 +332,7 @@ if (Test-Path -LiteralPath $labComponent) {
 }
 $nativeSources = @('paris_country.cpp','paris_identity.cpp','paris_chat.hpp','paris_test_fixture.cpp','paris_test_safety.hpp','dvar_metadata.hpp','agent_scenario.hpp',
     'paris_model_diagnostics.cpp','paris_model_diagnostics.hpp','paris_incident.cpp','paris_incident.hpp','paris_afk.cpp','paris_afk.hpp','afk_inactivity.hpp','paris_zlimit.cpp','paris_zlimit.hpp',
-    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_zone_reload.cpp','zone_reload_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp')
+    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_zone_reload.cpp','zone_reload_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp','spatial_grid.hpp','paris_spatial.cpp','modpack_policy.hpp','paris_modpacks.hpp','paris_modpacks.cpp')
 # The console writer (docs/CONSOLE-WRITER.md) calls console.cpp edits that exist only at the ServerModules pin (ops/frame-cuts).
 if ($ServerModules) { $nativeSources += @('paris_doom.cpp','paris_doom.hpp','paris_console_writer.cpp') }
 else {
@@ -387,7 +399,7 @@ foreach ($perfFile in @('paris_perf.cpp', 'paris_net.cpp', 'paris_sperf.cpp', 'p
     elseif (Test-Path -LiteralPath $perfTarget) { Remove-Item -LiteralPath $perfTarget -Force }
 }
 # Engine agent capacity (agent_capacity.cpp): inert unless the game starts with -agent-capacity <n>; compiled only when asked.
-foreach ($capFile in @('agent_capacity.cpp', 'paris_crowd_opt.cpp', 'avoidance_clip.hpp', 'agent_capacity.hpp', 'agent_capacity_caves.inc', 'agent_capacity_caves_rewind.inc', 'agent_capacity_caves_wide.inc', 'agent_capacity_frame_fields.inc', 'agent_capacity_frame_cave.inc', 'agent_capacity_frame_fields_adb8e0.inc', 'agent_capacity_frame_fields_added0.inc', 'agent_capacity_frame_cave_added0.inc', 'agent_capacity_frame_cave_adb8e0.inc', 'agent_capacity_frame_fields_86fba0.inc', 'agent_capacity_caves_mask.inc', 'agent_capacity_caves_guard.inc', 'agent_capacity_caves_interp.inc', 'agent_capacity_state.inc', 'agent_capacity_pools.inc', 'agent_capacity_sound.inc', 'agent_capacity_snapshot.inc', 'agent_capacity_net_rows.inc', 'agent_capacity_frame_fields_5532d0.inc', 'agent_capacity_frame_cave_5532d0.inc')) {
+foreach ($capFile in @('agent_capacity.cpp', 'paris_crowd_opt.cpp', 'avoidance_clip.hpp', 'nav_accel.hpp', 'agent_capacity.hpp', 'agent_capacity_caves.inc', 'agent_capacity_caves_rewind.inc', 'agent_capacity_caves_wide.inc', 'agent_capacity_frame_fields.inc', 'agent_capacity_frame_cave.inc', 'agent_capacity_frame_fields_adb8e0.inc', 'agent_capacity_frame_fields_added0.inc', 'agent_capacity_frame_cave_added0.inc', 'agent_capacity_frame_cave_adb8e0.inc', 'agent_capacity_frame_fields_86fba0.inc', 'agent_capacity_caves_mask.inc', 'agent_capacity_caves_guard.inc', 'agent_capacity_caves_interp.inc', 'agent_capacity_state.inc', 'agent_capacity_pools.inc', 'agent_capacity_sound.inc', 'agent_capacity_snapshot.inc', 'agent_capacity_net_rows.inc', 'agent_capacity_frame_fields_5532d0.inc', 'agent_capacity_frame_cave_5532d0.inc')) {
     $capTarget = Join-Path $root "src/client/component/$capFile"
     if ($AgentCapacity) { Copy-Item -LiteralPath (Join-Path $repo "src/native/$capFile") -Destination $capTarget -Force; $nativeSources += @($capFile) }
     elseif (Test-Path -LiteralPath $capTarget) { Remove-Item -LiteralPath $capTarget -Force }

@@ -102,7 +102,7 @@
    "edits": [
     {
      "old": "#include \"filesystem.hpp\"\n",
-     "new": "#include \"filesystem.hpp\"\n#include \"paris_usermap_base.hpp\"\n",
+     "new": "#include \"filesystem.hpp\"\n#include \"paris_usermap_base.hpp\"\n#include \"paris_modpacks.hpp\"\n",
      "count": 1
     },
     {
@@ -118,6 +118,11 @@
     {
      "old": "\t\treturn utils::io::file_exists(utils::string::va(\"usermaps\\\\%s\\\\%s.ff\", name.data(), name.data()));\n",
      "new": "\t\t// Studio: the engine asks for `patch_<map>` after the map's techsets zone; it exists when the usermap carries that file.\n\t\tconst auto patch_zone = usermap_base::patch_zone_path(name);\n\t\tif (!patch_zone.empty() && utils::io::file_exists(patch_zone))\n\t\t{\n\t\t\treturn true;\n\t\t}\n\n\t\treturn utils::io::file_exists(utils::string::va(\"usermaps\\\\%s\\\\%s.ff\", name.data(), name.data()));\n",
+     "count": 1
+    },
+    {
+     "old": "\t\t\tstd::string real_path{};\n",
+     "new": "\t\t\tconst auto modpack_path = paris_modpacks::resolve_pack_file(base_filename);\n\t\t\tif (!modpack_path.empty() && utils::io::file_exists(modpack_path))\n\t\t\t{\n\t\t\t\treturn create_file_a(modpack_path);\n\t\t\t}\n\n\t\t\tstd::string real_path{};\n",
      "count": 1
     }
    ]
