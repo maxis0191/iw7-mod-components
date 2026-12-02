@@ -10,6 +10,7 @@
 #include "gsc_sort_accel.hpp"
 #include "script_var_layout.hpp"
 #include "scheduler.hpp"
+#include <utils/hook.hpp>
 
 #include <array>
 #include <atomic>
@@ -28,8 +29,7 @@ namespace paris_gsc_accel
         constexpr std::size_t origin_offset = 0x14Cu;
         constexpr std::size_t max_entities = 2048u;
 
-        const gsc::builtin_function stock_sortbydistance =
-            reinterpret_cast<gsc::builtin_function>(stock_sortbydistance_addr);
+        utils::hook::detour sortbydistance_hook;
 
         const game::dvar_t* fast_sort_dvar = nullptr;
         std::atomic<bool> hooked_sort{false};
@@ -45,13 +45,13 @@ namespace paris_gsc_accel
         {
             if (!fast_sort_dvar || fast_sort_dvar->type != game::DVAR_TYPE_INT || fast_sort_dvar->current.integer == 0)
             {
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
             if (game::scr_VmPub->outparamcount < 2)
             {
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -60,7 +60,7 @@ namespace paris_gsc_accel
             if (arg_arr.type != game::VAR_POINTER || arg_org.type != game::VAR_VECTOR || !arg_org.u.vectorValue)
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -70,7 +70,7 @@ namespace paris_gsc_accel
             if (!std::isfinite(ox) || !std::isfinite(oy) || !std::isfinite(oz))
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -79,7 +79,7 @@ namespace paris_gsc_accel
             if (!arr_obj || (arr_obj->w.type & 0xFFu) != static_cast<std::uint32_t>(game::VAR_ARRAY))
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -87,7 +87,7 @@ namespace paris_gsc_accel
             if (expected_count > max_entities)
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -95,7 +95,7 @@ namespace paris_gsc_accel
             if (!children)
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -114,7 +114,7 @@ namespace paris_gsc_accel
                 if (!slot)
                 {
                     fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                    stock_sortbydistance();
+                    sortbydistance_hook.invoke<void>();
                     return;
                 }
 
@@ -124,7 +124,7 @@ namespace paris_gsc_accel
                 if (raw_key < 0x800000u || slot->type != static_cast<char>(game::VAR_POINTER) || n >= max_entities)
                 {
                     fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                    stock_sortbydistance();
+                    sortbydistance_hook.invoke<void>();
                     return;
                 }
 
@@ -133,7 +133,7 @@ namespace paris_gsc_accel
                 if (!ent_obj || ent_obj->w.type != static_cast<std::uint32_t>(game::VAR_ENTITY))
                 {
                     fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                    stock_sortbydistance();
+                    sortbydistance_hook.invoke<void>();
                     return;
                 }
 
@@ -141,7 +141,7 @@ namespace paris_gsc_accel
                 if (entnum >= max_entities || !in_use(entnum))
                 {
                     fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                    stock_sortbydistance();
+                    sortbydistance_hook.invoke<void>();
                     return;
                 }
 
@@ -151,7 +151,7 @@ namespace paris_gsc_accel
                 if (!std::isfinite(pos[0]) || !std::isfinite(pos[1]) || !std::isfinite(pos[2]))
                 {
                     fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                    stock_sortbydistance();
+                    sortbydistance_hook.invoke<void>();
                     return;
                 }
 
@@ -166,7 +166,7 @@ namespace paris_gsc_accel
             if (n != expected_count)
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -174,7 +174,7 @@ namespace paris_gsc_accel
                     xs.data(), ys.data(), zs.data(), n, ox, oy, oz, sorted_order.data()))
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
 
@@ -211,25 +211,10 @@ namespace paris_gsc_accel
             if (!ok)
             {
                 fallback_calls.fetch_add(1, std::memory_order_relaxed);
-                stock_sortbydistance();
+                sortbydistance_hook.invoke<void>();
                 return;
             }
             fast_calls.fetch_add(1, std::memory_order_relaxed);
-        }
-
-        void install_sortbydistance_hook()
-        {
-            if (hooked_sort.load(std::memory_order_acquire)) return;
-            for (std::size_t i = 0; i < gsc::func_table_count; ++i)
-            {
-                if (gsc::func_table[i] == stock_sortbydistance)
-                {
-                    gsc::func_table[i] = &fast_sortbydistance_builtin;
-                    hooked_sort.store(true, std::memory_order_release);
-                    console::info("[paris_gsc_accel] hooked GScr_sortbydistance at func_table[%zu] (AVX2 + O(N) radix)\n", i);
-                    return;
-                }
-            }
         }
     }
 
@@ -240,15 +225,18 @@ namespace paris_gsc_accel
         {
             if (!game::environment::is_dedi()) return;
 
+            sortbydistance_hook.create(stock_sortbydistance_addr, &fast_sortbydistance_builtin);
+            hooked_sort.store(true, std::memory_order_release);
+            console::info("[paris_gsc_accel] detoured GScr_sortbydistance at 0x%llX (AVX2 + O(N) radix)\n",
+                static_cast<unsigned long long>(stock_sortbydistance_addr));
+
             scheduler::once([]
             {
                 fast_sort_dvar = game::Dvar_RegisterInt("paris_fast_sortbydistance", 1, 0, 1, game::DVAR_FLAG_NONE,
                     "Accelerate sortbydistance() on entity arrays via direct RAM origin reads, AVX2, and O(N) radix sort");
-                install_sortbydistance_hook();
 
                 command::add("paris_sort_bench", [](const command::params&)
                 {
-                    install_sortbydistance_hook();
                     constexpr std::size_t N = 320;
                     alignas(32) std::array<float, N> xs{}, ys{}, zs{};
                     std::uint32_t seed = 0x2468ACE1u;

@@ -1454,7 +1454,16 @@ void nav_obs_destroy_stub(int a1) {
     nav_obs_destroy_hook.invoke<void>(a1);
     bump_obstacle_epoch();
 }
-thread_local nav_accel::proj_cache<64> tl_proj_cache;
+struct start_proj_cache {
+    std::uint64_t stamp = 0;
+    const void* nav = nullptr;
+    std::uint64_t flags = 0;
+    const void* extra = nullptr;
+    std::uint32_t pt_bits[3]{};
+    bool pass = false;
+    alignas(16) unsigned char point[16]{};
+};
+thread_local start_proj_cache tl_start_cache;
 struct alignas(16) nav_buffers { unsigned char query[32]; unsigned char start[32]; unsigned char end[32]; };
 bool nav_project_point(void* nav, const void* point, std::uint64_t flags, void* extra, nav_buffers& b, unsigned char* out) {
     reinterpret_cast<nav_query_fn>(nav_query_build)(nav, b.query);
@@ -1462,26 +1471,41 @@ bool nav_project_point(void* nav, const void* point, std::uint64_t flags, void* 
     const float dist = reinterpret_cast<nav_distance_fn>(nav_project_distance)(point, out, b.query);
     return std::isfinite(dist) && dist < *reinterpret_cast<const float*>(nav_project_threshold);
 }
-bool nav_project_cached(std::uint64_t stamp, void* nav, const float* pt, std::uint64_t flags, void* extra, nav_buffers& b, unsigned char* out) {
-    if (!stamp) return nav_project_point(nav, pt, flags, extra, b, out);
-    bool pass = false;
-    if (tl_proj_cache.lookup(stamp, nav, flags, extra, pt, pass, out)) {
-        avoidance_trace_stats.proj_cache_hits.fetch_add(1, std::memory_order_relaxed);
-        avoidance_trace_stats.start_reused.fetch_add(1, std::memory_order_relaxed);
+bool nav_project_start_cached(std::uint64_t stamp, void* nav, const float* pt, std::uint64_t flags, void* extra, nav_buffers& b, unsigned char* out) {
+    if (!stamp || !nav_accel::finite3(pt)) return nav_project_point(nav, pt, flags, extra, b, out);
+    const std::uint32_t fb[3] = {
+        nav_accel::float_bits(pt[0]),
+        nav_accel::float_bits(pt[1]),
+        nav_accel::float_bits(pt[2]),
+    };
+    auto& c = tl_start_cache;
+    if (c.stamp == stamp && c.nav == nav && c.flags == flags && c.extra == extra &&
+        std::memcmp(c.pt_bits, fb, 12) == 0) {
+        if (avoidance_meter_on) {
+            avoidance_trace_stats.proj_cache_hits.fetch_add(1, std::memory_order_relaxed);
+            avoidance_trace_stats.start_reused.fetch_add(1, std::memory_order_relaxed);
+        }
         if (avoidance_trace_mode == trace_mode::verify) {
             nav_buffers v{};
             alignas(16) unsigned char v_out[32]{};
             const bool again = nav_project_point(nav, pt, flags, extra, v, v_out);
-            if (again != pass || (pass && std::memcmp(v_out, out, 12) != 0)) {
+            if (again != c.pass || (c.pass && std::memcmp(v_out, c.point, 12) != 0)) {
                 avoidance_trace_stats.start_verify_bad.fetch_add(1, std::memory_order_relaxed);
                 avoidance_trace_stats.nav_cache_verify_bad.fetch_add(1, std::memory_order_relaxed);
             }
         }
-        return pass;
+        if (c.pass) std::memcpy(out, c.point, 16);
+        return c.pass;
     }
-    avoidance_trace_stats.proj_cache_misses.fetch_add(1, std::memory_order_relaxed);
-    pass = nav_project_point(nav, pt, flags, extra, b, out);
-    tl_proj_cache.store(stamp, nav, flags, extra, pt, pass, out);
+    if (avoidance_meter_on) avoidance_trace_stats.proj_cache_misses.fetch_add(1, std::memory_order_relaxed);
+    const bool pass = nav_project_point(nav, pt, flags, extra, b, out);
+    c.stamp = stamp;
+    c.nav = nav;
+    c.flags = flags;
+    c.extra = extra;
+    std::memcpy(c.pt_bits, fb, 12);
+    c.pass = pass;
+    if (pass) std::memcpy(c.point, out, 16);
     return pass;
 }
 std::uint64_t navtrace_written(void* nav, const float* from, const float* to, std::uint64_t flags, void* extra) {
@@ -1489,8 +1513,8 @@ std::uint64_t navtrace_written(void* nav, const float* from, const float* to, st
     const auto stamp = game::gameTime
         ? nav_accel::make_stamp(*game::gameTime, g_nav_obstacle_epoch.load(std::memory_order_acquire))
         : 0ull;
-    if (!nav_project_cached(stamp, nav, from, flags, extra, b, b.start)) return 0;
-    if (!nav_project_cached(stamp, nav, to, flags, extra, b, b.end)) return 0;
+    if (!nav_project_start_cached(stamp, nav, from, flags, extra, b, b.start)) return 0;
+    if (!nav_project_point(nav, to, flags, extra, b, b.end)) return 0;
     return reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, b.start, b.end, static_cast<std::uint32_t>(flags), extra);
 }
 std::uint64_t navtrace_stub(void* nav, void* from, void* to, std::uint64_t flags, void* extra) {
@@ -1506,7 +1530,7 @@ std::uint64_t navtrace_stub(void* nav, void* from, void* to, std::uint64_t flags
         }
         return static_cast<unsigned char>(f.answer[i < 2 ? i : 1]);
     }
-    avoidance_trace_stats.traces_run.fetch_add(1, std::memory_order_relaxed);
+    if (avoidance_meter_on) avoidance_trace_stats.traces_run.fetch_add(1, std::memory_order_relaxed);
     if (start_reuse && !f.bypass_cache) return navtrace_written(nav, static_cast<const float*>(from), static_cast<const float*>(to), static_cast<std::uint32_t>(flags), extra);
     return reinterpret_cast<navtrace_fn>(navtrace_function)(nav, from, to, flags, extra);
 }
@@ -1525,8 +1549,8 @@ row_class classify_row(const float* r, float limit) {
 void avoidance_plane_stub(void* self, void* config, const float* entry, float* out) {
     const auto original = [](void* a, void* b, const float* c, float* d) { avoidance_plane_hook.invoke<void>(a, b, c, d); };
     auto& st = avoidance_trace_stats;
-    st.planes.fetch_add(1, std::memory_order_relaxed);
-    if (entry[7] != 0.0f) { st.weighted.fetch_add(1, std::memory_order_relaxed); original(self, config, entry, out); return; }   // no trace in the shipped code
+    if (avoidance_meter_on) st.planes.fetch_add(1, std::memory_order_relaxed);
+    if (entry[7] != 0.0f) { if (avoidance_meter_on) st.weighted.fetch_add(1, std::memory_order_relaxed); original(self, config, entry, out); return; }   // no trace in the shipped code
     // Every combination of trace answers (one candidate: 2, two candidates: 4) through the shipped function: the rows the real traces can give.
     auto& f = tl_trace;
     float rows[4][4];
@@ -1542,11 +1566,11 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
     }
     f.on = false;
     if (traces == 0) {   // the overlap branch: the shipped function makes no trace, the probe's row is its row
-        st.no_trace.fetch_add(1, std::memory_order_relaxed);
+        if (avoidance_meter_on) st.no_trace.fetch_add(1, std::memory_order_relaxed);
         if (avoidance_trace_mode == trace_mode::count) original(self, config, entry, out); else std::memcpy(out, rows[0], 16);
         return;
     }
-    if (traces == 1) st.one_candidate.fetch_add(1, std::memory_order_relaxed);
+    if (traces == 1 && avoidance_meter_on) st.one_candidate.fetch_add(1, std::memory_order_relaxed);
     const float limit = *reinterpret_cast<const float*>(static_cast<const char*>(config) + 8);
     bool same = true, all_tight = true, all_identity = true, nonfinite = false;
     for (int k = 0; k < n; ++k) {
@@ -1558,10 +1582,10 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
     }
     bool skip = true;
     if (same) {}   // the traces cannot change the row (one candidate, or both candidates give the same bytes)
-    else if (nonfinite) { st.nonfinite.fetch_add(1, std::memory_order_relaxed); skip = false; }
-    else if (all_tight) st.tight.fetch_add(1, std::memory_order_relaxed);          // the solver skips every row they can give
-    else if (all_identity) st.identity.fetch_add(1, std::memory_order_relaxed);    // every row they can give keeps every vertex: the same rotated polygon
-    else { st.needed.fetch_add(1, std::memory_order_relaxed); skip = false; }
+    else if (nonfinite) { if (avoidance_meter_on) st.nonfinite.fetch_add(1, std::memory_order_relaxed); skip = false; }
+    else if (all_tight) { if (avoidance_meter_on) st.tight.fetch_add(1, std::memory_order_relaxed); }          // the solver skips every row they can give
+    else if (all_identity) { if (avoidance_meter_on) st.identity.fetch_add(1, std::memory_order_relaxed); }    // every row they can give keeps every vertex: the same rotated polygon
+    else { if (avoidance_meter_on) st.needed.fetch_add(1, std::memory_order_relaxed); skip = false; }
 
     if (avoidance_trace_mode == trace_mode::count) { original(self, config, entry, out); return; }
 
@@ -1588,13 +1612,13 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
     unsigned evaluated = 0;
     nav_accel::decide_plane_traces(traces, rows, [&](const int idx) -> bool {
         const auto& r = f.req[idx];
-        st.traces_run.fetch_add(1, std::memory_order_relaxed);
+        if (avoidance_meter_on) st.traces_run.fetch_add(1, std::memory_order_relaxed);
         const std::uint64_t hit = start_reuse
             ? navtrace_written(r.nav, r.from, r.to, r.flags, r.extra)
             : reinterpret_cast<navtrace_fn>(navtrace_function)(r.nav, const_cast<float*>(r.from), const_cast<float*>(r.to), r.flags, r.extra);
         return hit != 0;
     }, fast_out, &evaluated);
-    if (static_cast<unsigned>(traces) > evaluated) {
+    if (avoidance_meter_on && static_cast<unsigned>(traces) > evaluated) {
         st.dom_skipped_traces.fetch_add(static_cast<std::uint64_t>(traces) - evaluated, std::memory_order_relaxed);
     }
 
