@@ -267,9 +267,6 @@ namespace paris_gsc_accel
                         sink);
                 });
             }, scheduler::main);
-
-            // Retry hook once server frames begin in case script function table populates after main::once
-            scheduler::loop(install_sortbydistance_hook, scheduler::server, 1000ms);
         }
     };
 }

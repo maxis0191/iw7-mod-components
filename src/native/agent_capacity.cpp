@@ -1461,7 +1461,7 @@ struct start_proj_cache {
     const void* extra = nullptr;
     std::uint32_t pt_bits[3]{};
     bool pass = false;
-    alignas(16) unsigned char point[16]{};
+    unsigned char point[16]{};
 };
 thread_local start_proj_cache tl_start_cache;
 struct alignas(16) nav_buffers { unsigned char query[32]; unsigned char start[32]; unsigned char end[32]; };
