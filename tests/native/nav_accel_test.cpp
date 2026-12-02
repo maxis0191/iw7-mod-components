@@ -76,10 +76,23 @@ static void test_boolean_dominance()
     CHECK(evals == 1);
     CHECK(calls[0] == 1 && calls[1] == 0);
     CHECK(std::memcmp(out, dom_rows[0], 16) == 0);
+
+    // Identical 4 rows must trigger 0 traces
+    float same_rows[4][4]{
+        {2.f, 3.f, 4.f, 5.f},
+        {2.f, 3.f, 4.f, 5.f},
+        {2.f, 3.f, 4.f, 5.f},
+        {2.f, 3.f, 4.f, 5.f},
+    };
+    unsigned same_evals = 99;
+    nav_accel::decide_plane_traces(2, same_rows, [&](int) { return false; }, out, &same_evals);
+    CHECK(same_evals == 0);
 }
 
 static void test_caches_and_epochs()
 {
+    CHECK(nav_accel::make_stamp(0, 0) != 0);
+    CHECK(nav_accel::make_stamp(1000, 0) != nav_accel::make_stamp(1000, 1));
     nav_accel::proj_cache<64> pc;
     nav_accel::ray_cache<64> rc;
 

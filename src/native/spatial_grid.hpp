@@ -29,9 +29,22 @@ namespace spatial_grid
         }();
         return supported;
     }
+    inline constexpr float max_coord = 1.0e6f;
+
+    inline bool valid_coord(const float v) noexcept
+    {
+        return std::isfinite(v) && std::fabs(v) <= max_coord;
+    }
+
+    inline bool valid_point(const float x, const float y, const float z) noexcept
+    {
+        return valid_coord(x) && valid_coord(y) && valid_coord(z);
+    }
+
     inline std::int32_t cell_coord(const float v, const float cell_size) noexcept
     {
-        return static_cast<std::int32_t>(std::floor(v / cell_size));
+        const float clamped = std::clamp(v, -max_coord, max_coord);
+        return static_cast<std::int32_t>(std::floor(clamped / cell_size));
     }
 
     inline std::size_t hash_cell(const std::int32_t cx, const std::int32_t cy, const std::size_t mask) noexcept
@@ -45,7 +58,7 @@ namespace spatial_grid
     template <std::size_t MaxEntities = 2048, std::size_t Buckets = 1024>
     class grid
     {
-        static_assert((Buckets & (Buckets - 1)) == 0, "Buckets must be power of two");
+        static_assert(Buckets >= 64 && (Buckets & (Buckets - 1)) == 0, "Buckets must be >= 64 and power of two");
         static_assert(MaxEntities <= 32767, "int16_t index space");
 
     public:
@@ -91,7 +104,7 @@ namespace spatial_grid
         bool insert(const std::uint16_t entity_id, const std::uint16_t entity_flags,
             const float px, const float py, const float pz, const float pradius = 0.0f) noexcept
         {
-            if (count_ >= MaxEntities || !std::isfinite(px) || !std::isfinite(py) || !std::isfinite(pz))
+            if (count_ >= MaxEntities || !valid_point(px, py, pz))
             {
                 return false;
             }
@@ -99,7 +112,7 @@ namespace spatial_grid
             x[count_] = px;
             y[count_] = py;
             z[count_] = pz;
-            const float r = (std::isfinite(pradius) && pradius > 0.0f) ? pradius : 0.0f;
+            const float r = (std::isfinite(pradius) && pradius > 0.0f) ? std::min(pradius, max_coord) : 0.0f;
             radius[count_] = r;
             if (r > max_radius_) max_radius_ = r;
             entnum[count_] = entity_id;
@@ -123,9 +136,12 @@ namespace spatial_grid
             const std::uint16_t mask, std::uint16_t* out_entnums, const std::size_t max_out,
             const bool add_entity_radius = false) const noexcept
         {
-            if (count_ == 0 || r < 0.0f || max_out == 0) return 0;
+            if (count_ == 0 || !valid_point(qx, qy, qz) || !std::isfinite(r) || r < 0.0f || r > max_coord || max_out == 0)
+            {
+                return 0;
+            }
 
-            const float pad = add_entity_radius ? max_radius_ : 0.0f;
+            const float pad = add_entity_radius ? std::min(max_radius_, max_coord) : 0.0f;
             const float search_xy = r + pad;
             const auto min_cx = cell_coord(qx - search_xy, cell_size_);
             const auto max_cx = cell_coord(qx + search_xy, cell_size_);
@@ -134,13 +150,7 @@ namespace spatial_grid
             const auto span_x = static_cast<std::int64_t>(max_cx) - static_cast<std::int64_t>(min_cx) + 1;
             const auto span_y = static_cast<std::int64_t>(max_cy) - static_cast<std::int64_t>(min_cy) + 1;
 
-            // If query covers at most 64 cells, hash-grid traversal visits only local buckets.
-            // Notice Buckets may alias distant cells, which is harmless because exact squared distance filters them out.
-            // To avoid visiting the same bucket twice when span_x * span_y <= 64, walk only if span is small enough
-            // and deduplicate bucket visits via a small stack bitmask if needed; since Buckets=1024 and span<=8x8,
-            // cell_hash only repeats across multiples of 32/1024 which can't occur in an 8x8 local window unless
-            // hash collision occurs — so we guard with a tiny 1024-bit (128-byte) visited bitmap!
-            if (span_x > 0 && span_y > 0 && span_x * span_y <= 64)
+            if (span_x > 0 && span_y > 0 && span_x <= 8 && span_y <= 8 && span_x * span_y <= 64)
             {
                 std::uint64_t visited[Buckets / 64]{};
                 const float r_sq = r * r;
@@ -184,7 +194,7 @@ namespace spatial_grid
             const std::uint16_t mask, std::uint16_t* out_entnums, const std::size_t max_out,
             const bool add_entity_radius = false) const noexcept
         {
-            if (count_ == 0 || r < 0.0f || max_out == 0) return 0;
+            if (count_ == 0 || !valid_point(qx, qy, qz) || !std::isfinite(r) || r < 0.0f || max_out == 0) return 0;
 
             const float r_sq = r * r;
             std::size_t out_count = 0;
@@ -202,8 +212,9 @@ namespace spatial_grid
                     const __m256 dx = _mm256_sub_ps(_mm256_load_ps(x + i), vqx);
                     const __m256 dy = _mm256_sub_ps(_mm256_load_ps(y + i), vqy);
                     const __m256 dz = _mm256_sub_ps(_mm256_load_ps(z + i), vqz);
-                    const __m256 d2 = _mm256_add_ps(_mm256_mul_ps(dx, dx),
-                        _mm256_add_ps(_mm256_mul_ps(dy, dy), _mm256_mul_ps(dz, dz)));
+                    const __m256 d2 = _mm256_add_ps(
+                        _mm256_add_ps(_mm256_mul_ps(dx, dx), _mm256_mul_ps(dy, dy)),
+                        _mm256_mul_ps(dz, dz));
 
                     __m256 cmp;
                     if (add_entity_radius)
@@ -255,13 +266,23 @@ namespace spatial_grid
             const float cos_half_angle, const float r, const std::uint16_t mask,
             std::uint16_t* out_entnums, const std::size_t max_out) const noexcept
         {
-            if (count_ == 0 || r < 0.0f || max_out == 0) return 0;
+            if (count_ == 0 || !valid_point(qx, qy, qz) || !std::isfinite(r) || r < 0.0f ||
+                !std::isfinite(cos_half_angle) || max_out == 0 ||
+                !std::isfinite(dir_x) || !std::isfinite(dir_y) || !std::isfinite(dir_z))
+            {
+                return 0;
+            }
 
-            const float dir_len = std::sqrt(dir_x * dir_x + dir_y * dir_y + dir_z * dir_z);
-            if (!(dir_len > 1e-6f)) return 0;
-            const float nx = dir_x / dir_len;
-            const float ny = dir_y / dir_len;
-            const float nz = dir_z / dir_len;
+            const float max_c = std::max({std::fabs(dir_x), std::fabs(dir_y), std::fabs(dir_z)});
+            if (!(max_c > 1e-6f)) return 0;
+            const float sx = dir_x / max_c;
+            const float sy = dir_y / max_c;
+            const float sz = dir_z / max_c;
+            const float slen = std::sqrt(sx * sx + sy * sy + sz * sz);
+            if (!(slen > 0.0f) || !std::isfinite(slen)) return 0;
+            const float nx = sx / slen;
+            const float ny = sy / slen;
+            const float nz = sz / slen;
 
             std::size_t out_count = 0;
             std::size_t i = 0;
@@ -280,14 +301,16 @@ namespace spatial_grid
                     const __m256 dx = _mm256_sub_ps(_mm256_load_ps(x + i), vqx);
                     const __m256 dy = _mm256_sub_ps(_mm256_load_ps(y + i), vqy);
                     const __m256 dz = _mm256_sub_ps(_mm256_load_ps(z + i), vqz);
-                    const __m256 d2 = _mm256_add_ps(_mm256_mul_ps(dx, dx),
-                        _mm256_add_ps(_mm256_mul_ps(dy, dy), _mm256_mul_ps(dz, dz)));
+                    const __m256 d2 = _mm256_add_ps(
+                        _mm256_add_ps(_mm256_mul_ps(dx, dx), _mm256_mul_ps(dy, dy)),
+                        _mm256_mul_ps(dz, dz));
                     const __m256 in_r = _mm256_cmp_ps(d2, vr_sq, _CMP_LE_OQ);
                     int bits = _mm256_movemask_ps(in_r);
                     if (!bits) continue;
 
-                    const __m256 dot = _mm256_add_ps(_mm256_mul_ps(dx, vnx),
-                        _mm256_add_ps(_mm256_mul_ps(dy, vny), _mm256_mul_ps(dz, vnz)));
+                    const __m256 dot = _mm256_add_ps(
+                        _mm256_add_ps(_mm256_mul_ps(dx, vnx), _mm256_mul_ps(dy, vny)),
+                        _mm256_mul_ps(dz, vnz));
 
                     alignas(32) float d2_lane[8]{};
                     alignas(32) float dot_lane[8]{};
@@ -304,7 +327,7 @@ namespace spatial_grid
                         const std::size_t idx = i + bit_idx;
                         if (mask && (flags[idx] & mask) == 0) continue;
                         const float dist2 = d2_lane[bit_idx];
-                        if (dist2 <= 1e-6f)
+                        if (dist2 == 0.0f)
                         {
                             out_entnums[out_count++] = entnum[idx];
                             if (out_count >= max_out) return out_count;
@@ -333,7 +356,7 @@ namespace spatial_grid
                 const float dz = z[i] - qz;
                 const float dist2 = dx * dx + dy * dy + dz * dz;
                 if (dist2 > r_sq) continue;
-                if (dist2 <= 1e-6f)
+                if (dist2 == 0.0f)
                 {
                     out_entnums[out_count++] = entnum[i];
                     if (out_count >= max_out) return out_count;
@@ -353,9 +376,10 @@ namespace spatial_grid
 
         // Exact nearest matching entity within max_r (returns 0xFFFF if none).
         std::uint16_t query_nearest(const float qx, const float qy, const float qz, const float max_r,
-            const std::uint16_t mask, float* out_dist_sq = nullptr) const noexcept
+            const std::uint16_t mask, float* out_dist_sq = nullptr,
+            const std::uint16_t exclude_entnum = 0xFFFFu) const noexcept
         {
-            if (count_ == 0 || max_r < 0.0f) return 0xFFFFu;
+            if (count_ == 0 || !valid_point(qx, qy, qz) || !std::isfinite(max_r) || max_r < 0.0f) return 0xFFFFu;
 
             float best_sq = max_r * max_r;
             std::uint16_t best_ent = 0xFFFFu;
@@ -374,8 +398,9 @@ namespace spatial_grid
                     const __m256 dx = _mm256_sub_ps(_mm256_load_ps(x + i), vqx);
                     const __m256 dy = _mm256_sub_ps(_mm256_load_ps(y + i), vqy);
                     const __m256 dz = _mm256_sub_ps(_mm256_load_ps(z + i), vqz);
-                    const __m256 d2 = _mm256_add_ps(_mm256_mul_ps(dx, dx),
-                        _mm256_add_ps(_mm256_mul_ps(dy, dy), _mm256_mul_ps(dz, dz)));
+                    const __m256 d2 = _mm256_add_ps(
+                        _mm256_add_ps(_mm256_mul_ps(dx, dx), _mm256_mul_ps(dy, dy)),
+                        _mm256_mul_ps(dz, dz));
                     int bits = _mm256_movemask_ps(_mm256_cmp_ps(d2, vbest, _CMP_LE_OQ));
                     if (!bits) continue;
 
@@ -390,6 +415,7 @@ namespace spatial_grid
 
                         const std::size_t idx = i + bit_idx;
                         if (mask && (flags[idx] & mask) == 0) continue;
+                        if (exclude_entnum != 0xFFFFu && entnum[idx] == exclude_entnum) continue;
                         const float d = d2_lane[bit_idx];
                         if (!found || d < best_sq || (d == best_sq && entnum[idx] < best_ent))
                         {
@@ -405,6 +431,7 @@ namespace spatial_grid
             for (; i < count_; ++i)
             {
                 if (mask && (flags[i] & mask) == 0) continue;
+                if (exclude_entnum != 0xFFFFu && entnum[i] == exclude_entnum) continue;
                 const float dx = x[i] - qx;
                 const float dy = y[i] - qy;
                 const float dz = z[i] - qz;

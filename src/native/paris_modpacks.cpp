@@ -9,8 +9,12 @@
 #include <utils/io.hpp>
 #include <utils/string.hpp>
 
+#include <algorithm>
 #include <cstring>
+#include <filesystem>
 #include <string>
+#include <system_error>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -60,7 +64,9 @@ namespace paris_modpacks
 
             std::string manifest_text;
             const auto manifest_path = mod_root + "/packs.json";
-            if (!utils::io::read_file(manifest_path, &manifest_text))
+            std::error_code ec{};
+            const auto fsz = std::filesystem::file_size(manifest_path, ec);
+            if (ec || fsz > 65536u || !utils::io::read_file(manifest_path, &manifest_text))
             {
                 set_active_packs({});
                 db_load_xassets_hook.invoke<void>(zone_info, zone_count, sync_mode);
@@ -87,28 +93,44 @@ namespace paris_modpacks
                 mounted.emplace_back(name, full);
             }
 
-            set_active_packs(mounted);
             if (mounted.empty())
             {
+                set_active_packs({});
                 db_load_xassets_hook.invoke<void>(zone_info, zone_count, sync_mode);
                 return;
             }
 
+            constexpr std::size_t max_total_zones = 96u;
+            std::unordered_set<std::string> existing;
+            for (unsigned int i = 0; i < zone_count; ++i)
+            {
+                if (zone_info[i].name) existing.insert(modpack_policy::to_lower_ascii(zone_info[i].name));
+            }
+
             std::vector<game::XZoneInfo> expanded;
-            expanded.reserve(zone_count + mounted.size());
+            expanded.reserve(std::min<std::size_t>(max_total_zones, zone_count + mounted.size()));
+            std::vector<std::pair<std::string, std::string>> active_mounted;
+            bool packs_inserted = false;
             for (unsigned int i = 0; i < zone_count; ++i)
             {
                 expanded.push_back(zone_info[i]);
-                if (zone_info[i].name && std::strcmp(zone_info[i].name, "mod") == 0)
+                if (!packs_inserted && zone_info[i].name && std::strcmp(zone_info[i].name, "mod") == 0)
                 {
+                    packs_inserted = true;
+                    const std::size_t remaining_orig = static_cast<std::size_t>(zone_count - 1u - i);
                     for (const auto& kv : mounted)
                     {
-                        expanded.push_back({kv.first.c_str(), game::DB_ZONE_GLOBAL_TIER1 | game::DB_ZONE_CUSTOM, 1});
+                        if (expanded.size() + remaining_orig >= max_total_zones) break;
+                        const auto lower = modpack_policy::to_lower_ascii(kv.first);
+                        if (!existing.insert(lower).second) continue;
+                        expanded.push_back({intern_pack_zone_name(kv.first), game::DB_ZONE_GLOBAL_TIER1 | game::DB_ZONE_CUSTOM, 1});
+                        active_mounted.push_back(kv);
                     }
                 }
             }
 
-            console::info("[paris_modpacks] mounted %zu modular pack(s) alongside mod\n", mounted.size());
+            set_active_packs(active_mounted);
+            console::info("[paris_modpacks] mounted %zu total zone(s) (%zu pack(s) alongside mod)\n", expanded.size(), active_mounted.size());
             db_load_xassets_hook.invoke<void>(expanded.data(), static_cast<unsigned int>(expanded.size()), sync_mode);
         }
     }

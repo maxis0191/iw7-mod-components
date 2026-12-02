@@ -103,46 +103,72 @@ namespace modpack_policy
             {
                 const char c = json_text[p++];
                 if (c == '"') return true;
-                if (c == '\\')
-                {
-                    if (p >= json_text.size()) return false;
-                    val.push_back(json_text[p++]);
-                }
-                else
-                {
-                    val.push_back(c);
-                }
+                if (c == '\\') return false;
+                val.push_back(c);
             }
             return false;
         };
 
-        // Locate `"packs"` array inside top-level object
+        // Locate top-level `"packs"` key at object depth == 1
+        if (json_text.size() > 65536u) return out;
         std::size_t pos = 0;
-        while (true)
-        {
-            const auto found = json_text.find("\"packs\"", pos);
-            if (found == std::string_view::npos) return out;
-            pos = found + 7;
-            skip_ws(pos);
-            if (pos < json_text.size() && json_text[pos] == ':')
-            {
-                ++pos;
-                break;
-            }
-        }
-
         skip_ws(pos);
-        if (pos >= json_text.size() || json_text[pos] != '[') return out;
+        if (pos >= json_text.size() || json_text[pos] != '{') return out;
         ++pos;
 
+        bool found_packs = false;
+        int brace_depth = 1;
+        int bracket_depth = 0;
+        while (pos < json_text.size() && brace_depth > 0)
+        {
+            skip_ws(pos);
+            if (pos >= json_text.size()) break;
+            const char c = json_text[pos];
+            if (c == '{') { ++brace_depth; ++pos; continue; }
+            if (c == '}') { --brace_depth; ++pos; continue; }
+            if (c == '[') { ++bracket_depth; ++pos; continue; }
+            if (c == ']') { --bracket_depth; ++pos; continue; }
+            if (c == '"')
+            {
+                std::string key;
+                if (!read_string(pos, key)) return {};
+                skip_ws(pos);
+                if (brace_depth == 1 && bracket_depth == 0 && pos < json_text.size() && json_text[pos] == ':')
+                {
+                    ++pos;
+                    if (key == "packs")
+                    {
+                        found_packs = true;
+                        break;
+                    }
+                    continue;
+                }
+                continue;
+            }
+            ++pos;
+        }
+        if (!found_packs) return out;
+
+        skip_ws(pos);
+        if (pos >= json_text.size() || json_text[pos] != '[') return {};
+        ++pos;
+
+        bool closed = false;
+        bool expect_entry = false;
         while (pos < json_text.size())
         {
             skip_ws(pos);
             if (pos >= json_text.size()) break;
-            if (json_text[pos] == ']') break;
+            if (json_text[pos] == ']')
+            {
+                if (expect_entry) return {};
+                closed = true;
+                ++pos;
+                break;
+            }
 
             std::string entry;
-            if (!read_string(pos, entry)) break;
+            if (!read_string(pos, entry)) return {};
 
             if (!valid_pack_name(entry))
             {
@@ -162,16 +188,45 @@ namespace modpack_policy
                 }
             }
 
+            expect_entry = false;
             skip_ws(pos);
             if (pos < json_text.size() && json_text[pos] == ',')
             {
                 ++pos;
+                expect_entry = true;
                 continue;
             }
-            if (pos < json_text.size() && json_text[pos] == ']') break;
-            break;
+            if (pos < json_text.size() && json_text[pos] == ']')
+            {
+                closed = true;
+                ++pos;
+                break;
+            }
+            return {};
         }
 
+        if (!closed) return {};
+
+        int post_brace = 1;
+        int post_bracket = 0;
+        while (pos < json_text.size() && post_brace > 0)
+        {
+            skip_ws(pos);
+            if (pos >= json_text.size()) break;
+            const char c = json_text[pos];
+            if (c == '"')
+            {
+                std::string dummy;
+                if (!read_string(pos, dummy)) return {};
+                continue;
+            }
+            if (c == '{') { ++post_brace; ++pos; continue; }
+            if (c == '}') { --post_brace; ++pos; continue; }
+            if (c == '[') { ++post_bracket; ++pos; continue; }
+            if (c == ']') { --post_bracket; ++pos; continue; }
+            ++pos;
+        }
+        if (post_brace != 0 || post_bracket != 0) return {};
         return out;
     }
 }

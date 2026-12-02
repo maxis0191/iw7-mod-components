@@ -46,7 +46,7 @@ static std::vector<std::uint16_t> brute_cone(const std::vector<test_ent>& ents, 
         const float dx = e.x - qx, dy = e.y - qy, dz = e.z - qz;
         const float d2 = dx * dx + dy * dy + dz * dz;
         if (d2 > r * r) continue;
-        if (d2 <= 1e-6f) { out.push_back(e.id); continue; }
+        if (d2 == 0.0f) { out.push_back(e.id); continue; }
         const float d = dx * nx + dy * ny + dz * nz;
         if (cos_half >= 0.0f && d < 0.0f) continue;
         const float lhs = d >= 0.0f ? (d * d) : -(d * d);
@@ -89,6 +89,31 @@ int main()
     std::uint16_t buf[2048]{};
     CHECK(g.query_sphere(0, 0, 0, 500.f, 0, buf, 2048) == 0);
     CHECK(g.query_nearest(0, 0, 0, 500.f, 0) == 0xFFFFu);
+
+    // IEEE-754 addition grouping regression: (4096, 1, 1) within r=4096 must match scalar vs SIMD & exclude NaN/Inf
+    spatial_grid::grid<32, 64> g_edge;
+    g_edge.insert(7, 1, 4096.0f, 1.0f, 1.0f);
+    CHECK(!g_edge.insert(8, 1, std::numeric_limits<float>::infinity(), 0.0f, 0.0f));
+    CHECK(!g_edge.insert(9, 1, 2.0e6f, 0.0f, 0.0f));
+    for (int k = 0; k < 8; ++k) g_edge.insert(static_cast<std::uint16_t>(20 + k), 1, 9000.0f, 0.0f, 0.0f);
+    std::uint16_t s1[32]{}, s2[32]{};
+    const auto n1 = g_edge.query_sphere(0.0f, 0.0f, 0.0f, 4096.0f, 1, s1, 32);
+    const auto n2 = g_edge.query_sphere_simd(0.0f, 0.0f, 0.0f, 4096.0f, 1, s2, 32);
+    CHECK(n1 == n2);
+    CHECK(g_edge.query_cone(0, 0, 0, 1, 0, 0, 0.5f, std::numeric_limits<float>::quiet_NaN(), 1, s1, 32) == 0);
+
+    // Cone behind-origin near-zero point (-5e-4, 0, 0) has d2=2.5e-7 <= 1e-6: must NOT match +X cone!
+    spatial_grid::grid<16, 64> g_cone_edge;
+    g_cone_edge.insert(1, 1, -5e-4f, 0.0f, 0.0f);
+    g_cone_edge.insert(2, 1, 0.0f, 0.0f, 0.0f);
+    std::uint16_t cone_hits[16]{};
+    CHECK(g_cone_edge.query_cone(0, 0, 0, 1e30f, 0, 0, 0.5f, 100.0f, 1, cone_hits, 16) == 1);
+    CHECK(cone_hits[0] == 2);
+
+    // Radius above max_coord gets clamped cleanly to max_coord so hash search and SIMD agree
+    spatial_grid::grid<16, 64> g_rad;
+    g_rad.insert(5, 1, 1.0e6f, 0.0f, 0.0f, 5.0e6f);
+    CHECK(g_rad.query_sphere(1000.0f, 0.0f, 0.0f, 100.0f, 1, cone_hits, 16, true) == 1);
 
     // Fuzz 200 frames x 5 queries = 1,000 exact equivalence checks on 320 clustered zombies
     for (int frame = 0; frame < 200; ++frame)

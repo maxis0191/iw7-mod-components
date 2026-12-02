@@ -26,7 +26,8 @@ namespace nav_accel
 
     inline std::uint64_t make_stamp(const std::int32_t game_time, const std::uint32_t obstacle_epoch) noexcept
     {
-        const std::uint32_t epoch = obstacle_epoch == 0 ? 1u : obstacle_epoch;
+        const std::uint32_t next_epoch = obstacle_epoch + 1u;
+        const std::uint32_t epoch = next_epoch != 0u ? next_epoch : 1u;
         return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(game_time)) << 32) | static_cast<std::uint64_t>(epoch);
     }
 
@@ -70,7 +71,12 @@ namespace nav_accel
         const bool r1_eq_r2 = row_equal(rows[1], rows[2]); // t1 == 0 makes t0 irrelevant
 
         const float* chosen = nullptr;
-        if (r0_eq_r2 && r1_eq_r3)
+        if (r0_eq_r2 && r1_eq_r3 && row_equal(rows[0], rows[1]))
+        {
+            // All four result rows are bit-identical: no trace can alter the output.
+            chosen = rows[0];
+        }
+        else if (r0_eq_r2 && r1_eq_r3)
         {
             // Output depends solely on t0.
             ++count;
@@ -167,7 +173,7 @@ namespace nav_accel
         return static_cast<std::size_t>(x);
     }
 
-    template <std::size_t Slots = 4096>
+    template <std::size_t Slots = 64>
     class proj_cache
     {
         static_assert((Slots & (Slots - 1)) == 0, "Slots must be power of two");
@@ -177,7 +183,7 @@ namespace nav_accel
             std::uint64_t stamp = 0;
             std::uintptr_t nav = 0;
             std::uintptr_t extra = 0;
-            std::uint32_t flags = 0;
+            std::uint64_t flags = 0;
             std::uint32_t x_bits = 0;
             std::uint32_t y_bits = 0;
             std::uint32_t z_bits = 0;
@@ -187,13 +193,14 @@ namespace nav_accel
 
         entry entries_[Slots]{};
 
-        static std::size_t index_for(const std::uintptr_t nav, const std::uint32_t flags, const std::uintptr_t extra,
+        static std::size_t index_for(const std::uintptr_t nav, const std::uint64_t flags, const std::uintptr_t extra,
             const std::uint32_t xb, const std::uint32_t yb, const std::uint32_t zb) noexcept
         {
             std::uint64_t h = static_cast<std::uint64_t>(nav);
             h ^= static_cast<std::uint64_t>(extra) * 0x9e3779b97f4a7c15uLL;
-            h ^= (static_cast<std::uint64_t>(flags) << 32) | xb;
-            h = mix64(h ^ ((static_cast<std::uint64_t>(yb) << 32) | zb));
+            h = mix64(h ^ flags);
+            h ^= (static_cast<std::uint64_t>(xb) << 32) | yb;
+            h = mix64(h ^ static_cast<std::uint64_t>(zb));
             return h & (Slots - 1);
         }
 
@@ -203,7 +210,7 @@ namespace nav_accel
             for (auto& e : entries_) e.stamp = 0;
         }
 
-        bool lookup(const std::uint64_t stamp, const void* nav, const std::uint32_t flags, const void* extra,
+        bool lookup(const std::uint64_t stamp, const void* nav, const std::uint64_t flags, const void* extra,
             const float* pt, bool& out_pass, unsigned char* out_point) const noexcept
         {
             if (stamp == 0 || !finite3(pt)) return false;
@@ -223,7 +230,7 @@ namespace nav_accel
             return true;
         }
 
-        void store(const std::uint64_t stamp, const void* nav, const std::uint32_t flags, const void* extra,
+        void store(const std::uint64_t stamp, const void* nav, const std::uint64_t flags, const void* extra,
             const float* pt, const bool pass, const unsigned char* out_point) noexcept
         {
             if (stamp == 0 || !finite3(pt)) return;

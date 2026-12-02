@@ -46,9 +46,15 @@ int main()
     CHECK(rejected[0] == "../evil");
     CHECK(rejected[1] == "cp_zmb");
 
-    // Empty / missing packs array
+    // Empty / missing / nested / malformed / escaped / unclosed / trailing-comma packs array
     CHECK(modpack_policy::parse_manifest("{}").empty());
     CHECK(modpack_policy::parse_manifest("{\"packs\": []}").empty());
+    CHECK(modpack_policy::parse_manifest("{\"nested\": {\"packs\": [\"bo3_weapons\"]}}").empty());
+    CHECK(modpack_policy::parse_manifest("{\"packs\": [\"bo3_weapons\", ").empty());
+    CHECK(modpack_policy::parse_manifest("{\"packs\": [\"bo3_weapons\",]}").empty());
+    CHECK(modpack_policy::parse_manifest("{\"packs\": [\"bo3_weapons\"]").empty());
+    CHECK(modpack_policy::parse_manifest("{\"packs\": [\"\\u0061\"]}").empty());
+    CHECK(modpack_policy::parse_manifest("{\"packs\": [\"bo3_weapons\"], \"schema\": 2}").size() == 1);
 
     if (failures)
     {

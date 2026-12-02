@@ -1454,22 +1454,23 @@ void nav_obs_destroy_stub(int a1) {
     nav_obs_destroy_hook.invoke<void>(a1);
     bump_obstacle_epoch();
 }
-thread_local nav_accel::proj_cache<4096> tl_proj_cache;
-thread_local nav_accel::ray_cache<8192> tl_ray_cache;
+thread_local nav_accel::proj_cache<64> tl_proj_cache;
 struct alignas(16) nav_buffers { unsigned char query[32]; unsigned char start[32]; unsigned char end[32]; };
-bool nav_project_point(void* nav, const void* point, std::uint32_t flags, void* extra, nav_buffers& b, unsigned char* out) {
+bool nav_project_point(void* nav, const void* point, std::uint64_t flags, void* extra, nav_buffers& b, unsigned char* out) {
     reinterpret_cast<nav_query_fn>(nav_query_build)(nav, b.query);
-    if (!reinterpret_cast<nav_project_fn>(nav_project)(point, b.query, flags, nav, extra, out, 0)) return false;
-    return !(reinterpret_cast<nav_distance_fn>(nav_project_distance)(point, out, b.query) >= *reinterpret_cast<const float*>(nav_project_threshold));
+    if (!reinterpret_cast<nav_project_fn>(nav_project)(point, b.query, static_cast<std::uint32_t>(flags), nav, extra, out, 0)) return false;
+    const float dist = reinterpret_cast<nav_distance_fn>(nav_project_distance)(point, out, b.query);
+    return std::isfinite(dist) && dist < *reinterpret_cast<const float*>(nav_project_threshold);
 }
-bool nav_project_cached(std::uint64_t stamp, void* nav, const float* pt, std::uint32_t flags, void* extra, nav_buffers& b, unsigned char* out) {
+bool nav_project_cached(std::uint64_t stamp, void* nav, const float* pt, std::uint64_t flags, void* extra, nav_buffers& b, unsigned char* out) {
+    if (!stamp) return nav_project_point(nav, pt, flags, extra, b, out);
     bool pass = false;
     if (tl_proj_cache.lookup(stamp, nav, flags, extra, pt, pass, out)) {
         avoidance_trace_stats.proj_cache_hits.fetch_add(1, std::memory_order_relaxed);
         avoidance_trace_stats.start_reused.fetch_add(1, std::memory_order_relaxed);
         if (avoidance_trace_mode == trace_mode::verify) {
             nav_buffers v{};
-            unsigned char v_out[16]{};
+            alignas(16) unsigned char v_out[32]{};
             const bool again = nav_project_point(nav, pt, flags, extra, v, v_out);
             if (again != pass || (pass && std::memcmp(v_out, out, 12) != 0)) {
                 avoidance_trace_stats.start_verify_bad.fetch_add(1, std::memory_order_relaxed);
@@ -1483,27 +1484,14 @@ bool nav_project_cached(std::uint64_t stamp, void* nav, const float* pt, std::ui
     tl_proj_cache.store(stamp, nav, flags, extra, pt, pass, out);
     return pass;
 }
-std::uint64_t navtrace_written(void* nav, const float* from, const float* to, std::uint32_t flags, void* extra) {
+std::uint64_t navtrace_written(void* nav, const float* from, const float* to, std::uint64_t flags, void* extra) {
     nav_buffers b{};
-    const auto now = game::gameTime ? *game::gameTime : 0;
-    const auto stamp = nav_accel::make_stamp(now, g_nav_obstacle_epoch.load(std::memory_order_acquire));
+    const auto stamp = game::gameTime
+        ? nav_accel::make_stamp(*game::gameTime, g_nav_obstacle_epoch.load(std::memory_order_acquire))
+        : 0ull;
     if (!nav_project_cached(stamp, nav, from, flags, extra, b, b.start)) return 0;
     if (!nav_project_cached(stamp, nav, to, flags, extra, b, b.end)) return 0;
-    float a[3], e[3];
-    std::memcpy(a, b.start, 12); std::memcpy(e, b.end, 12);
-    std::uint8_t ray_res = 0;
-    if (tl_ray_cache.lookup(stamp, nav, flags, extra, a, e, ray_res)) {
-        avoidance_trace_stats.ray_cache_hits.fetch_add(1, std::memory_order_relaxed);
-        if (avoidance_trace_mode == trace_mode::verify) {
-            const auto real_res = reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, a, e, flags, extra);
-            if (real_res != ray_res) avoidance_trace_stats.nav_cache_verify_bad.fetch_add(1, std::memory_order_relaxed);
-        }
-        return ray_res;
-    }
-    avoidance_trace_stats.ray_cache_misses.fetch_add(1, std::memory_order_relaxed);
-    const auto res = reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, a, e, flags, extra);
-    tl_ray_cache.store(stamp, nav, flags, extra, a, e, res);
-    return res;
+    return reinterpret_cast<nav_raycast_fn>(nav_raycast)(nav, b.start, b.end, static_cast<std::uint32_t>(flags), extra);
 }
 std::uint64_t navtrace_stub(void* nav, void* from, void* to, std::uint64_t flags, void* extra) {
     auto& f = tl_trace;
@@ -1577,6 +1565,11 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
 
     if (avoidance_trace_mode == trace_mode::count) { original(self, config, entry, out); return; }
 
+    if (traces > 2) {
+        original(self, config, entry, out);
+        return;
+    }
+
     if (skip) {
         if (avoidance_trace_mode == trace_mode::verify) {
             f.bypass_cache = true;
@@ -1588,11 +1581,6 @@ void avoidance_plane_stub(void* self, void* config, const float* entry, float* o
             return;
         }
         std::memcpy(out, rows[0], 16);
-        return;
-    }
-
-    if (traces > 2) {
-        original(self, config, entry, out);
         return;
     }
 
@@ -1650,7 +1638,8 @@ bool plan_avoidance_traces() {
             nav_obs_ent_hook.create(0x1404416C0ull, nav_obs_ent_stub);
             nav_obs_destroy_hook.create(0x14043C6E0ull, nav_obs_destroy_stub);
         } else {
-            console::warn("[agent capacity] nav obstacle prologues unexpected; per-tick cache stays tick-epoch only\n");
+            console::warn("[agent capacity] nav obstacle prologues unexpected; disabling per-tick projection cache\n");
+            start_reuse = false;
         }
     }
     utils::hook::call(navtrace_call_site, navtrace_stub);
@@ -2104,7 +2093,11 @@ public:
             // On by default (FE21, 26 Nov 2026): a usermap that fills a client snapshot past 768 records (Station Zero + Arcade, 132 power lights, then one more
             // entity of a perk) ends the level with "Lost connection to host" (sv_errorOnMaxSnapshotEntities). Off only by -no-snapshot-entities or IW7_SNAPSHOT_ENTITIES=0.
             if (!utils::flags::has_flag("no-snapshot-entities") && !env_off(L"IW7_SNAPSHOT_ENTITIES")) snapshot_only();
-            if (!game::environment::is_dedi()) plan_skin_cache();
+            if (!game::environment::is_dedi())
+            {
+                plan_drawsurf_lists();
+                plan_skin_cache();
+            }
             return;
         }
         const auto parts = std::max<std::uint32_t>(parse_count(L"-scriptable-parts", 0), scriptable_parts(agents));
