@@ -275,6 +275,10 @@ cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\flow_field_tes
 if errorlevel 1 exit /b 1
 "$runtime\flow-field-test.exe"
 if errorlevel 1 exit /b 1
+cl /nologo /std:c++17 /EHsc /W4 /WX /Od /RTC1 "$repo\tests\native\vm_prop_ic_test.cpp" /Fe:"$runtime\vm-prop-ic-test.exe" /Fo:"$runtime\vm-prop-ic-test.obj"
+if errorlevel 1 exit /b 1
+"$runtime\vm-prop-ic-test.exe"
+if errorlevel 1 exit /b 1
 cl /nologo /std:c++17 /EHsc /W4 /WX /Od "$repo\tests\native\audio_output_probe.cpp" /Fe:"$runtime\audio-output-probe.exe" /Fo:"$runtime\audio-output-probe.obj" ole32.lib uuid.lib ksuser.lib mmdevapi.lib
 if errorlevel 1 exit /b 1
 "$runtime\audio-output-probe.exe" --self-test
@@ -340,7 +344,7 @@ if (Test-Path -LiteralPath $labComponent) {
 }
 $nativeSources = @('paris_country.cpp','paris_identity.cpp','paris_chat.hpp','paris_test_fixture.cpp','paris_test_safety.hpp','dvar_metadata.hpp','agent_scenario.hpp',
     'paris_model_diagnostics.cpp','paris_model_diagnostics.hpp','paris_incident.cpp','paris_incident.hpp','paris_afk.cpp','paris_afk.hpp','afk_inactivity.hpp','paris_zlimit.cpp','paris_zlimit.hpp',
-    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_zone_reload.cpp','zone_reload_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp','spatial_grid.hpp','flow_field.hpp','paris_spatial.cpp','gsc_sort_accel.hpp','paris_gsc_accel.cpp','modpack_policy.hpp','paris_modpacks.hpp','paris_modpacks.cpp')
+    'paris_watch.cpp','paris_watch.hpp','paris_hang.cpp','paris_stack.hpp','paris_world.cpp','paris_ui.cpp','script_var_layout.hpp','paris_vm_filter.hpp','paris_log_stream.hpp','paris_log_stream.cpp','paris_console_writer.hpp','paris_script_chain.hpp','paris_usermap_base.hpp','paris_usermap_ncs.cpp','usermap_base_policy.hpp','paris_zone_reload.cpp','zone_reload_policy.hpp','paris_weapon_log.cpp','script_canonical.cpp','script_canonical.hpp','lazy_commit.cpp','lazy_commit_policy.hpp','alloc_census.cpp','spatial_grid.hpp','flow_field.hpp','paris_spatial.cpp','gsc_sort_accel.hpp','paris_gsc_accel.cpp','vm_prop_ic.hpp','modpack_policy.hpp','paris_modpacks.hpp','paris_modpacks.cpp')
 # The console writer (docs/CONSOLE-WRITER.md) calls console.cpp edits that exist only at the ServerModules pin (ops/frame-cuts).
 if ($ServerModules) { $nativeSources += @('paris_doom.cpp','paris_doom.hpp','paris_console_writer.cpp') }
 else {

@@ -10,6 +10,8 @@
 #include "gsc_sort_accel.hpp"
 #include "script_var_layout.hpp"
 #include "scheduler.hpp"
+#include "scripting.hpp"
+#include "vm_prop_ic.hpp"
 #include <utils/hook.hpp>
 
 #include <array>
@@ -25,16 +27,133 @@ namespace paris_gsc_accel
     namespace
     {
         constexpr std::uintptr_t stock_sortbydistance_addr = 0x140B4C1C0ull;
+        constexpr std::uintptr_t stock_prop_get_addr = 0x140C087C0ull;
+        constexpr std::uintptr_t find_variable_addr = 0x140C05100ull;
+        constexpr std::uintptr_t get_entity_field_value_addr = 0x140C09CC0ull;
+        constexpr std::uintptr_t remove_ref_to_obj_addr = 0x140C05CA0ull;
+        constexpr std::uintptr_t alloc_variable_addr = 0x140C04650ull;
+        constexpr std::uintptr_t copy_array_addr = 0x140C04D80ull;
         constexpr std::uintptr_t in_use_address = 0x143CA1600ull;
         constexpr std::size_t origin_offset = 0x14Cu;
         constexpr std::size_t max_entities = 2048u;
 
         utils::hook::detour sortbydistance_hook;
+        utils::hook::detour prop_get_hook;
 
         const game::dvar_t* fast_sort_dvar = nullptr;
+        const game::dvar_t* prop_ic_dvar = nullptr;
         std::atomic<bool> hooked_sort{false};
+        std::atomic<bool> hooked_prop_ic{false};
         std::atomic<std::uint64_t> fast_calls{0};
         std::atomic<std::uint64_t> fallback_calls{0};
+        std::atomic<std::uint64_t> g_ic_gen{1};
+        std::atomic<std::uint64_t> ic_hits{0};
+        std::atomic<std::uint64_t> ic_misses{0};
+        std::atomic<std::uint64_t> ic_missing_hits{0};
+        std::atomic<std::uint64_t> ic_fallbacks{0};
+
+        inline void relaxed_inc(std::atomic<std::uint64_t>& counter) noexcept
+        {
+            counter.store(counter.load(std::memory_order_relaxed) + 1u, std::memory_order_relaxed);
+        }
+
+        void* fast_prop_get_stub(void* out_val, const std::uint32_t obj_id, const std::uint32_t raw_key)
+        {
+            if (!out_val || !prop_ic_dvar || prop_ic_dvar->type != game::DVAR_TYPE_INT || prop_ic_dvar->current.integer == 0)
+            {
+                return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
+            }
+
+            const std::uint32_t type_and_class = *reinterpret_cast<const std::uint32_t*>(
+                0x146691184ull + static_cast<std::uint64_t>(obj_id) * 8ull);
+            const std::uint32_t classnum = type_and_class >> 8;
+            if (classnum >= 64u)
+            {
+                relaxed_inc(ic_fallbacks);
+                return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
+            }
+
+            const std::uint16_t class_map_obj_id = *reinterpret_cast<const std::uint16_t*>(
+                0x141BBA600ull + static_cast<std::uint64_t>(classnum) * 16ull);
+            if (class_map_obj_id == 0u)
+            {
+                relaxed_inc(ic_fallbacks);
+                return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
+            }
+
+            thread_local vm_prop_ic::cache<1024> tl_prop_ic;
+            thread_local std::uint64_t tl_gen = 0;
+            const std::uint64_t cur_gen = g_ic_gen.load(std::memory_order_acquire);
+            if (tl_gen != cur_gen)
+            {
+                tl_prop_ic.clear();
+                tl_gen = cur_gen;
+            }
+
+            const std::uint32_t field_key = (raw_key - 0x800000u) & 0xFFFFFFu;
+            const std::uint64_t tag = vm_prop_ic::cache<1024>::make_tag(
+                class_map_obj_id, static_cast<std::uint16_t>(classnum), field_key);
+
+            std::uint8_t state = 0;
+            std::uint32_t desc = 0;
+            if (tl_prop_ic.lookup(tag, state, desc))
+            {
+                relaxed_inc(ic_hits);
+            }
+            else
+            {
+                relaxed_inc(ic_misses);
+                using find_var_fn = std::uint16_t (*)(std::uint32_t, std::uint32_t);
+                const std::uint16_t var_idx = reinterpret_cast<find_var_fn>(find_variable_addr)(class_map_obj_id, field_key);
+                if (var_idx == 0u)
+                {
+                    state = static_cast<std::uint8_t>(vm_prop_ic::entry_state::missing);
+                    desc = 0u;
+                }
+                else
+                {
+                    state = static_cast<std::uint8_t>(vm_prop_ic::entry_state::found);
+                    const std::uint64_t slot_idx =
+                        static_cast<std::uint64_t>(class_map_obj_id & 3u) * 0xA000ull + static_cast<std::uint64_t>(var_idx);
+                    desc = *reinterpret_cast<const std::uint32_t*>(0x146756180ull + slot_idx * 24ull);
+                }
+                tl_prop_ic.store(tag, state, desc);
+            }
+
+            auto* out_u32 = reinterpret_cast<std::uint32_t*>(out_val);
+            if (state == static_cast<std::uint8_t>(vm_prop_ic::entry_state::missing))
+            {
+                relaxed_inc(ic_missing_hits);
+                out_u32[2] = 0u;
+                return out_val;
+            }
+
+            const std::uint16_t entnum = *reinterpret_cast<const std::uint16_t*>(
+                0x146691182ull + static_cast<std::uint64_t>(obj_id) * 8ull);
+            alignas(16) unsigned char tmp[16]{};
+            using get_field_fn = const void* (*)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
+            const void* src = reinterpret_cast<get_field_fn>(get_entity_field_value_addr)(tmp, classnum, entnum, desc);
+            std::memcpy(out_val, src, 16);
+
+            // Preserve stock VAR_POINTER -> copy-on-write VAR_ARRAY (0x16) promotion at 0x140C08843..0x140C0888B
+            if (out_u32[2] == 1u)
+            {
+                const std::uint32_t child_id = out_u32[0];
+                const std::uint64_t off = static_cast<std::uint64_t>(child_id) * 8ull;
+                if (*reinterpret_cast<const std::uint8_t*>(0x146691184ull + off) == 0x16u &&
+                    *reinterpret_cast<const std::uint16_t*>(0x146691180ull + off) != 0u)
+                {
+                    reinterpret_cast<void (*)(std::uint32_t)>(remove_ref_to_obj_addr)(child_id);
+                    std::uint32_t new_id = 0u;
+                    auto* new_obj = reinterpret_cast<std::uint32_t* (*)(std::uint32_t*)>(alloc_variable_addr)(&new_id);
+                    new_obj[0] = 0u;
+                    new_obj[1] = 0x16u;
+                    out_u32[0] = new_id;
+                    reinterpret_cast<void (*)(std::uint32_t, std::uint32_t)>(copy_array_addr)(child_id, new_id);
+                }
+            }
+            return out_val;
+        }
 
         bool in_use(const std::size_t slot) noexcept
         {
@@ -230,10 +349,40 @@ namespace paris_gsc_accel
             console::info("[paris_gsc_accel] detoured GScr_sortbydistance at 0x%llX (AVX2 + O(N) radix)\n",
                 static_cast<unsigned long long>(stock_sortbydistance_addr));
 
+            prop_get_hook.create(stock_prop_get_addr, &fast_prop_get_stub);
+            hooked_prop_ic.store(true, std::memory_order_release);
+            console::info("[paris_gsc_accel] detoured VM class-property getter at 0x%llX (1024-slot L1 inline cache)\n",
+                static_cast<unsigned long long>(stock_prop_get_addr));
+
+            scripting::on_shutdown([](const bool free_scripts, const bool)
+            {
+                if (free_scripts)
+                {
+                    g_ic_gen.fetch_add(1u, std::memory_order_release);
+                }
+            });
+
             scheduler::once([]
             {
                 fast_sort_dvar = game::Dvar_RegisterInt("paris_fast_sortbydistance", 1, 0, 1, game::DVAR_FLAG_NONE,
                     "Accelerate sortbydistance() on entity arrays via direct RAM origin reads, AVX2, and O(N) radix sort");
+                prop_ic_dvar = game::Dvar_RegisterInt("paris_vm_prop_ic", 1, 0, 1, game::DVAR_FLAG_NONE,
+                    "Enable 1024-slot L1 inline cache for GSC class property lookups (0x140C087C0)");
+
+                command::add("paris_ic_stats", [](const command::params&)
+                {
+                    const auto hits = ic_hits.load(std::memory_order_relaxed);
+                    const auto misses = ic_misses.load(std::memory_order_relaxed);
+                    const auto total = hits + misses;
+                    const double hit_pct = total > 0 ? (100.0 * static_cast<double>(hits) / static_cast<double>(total)) : 0.0;
+                    console::info("[paris_ic_stats] hooked=%d hits=%llu misses=%llu hit_rate=%.2f%% missing_hits=%llu fallbacks=%llu\n",
+                        hooked_prop_ic.load(std::memory_order_relaxed) ? 1 : 0,
+                        static_cast<unsigned long long>(hits),
+                        static_cast<unsigned long long>(misses),
+                        hit_pct,
+                        static_cast<unsigned long long>(ic_missing_hits.load(std::memory_order_relaxed)),
+                        static_cast<unsigned long long>(ic_fallbacks.load(std::memory_order_relaxed)));
+                });
 
                 command::add("paris_sort_bench", [](const command::params&)
                 {
