@@ -64,9 +64,13 @@ namespace paris_gsc_accel
                 return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
             }
 
-            const std::uint32_t type_and_class = *reinterpret_cast<const std::uint32_t*>(
-                0x146691184ull + static_cast<std::uint64_t>(obj_id) * 8ull);
-            const std::uint32_t classnum = type_and_class >> 8;
+            const auto* ent_obj = script_var_layout::object<game::ObjectVariableValue>(obj_id);
+            if (!ent_obj)
+            {
+                relaxed_inc(ic_fallbacks);
+                return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
+            }
+            const std::uint32_t classnum = ent_obj->w.type >> 8;
             if (classnum >= 64u)
             {
                 relaxed_inc(ic_fallbacks);
@@ -112,10 +116,14 @@ namespace paris_gsc_accel
                 }
                 else
                 {
+                    const auto* slot = script_var_layout::child<game::ChildVariableValue>(class_map_obj_id, var_idx);
+                    if (!slot)
+                    {
+                        relaxed_inc(ic_fallbacks);
+                        return prop_get_hook.invoke<void*>(out_val, obj_id, raw_key);
+                    }
                     state = static_cast<std::uint8_t>(vm_prop_ic::entry_state::found);
-                    const std::uint64_t slot_idx =
-                        static_cast<std::uint64_t>(class_map_obj_id & 3u) * 0xA000ull + static_cast<std::uint64_t>(var_idx);
-                    desc = *reinterpret_cast<const std::uint32_t*>(0x146756180ull + slot_idx * 24ull);
+                    desc = slot->u.u.uintValue;
                 }
                 tl_prop_ic.store(tag, state, desc);
             }
@@ -128,8 +136,7 @@ namespace paris_gsc_accel
                 return out_val;
             }
 
-            const std::uint16_t entnum = *reinterpret_cast<const std::uint16_t*>(
-                0x146691182ull + static_cast<std::uint64_t>(obj_id) * 8ull);
+            const std::uint16_t entnum = ent_obj->u.o.u.entnum;
             alignas(16) unsigned char tmp[16]{};
             using get_field_fn = const void* (*)(void*, std::uint32_t, std::uint32_t, std::uint32_t);
             const void* src = reinterpret_cast<get_field_fn>(get_entity_field_value_addr)(tmp, classnum, entnum, desc);
@@ -139,9 +146,9 @@ namespace paris_gsc_accel
             if (out_u32[2] == 1u)
             {
                 const std::uint32_t child_id = out_u32[0];
-                const std::uint64_t off = static_cast<std::uint64_t>(child_id) * 8ull;
-                if (*reinterpret_cast<const std::uint8_t*>(0x146691184ull + off) == 0x16u &&
-                    *reinterpret_cast<const std::uint16_t*>(0x146691180ull + off) != 0u)
+                const auto* child_bytes = script_var_layout::object<const unsigned char>(child_id);
+                if (child_bytes && child_bytes[4] == 0x16u &&
+                    *reinterpret_cast<const std::uint16_t*>(child_bytes) != 0u)
                 {
                     reinterpret_cast<void (*)(std::uint32_t)>(remove_ref_to_obj_addr)(child_id);
                     std::uint32_t new_id = 0u;
@@ -349,11 +356,6 @@ namespace paris_gsc_accel
             console::info("[paris_gsc_accel] detoured GScr_sortbydistance at 0x%llX (AVX2 + O(N) radix)\n",
                 static_cast<unsigned long long>(stock_sortbydistance_addr));
 
-            prop_get_hook.create(stock_prop_get_addr, &fast_prop_get_stub);
-            hooked_prop_ic.store(true, std::memory_order_release);
-            console::info("[paris_gsc_accel] detoured VM class-property getter at 0x%llX (1024-slot L1 inline cache)\n",
-                static_cast<unsigned long long>(stock_prop_get_addr));
-
             scripting::on_shutdown([](const bool free_scripts, const bool)
             {
                 if (free_scripts)
@@ -364,6 +366,11 @@ namespace paris_gsc_accel
 
             scheduler::once([]
             {
+                prop_get_hook.create(stock_prop_get_addr, &fast_prop_get_stub);
+                hooked_prop_ic.store(true, std::memory_order_release);
+                console::info("[paris_gsc_accel] detoured VM class-property getter at 0x%llX (1024-slot L1 inline cache, script_var_layout)\n",
+                    static_cast<unsigned long long>(stock_prop_get_addr));
+
                 fast_sort_dvar = game::Dvar_RegisterInt("paris_fast_sortbydistance", 1, 0, 1, game::DVAR_FLAG_NONE,
                     "Accelerate sortbydistance() on entity arrays via direct RAM origin reads, AVX2, and O(N) radix sort");
                 prop_ic_dvar = game::Dvar_RegisterInt("paris_vm_prop_ic", 1, 0, 1, game::DVAR_FLAG_NONE,
