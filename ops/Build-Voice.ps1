@@ -364,6 +364,10 @@ $testPrivacyOverlay = & "$PSScriptRoot/Apply-TestPrivacyOverlay.ps1" -NativeRoot
 $clientDvarOverlay = & "$PSScriptRoot/Apply-ClientDvarOverlay.ps1" -NativeRoot $root -Commit $commit
 # The script variable accessors read the tables through script_var_layout.hpp (stock or relocated), never a fixed address.
 $scriptVarAccessorOverlay = & "$PSScriptRoot/Apply-ScriptVarAccessorOverlay.ps1" -NativeRoot $root -Commit $commit
+if ($ServerModules) {
+    & git -C $root apply -- "$PSScriptRoot/build/smodel-warning.patch"
+    if ($LASTEXITCODE) { throw 'Could not apply the pinned static model warning fix.' }
+}
 $downloadCacheOverlay = $null
 if ($ServerModules -or $commit -eq '77e6d4d24e918ee363b3feee3735c3b889dff7d7') {
     $downloadCacheOverlay = & "$PSScriptRoot/Apply-DownloadCacheOverlay.ps1" -NativeRoot $root -Commit $commit

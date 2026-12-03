@@ -16,6 +16,8 @@ Which props: the highest model indexes of the world's static model array (a bloc
 
 ## The three sites of warning id 0x17
 
+Fixed for the ServerModules pin by `ops/build/smodel-warning.patch` (applied by `Build-Voice.ps1` after the tree reset; part of the native build cache key through `ops/build/`): the stub names the caller from its return address and prints `[renderer] 0x17 <site> (call site 0x..., <quantity> a, limit b)`, one one-second throttle slot per site plus one for an unknown caller. Verified against the disassembly of the three calls: `b` is `r8d` in every site, the constant 0x1000 at 0x140DD0938 and the record capacity `[lists+0x14]` at 0x140DCE22A and 0x140DCE614, so "limit" is the real second argument. Source and patch check only (`git apply --check` on the pinned tree); not compiled, not run.
+
 `FUN_140E4B0B0(0x17, a, b)` is the renderer's report of "static model not drawn". Three callers, one message in iw7-mod:
 
 | Site | Condition | `a` printed as "record bytes" | What it is |
@@ -30,7 +32,7 @@ Why the first site is the one seen: with the iw7-mod stub the record capacity is
 
 Arguments: cascade slot `param_2` (0 or 1), sun shadow tile `param_3`. It reads the visible static model **bitset** of that view (`[DAT_148B9D798 + 0x40 + (param_2*9 + 0xc + param_3)*8]`, `[+0x28]` words), takes the set bits by word ascending and bit from the top (`clz`), tests each model (flags `0xA2 & 0x810`, lod mask `0xB4`, material set `0xB5`, `smodel+0x10 & 2`, and a call `FUN_140E26870`), and for each accepted one writes a **10-byte record** at `view + 0x1d4 + n*10` (model index u16, three u16 screen-space bounds with a lod nibble) and increments `n`. At `n = 0x1000` and one more candidate: warning, `view+0x1d2 = n` (u16 count) and **return**. The rest of the bitset is never read: the models dropped are the **highest model indexes of the world's static model array** (not the farthest or the smallest), as a block. The next steps (`FUN_140DD0040`, `FUN_140DCD6E0`: lod choice, grouping into draw lists) only see the 4,096 kept. There is no fallback and no retry.
 
-Per view: the cap is applied to each sun shadow tile separately. The warning carries neither the cascade nor the tile; the stub prints at most once a second per id and **one throttle slot covers the three 0x17 sites**, so a record-area 0x17 in the same second would be hidden behind it (0x18 and 0x19 have their own slots and did not print).
+Per view: the cap is applied to each sun shadow tile separately. The warning carries neither the cascade nor the tile; the pinned iw7-mod stub prints at most once a second per id and **one throttle slot covers the three 0x17 sites**, so a record-area 0x17 in the same second is hidden behind it (0x18 and 0x19 have their own slots and did not print). `ops/build/smodel-warning.patch` gives each site its own slot (above).
 
 ## Where the limit is set and what a patch changes
 

@@ -1,0 +1,79 @@
+--- a/src/client/component/renderer.cpp
++++ b/src/client/component/renderer.cpp
+@@ -11,6 +11,8 @@
+ #include <utils/hook.hpp>
+ #include <utils/string.hpp>
+
++#include <atomic>
++#include <intrin.h>
+ #include <wrl/client.h>
+
+ namespace renderer
+@@ -143,16 +145,58 @@
+ 				}
+ 			}
+
+-			if (id >= 23 && id <= 25)
+-			{
+-				static std::uint32_t last[3]{};
++			if (id == 0x17)
++			{
++				struct warning_site
++				{
++					std::uintptr_t return_address;
++					const char* name;
++					const char* quantity;
++				};
++				// Return addresses point just past the five-byte engine CALL.
++				static constexpr warning_site sites[] =
++				{
++					{ 0x140DD093D, "sun shadow tile caster list", "model count" },
++					{ 0x140DCE22F, "static model surface record overflow", "required record bytes" },
++					{ 0x140DCE619, "static model LOD record overflow", "required record bytes" },
++					{ 0, "unknown static model warning", "arg a" },
++				};
++				static std::atomic<std::uint64_t> next_log[std::size(sites)]{};
++				const auto caller = reinterpret_cast<std::uintptr_t>(_ReturnAddress());
++				std::size_t slot = 0;
++				while (sites[slot].return_address && sites[slot].return_address != caller)
++				{
++					++slot;
++				}
++
++				const auto now = GetTickCount64();
++				auto next = next_log[slot].load(std::memory_order_relaxed);
++				if (now >= next && next_log[slot].compare_exchange_strong(next, now + 1000, std::memory_order_relaxed))
++				{
++					const auto& site = sites[slot];
++					if (site.return_address)
++					{
++						console::warn("[renderer] 0x17 %s (call site 0x%llX, %s %u, limit %u)\n",
++							site.name, static_cast<unsigned long long>(caller - 5), site.quantity,
++							static_cast<unsigned int>(a), static_cast<unsigned int>(b));
++					}
++					else
++					{
++						console::warn("[renderer] 0x17 %s (return address 0x%llX, arg a %llu, arg b %llu)\n",
++							site.name, static_cast<unsigned long long>(caller),
++							static_cast<unsigned long long>(a), static_cast<unsigned long long>(b));
++					}
++				}
++			}
++			else if (id == 0x18 || id == 0x19)
++			{
++				static std::uint32_t last[2]{};
+ 				const auto now = GetTickCount();
+-				if (now - last[id - 23] > 1000)
+-				{
+-					last[id - 23] = now;
+-					const char* what[] = { "too many visible static models (record bytes %llu, limit 16384)",
+-						"static model surface list full", "static model delayed list full" };
+-					console::warn("[renderer] %s\n", utils::string::va(what[id - 23], a));
++				if (now - last[id - 0x18] > 1000)
++				{
++					last[id - 0x18] = now;
++					const char* what[] = { "static model surface list full", "static model delayed list full" };
++					console::warn("[renderer] %s\n", what[id - 0x18]);
+ 				}
+ 			}
+
