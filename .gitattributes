@@ -7,3 +7,5 @@
 originals/*.gsc -text
 # Exact upstream patch bytes (hash-pinned); its context lines keep upstream whitespace.
 ops/voice-relay/*.patch -text -whitespace
+# Unified diff context includes a leading space before C++ indentation.
+ops/build/smodel-warning.patch -whitespace

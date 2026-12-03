@@ -1,15 +1,16 @@
 --- a/src/client/component/renderer.cpp
 +++ b/src/client/component/renderer.cpp
-@@ -11,6 +11,8 @@
+@@ -11,6 +11,9 @@
  #include <utils/hook.hpp>
  #include <utils/string.hpp>
 
 +#include <atomic>
 +#include <intrin.h>
++#include <iterator>
  #include <wrl/client.h>
 
  namespace renderer
-@@ -143,16 +145,58 @@
+@@ -143,16 +146,58 @@
  				}
  			}
 
