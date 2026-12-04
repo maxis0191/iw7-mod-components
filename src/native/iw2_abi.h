@@ -105,6 +105,11 @@ typedef struct iw2_scene_frame_s {
     uint32_t color_format;        // DXGI_FORMAT of color_tex
     uint32_t trigger_pool_index;  // pool index of the target whose bind triggered the injection
     iw2_render_frame_t frame;     // camera, timing and sizes; backbuffer_* and depth_* are null here
+    // Optional ABI v2 tail. Check struct_size before accessing these views. Pool names describe
+    // the resources, not their channel semantics or whether they were written this frame.
+    void*    prepass_color_srv;   // ID3D11ShaderResourceView* "Frontend Prepass Color"
+    void*    albedo_srv;          // ID3D11ShaderResourceView* "Frontend Albedo"
+    void*    specular_srv;        // ID3D11ShaderResourceView* "Frontend Specular"
 } iw2_scene_frame_t;
 
 typedef void (*iw2_cmd_fn)(int argc, const char** argv, void* user_data);

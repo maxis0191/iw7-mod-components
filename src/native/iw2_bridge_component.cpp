@@ -13,6 +13,7 @@
 #include <wrl/client.h>
 #include "iw2_kernel_host.h"
 #include "iw2_dx11_state.h"
+#include <array>
 #include <atomic>
 #include <fstream>
 #include <unordered_map>
@@ -227,6 +228,18 @@ namespace iw2_bridge
         constexpr char default_triggers[] = "Resolved Scene;MBlur Scene Color;Tonemap Scene Mip 0;Postfx color";
         constexpr char color_target_name[] = "Frontend Color";
         constexpr char floatz_target_name[] = "Frontend FloatZ Full";
+        enum SceneInput { PrepassColor, Albedo, Specular };
+        struct SceneInputTarget
+        {
+            const char* name;
+            int hint;
+            DXGI_FORMAT storage, view;
+        };
+        constexpr std::array scene_inputs{
+            SceneInputTarget{"Frontend Prepass Color", 111, DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM},
+            SceneInputTarget{"Frontend Albedo", 130, DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM},
+            SceneInputTarget{"Frontend Specular", 131, DXGI_FORMAT_R11G11B10_FLOAT, DXGI_FORMAT_R11G11B10_FLOAT},
+        };
 
         struct Trigger
         {
@@ -242,6 +255,8 @@ namespace iw2_bridge
             ComPtr<ID3D11Texture2D> color, depth, floatz;
             ComPtr<ID3D11RenderTargetView> color_rtv;
             ComPtr<ID3D11ShaderResourceView> color_srv, depth_srv, stencil_srv, floatz_srv;
+            std::array<ComPtr<ID3D11Texture2D>, scene_inputs.size()> input_textures;
+            std::array<ComPtr<ID3D11ShaderResourceView>, scene_inputs.size()> input_srvs;
             std::vector<Trigger> triggers;
             int color_index{-1}, depth_index{-1};
             UINT width{}, height{};
@@ -747,8 +762,14 @@ namespace iw2_bridge
             }
             pool_find(floatz_target_name, -1, &floatz);
 
+            std::array<ID3D11Texture2D*, scene_inputs.size()> input_textures{};
+            for (size_t i = 0; i < scene_inputs.size(); ++i)
+                pool_find(scene_inputs[i].name, scene_inputs[i].hint, &input_textures[i]);
+
             if (previous && previous->color.Get() == color && previous->depth.Get() == depth &&
                 previous->floatz.Get() == floatz && previous->triggers.size() == triggers.size() &&
+                std::equal(input_textures.begin(), input_textures.end(), previous->input_textures.begin(),
+                    [](const auto* a, const auto& b) { return a == b.Get(); }) &&
                 std::equal(triggers.begin(), triggers.end(), previous->triggers.begin(),
                     [](const Trigger& a, const Trigger& b) { return a.resource == b.resource; }))
             {
@@ -801,6 +822,22 @@ namespace iw2_bridge
                 targets_snapshot.store(std::shared_ptr<const Targets>());
                 targets_dirty = false;
                 return;
+            }
+            for (size_t i = 0; i < scene_inputs.size(); ++i)
+            {
+                auto* input = input_textures[i];
+                next->input_textures[i] = input;
+                if (!input)
+                    continue;
+                D3D11_TEXTURE2D_DESC desc{};
+                input->GetDesc(&desc);
+                const auto& candidate = scene_inputs[i];
+                if ((desc.Format != candidate.storage && desc.Format != candidate.view) ||
+                    desc.Width != cd.Width || desc.Height != cd.Height || desc.ArraySize != 1 ||
+                    desc.SampleDesc.Count != 1 || !(desc.BindFlags & D3D11_BIND_SHADER_RESOURCE))
+                    continue;
+                srv.Format = candidate.view;
+                dx::device->CreateShaderResourceView(input, &srv, next->input_srvs[i].GetAddressOf());
             }
             next->triggers = std::move(triggers);
             next->color_index = color_index;
@@ -885,6 +922,9 @@ namespace iw2_bridge
             scene.depth_srv = targets.depth_srv.Get();
             scene.stencil_srv = targets.stencil_srv.Get();
             scene.linear_z_srv = targets.floatz_srv.Get();
+            scene.prepass_color_srv = targets.input_srvs[PrepassColor].Get();
+            scene.albedo_srv = targets.input_srvs[Albedo].Get();
+            scene.specular_srv = targets.input_srvs[Specular].Get();
             scene.width = targets.width;
             scene.height = targets.height;
             scene.color_format = targets.color_format;
@@ -1343,6 +1383,10 @@ namespace iw2_bridge
                     render_status.loaded, render_status.fault_count, injections,
                     static_cast<unsigned long long>(hdr_stats.no_camera.load()),
                     static_cast<unsigned long long>(hdr_stats.duplicate_triggers.load()));
+                console::info("[IWZ local] GL PROBE name=iw2_scene_inputs prepass=%d albedo=%d specular=%d\n",
+                    targets && targets->input_srvs[PrepassColor] ? 1 : 0,
+                    targets && targets->input_srvs[Albedo] ? 1 : 0,
+                    targets && targets->input_srvs[Specular] ? 1 : 0);
             }
             console::info("[IW2/hdr] enabled=%d switch=%d targets=%s armed=%d inflight=%d\n", hdr_enabled.load() ? 1 : 0,
                 hdr_switch.load() ? 1 : 0, targets ? "ready" : "none",
