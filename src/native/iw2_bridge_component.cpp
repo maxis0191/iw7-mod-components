@@ -12,6 +12,16 @@
 #include <utils/hook.hpp>
 #include <wrl/client.h>
 #include "iw2_kernel_host.h"
+#if __has_include("paris_debugger.hpp")
+#include "paris_debugger.hpp"
+#endif
+
+#ifdef PARIS_DEBUGGER_PRESENT_LISTENER
+namespace paris_see
+{
+    void set_before_capture(void (*fn)(IDXGISwapChain*));
+}
+#endif
 
 namespace iw2_bridge
 {
@@ -313,13 +323,17 @@ namespace iw2_bridge
         ID3D11Texture2D* scene_at(int index)
         {
             const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
-            if (!image->texture.map || !readable(image->name, sizeof(scene_depth_name)) ||
-                _strnicmp(image->name, scene_depth_name, sizeof(scene_depth_name)) != 0)
+            if (!image->texture.map || !readable(image->name, 16))
+                return nullptr;
+            char lower_name[64]{};
+            for (size_t i = 0; i + 1 < sizeof(lower_name) && image->name[i]; ++i)
+                lower_name[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(image->name[i])));
+            if (std::strstr(lower_name, "frontend depth") == nullptr)
                 return nullptr;
             return image->texture.map;
         }
 
-        ID3D11Texture2D* find_scene_depth()
+        ID3D11Texture2D* find_scene_depth(UINT target_w = 0, UINT target_h = 0)
         {
             if (looked_for_scene)
                 return scene_resource;
@@ -328,6 +342,7 @@ namespace iw2_bridge
                 return nullptr;
             if (auto* cached = scene_at(scene_pool_index))
                 return scene_resource = cached;
+            ID3D11Texture2D* fallback = nullptr;
             for (int index = 0; index < render_target_count; ++index)
             {
                 if (auto* candidate = scene_at(index))
@@ -335,8 +350,20 @@ namespace iw2_bridge
                     scene_pool_index = index;
                     return scene_resource = candidate;
                 }
+                if (!fallback && target_w > 0 && target_h > 0)
+                {
+                    const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
+                    if (image->texture.map && readable(image->texture.map, sizeof(void*)))
+                    {
+                        D3D11_TEXTURE2D_DESC d{};
+                        image->texture.map->GetDesc(&d);
+                        if ((d.BindFlags & D3D11_BIND_DEPTH_STENCIL) && d.Width == target_w && d.Height == target_h &&
+                            d.ArraySize == 1 && d.SampleDesc.Count == 1 && depth_formats(d.Format).shader != DXGI_FORMAT_UNKNOWN)
+                            fallback = image->texture.map;
+                    }
+                }
             }
-            return nullptr;
+            return scene_resource = fallback;
         }
 
         void snapshot_scene(ID3D11DeviceContext* context)
@@ -449,8 +476,17 @@ namespace iw2_bridge
             out.d3d12_queue = frame.queue12.Get();
             out.width = desc.Width;
             out.height = desc.Height;
-            if (captured_scene && frame.context.Get() == depth_context &&
-                depth_copy_desc.Width == out.width && depth_copy_desc.Height == out.height)
+            if (!captured_scene)
+            {
+                backbuffer_width = desc.Width;
+                backbuffer_height = desc.Height;
+                if (auto* direct_scene = find_scene_depth(desc.Width, desc.Height))
+                {
+                    bound_scene_depth = direct_scene;
+                    snapshot_scene(frame.context.Get());
+                }
+            }
+            if (captured_scene && depth_copy_desc.Width == out.width && depth_copy_desc.Height == out.height)
             {
                 frame.depth = depth_copy;
                 frame.depth_srv = depth_view;
@@ -491,6 +527,54 @@ namespace iw2_bridge
             }
         }
 
+        bool rendered_before_capture{};
+        Frame pre_captured_frame{};
+
+        bool execute_pre_present_locked(IDXGISwapChain* chain, Frame& frame)
+        {
+            inside_present = true;
+            const auto now = Clock::now();
+            if (!frame_index)
+                first_frame = previous_frame = now;
+            const auto delta = std::chrono::duration<float>(now - previous_frame).count();
+            previous_frame = now;
+            dispatch_commands();
+            kernel.tick(delta, ++frame_index);
+            if (depth_context && depth_context == dx::deviceContext)
+                snapshot_scene(depth_context);
+            const bool dispatch = fill_frame(frame, chain);
+            auto camera = std::exchange(pending_camera, std::nullopt);
+            depth_status = pending_depth_status;
+            reset_depth_frame();
+            depth_status.frame = frame_index;
+            depth_status.valid = frame.depth_srv.Get() != nullptr;
+            depth_status.live_camera = camera.has_value();
+            if (dispatch)
+            {
+                fill_camera(frame.abi, camera);
+                backbuffer_width = frame.abi.width;
+                backbuffer_height = frame.abi.height;
+                frame.abi.delta_seconds = delta;
+                frame.abi.elapsed_seconds = std::chrono::duration<float>(now - first_frame).count();
+                frame.abi.frame_index = frame_index;
+                kernel.pre(&frame.abi);
+            }
+            inside_present = false;
+            return dispatch;
+        }
+
+        void on_before_capture(IDXGISwapChain* chain)
+        {
+            std::lock_guard lock(state_mutex);
+            if (!active || inside_present || !chain || rendered_before_capture)
+                return;
+            if (active_chain && active_chain != chain)
+                return;
+            pre_captured_frame = {};
+            if (execute_pre_present_locked(chain, pre_captured_frame))
+                rendered_before_capture = true;
+        }
+
         HRESULT STDMETHODCALLTYPE present(IDXGISwapChain* chain, UINT interval, UINT flags)
         {
             Present original;
@@ -499,37 +583,18 @@ namespace iw2_bridge
             {
                 std::lock_guard lock(state_mutex);
                 original = reinterpret_cast<Present>(patches.at(slot(chain, present_slot)).original);
-                dispatch = active && !inside_present && active_chain == chain && !(flags & DXGI_PRESENT_TEST);
-                if (dispatch)
+                if (rendered_before_capture && active_chain == chain && !(flags & DXGI_PRESENT_TEST))
                 {
-                    inside_present = true;
-                    const auto now = Clock::now();
-                    if (!frame_index)
-                        first_frame = previous_frame = now;
-                    const auto delta = std::chrono::duration<float>(now - previous_frame).count();
-                    previous_frame = now;
-                    dispatch_commands();
-                    kernel.tick(delta, ++frame_index);
-                    if (depth_context && depth_context == dx::deviceContext)
-                        snapshot_scene(depth_context);
-                    dispatch = fill_frame(frame, chain);
-                    auto camera = std::exchange(pending_camera, std::nullopt);
-                    depth_status = pending_depth_status;
-                    reset_depth_frame();
-                    depth_status.frame = frame_index;
-                    depth_status.valid = frame.depth_srv.Get() != nullptr;
-                    depth_status.live_camera = camera.has_value();
+                    frame = std::move(pre_captured_frame);
+                    pre_captured_frame = {};
+                    rendered_before_capture = false;
+                    dispatch = true;
+                }
+                else
+                {
+                    dispatch = active && !inside_present && active_chain == chain && !(flags & DXGI_PRESENT_TEST);
                     if (dispatch)
-                    {
-                        fill_camera(frame.abi, camera);
-                        backbuffer_width = frame.abi.width;
-                        backbuffer_height = frame.abi.height;
-                        frame.abi.delta_seconds = delta;
-                        frame.abi.elapsed_seconds = std::chrono::duration<float>(now - first_frame).count();
-                        frame.abi.frame_index = frame_index;
-                        kernel.pre(&frame.abi);
-                    }
-                    inside_present = false;
+                        dispatch = execute_pre_present_locked(chain, frame);
                 }
             }
             const auto result = original(chain, interval, flags);
@@ -812,12 +877,20 @@ namespace iw2_bridge
             });
             scheduler::loop(install_render_hooks, scheduler::pipeline::renderer);
             scheduler::loop(main_tick, scheduler::pipeline::main);
+#ifdef PARIS_DEBUGGER_PRESENT_LISTENER
+            paris_see::set_before_capture(&on_before_capture);
+#endif
         }
 
         void pre_destroy() override
         {
+#ifdef PARIS_DEBUGGER_PRESENT_LISTENER
+            paris_see::set_before_capture(nullptr);
+#endif
             std::lock_guard lock(state_mutex);
             active = false;
+            rendered_before_capture = false;
+            pre_captured_frame = {};
             pending_commands = {};
             if (camera_hook_installed &&
                 std::equal(installed_world_view_call.begin(), installed_world_view_call.end(),

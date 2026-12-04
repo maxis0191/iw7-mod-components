@@ -94,6 +94,7 @@ namespace paris_see
         std::atomic<bool> want_targets{false};
         std::atomic<int> armed_depth{0};
         std::atomic<std::uint64_t> presents{0};
+        std::atomic<void(*)(IDXGISwapChain*)> before_capture_cb{nullptr};
         std::mutex state_mutex;
         request current;
         outcome result;
@@ -511,6 +512,7 @@ namespace paris_see
                 if (want_targets.exchange(false)) write_targets();
                 if (pending.load(std::memory_order_acquire) && !taken.load(std::memory_order_acquire))
                 {
+                    if (auto* pre = before_capture_cb.load(std::memory_order_acquire)) pre(swap_chain);
                     capture(swap_chain);
                     taken.store(true, std::memory_order_release);
                 }
@@ -581,6 +583,11 @@ namespace paris_see
             taken.store(false, std::memory_order_release);
             pending.store(true, std::memory_order_release);
         }
+    }
+
+    void set_before_capture(void (*fn)(IDXGISwapChain*))
+    {
+        before_capture_cb.store(fn, std::memory_order_release);
     }
 
     class component final : public component_interface
