@@ -99,6 +99,7 @@ namespace iw2_bridge
             decltype(&iw2_kernel_render_scene) scene{};
             decltype(&iw2_kernel_scene_callbacks) scene_callbacks{};
             decltype(&iw2_kernel_poll_hot_reload) poll{};
+            decltype(&iw2_kernel_module_status) module_status{};
             decltype(&iw2_kernel_read_logs) logs{};
             decltype(&iw2_kernel_visit_dvars) visit_dvars{};
             decltype(&iw2_kernel_set_dvar_text) set_dvar{};
@@ -1232,13 +1233,20 @@ namespace iw2_bridge
         void print_status()
         {
             const auto targets = targets_snapshot.load();
+            const auto injections = static_cast<unsigned long long>(hdr_stats.injections.load());
+            iw2_module_status_t render_status{};
+            if (kernel.module_status("iw2_render", &render_status))
+            {
+                console::info("[IWZ local] GL PROBE name=iw2_hdr loaded=%u faults=%u injections=%llu\n",
+                    render_status.loaded, render_status.fault_count, injections);
+            }
             console::info("[IW2/hdr] enabled=%d switch=%d targets=%s armed=%d inflight=%d\n", hdr_enabled.load() ? 1 : 0,
                 hdr_switch.load() ? 1 : 0, targets ? "ready" : "none", hdr_armed.load() ? 1 : 0, hdr_inflight.load());
             console::info("[IW2/hdr] binds=%llu scene_binds=%llu trigger_binds=%llu unarmed=%llu injections=%llu "
                 "(immediate %llu, deferred %llu) no_camera=%llu no_targets=%llu cameras=%llu\n",
                 static_cast<unsigned long long>(hdr_stats.binds.load()), static_cast<unsigned long long>(hdr_stats.scene_binds.load()),
                 static_cast<unsigned long long>(hdr_stats.triggers.load()), static_cast<unsigned long long>(hdr_stats.trigger_unarmed.load()),
-                static_cast<unsigned long long>(hdr_stats.injections.load()), static_cast<unsigned long long>(hdr_stats.immediate_injections.load()),
+                injections, static_cast<unsigned long long>(hdr_stats.immediate_injections.load()),
                 static_cast<unsigned long long>(hdr_stats.deferred_injections.load()), static_cast<unsigned long long>(hdr_stats.no_camera.load()),
                 static_cast<unsigned long long>(hdr_stats.no_targets.load()), static_cast<unsigned long long>(hdr_stats.cameras.load()));
             console::info("[IW2/hdr] vtables immediate=%p deferred=%p originals=%zu\n", immediate_vtable, deferred_vtable,
@@ -1414,6 +1422,7 @@ namespace iw2_bridge
             IW2_BIND(scene, iw2_kernel_render_scene);
             IW2_BIND(scene_callbacks, iw2_kernel_scene_callbacks);
             IW2_BIND(poll, iw2_kernel_poll_hot_reload);
+            IW2_BIND(module_status, iw2_kernel_module_status);
             IW2_BIND(logs, iw2_kernel_read_logs);
             IW2_BIND(visit_dvars, iw2_kernel_visit_dvars);
             IW2_BIND(set_dvar, iw2_kernel_set_dvar_text);
