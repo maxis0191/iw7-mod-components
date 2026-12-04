@@ -549,11 +549,11 @@ namespace iw2_bridge
         std::string quote_arg(std::string_view input)
         {
             std::string result = "\"";
-            for (const auto ch : input)
+            for (const auto byte_char : input)
             {
-                if (ch == '\\' || ch == '"')
+                if (byte_char == '\\' || byte_char == '"')
                     result += '\\';
-                result += ch;
+                result += byte_char;
             }
             return result + '"';
         }
