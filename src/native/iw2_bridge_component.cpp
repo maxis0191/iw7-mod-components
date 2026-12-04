@@ -323,14 +323,21 @@ namespace iw2_bridge
         ID3D11Texture2D* scene_at(int index)
         {
             const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
-            if (!image->texture.map || !readable(image->name, 16))
+            if (!image->name || !image->texture.map || !readable(image->name, 1) ||
+                !readable(image->texture.map, sizeof(void*)))
                 return nullptr;
             char lower_name[64]{};
-            for (size_t i = 0; i + 1 < sizeof(lower_name) && image->name[i]; ++i)
+            const size_t n = strnlen(image->name, sizeof(lower_name) - 1);
+            for (size_t i = 0; i < n; ++i)
                 lower_name[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(image->name[i])));
             if (std::strstr(lower_name, "frontend depth") == nullptr)
                 return nullptr;
-            return image->texture.map;
+            auto* resource = reinterpret_cast<ID3D11Resource*>(image->texture.map);
+            D3D11_RESOURCE_DIMENSION dim{};
+            resource->GetType(&dim);
+            if (dim != D3D11_RESOURCE_DIMENSION_TEXTURE2D)
+                return nullptr;
+            return static_cast<ID3D11Texture2D*>(resource);
         }
 
         ID3D11Texture2D* find_scene_depth(UINT target_w = 0, UINT target_h = 0)
@@ -353,14 +360,20 @@ namespace iw2_bridge
                 if (!fallback && target_w > 0 && target_h > 0)
                 {
                     const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
-                    if (image->texture.map && readable(image->texture.map, sizeof(void*)))
-                    {
-                        D3D11_TEXTURE2D_DESC d{};
-                        image->texture.map->GetDesc(&d);
-                        if ((d.BindFlags & D3D11_BIND_DEPTH_STENCIL) && d.Width == target_w && d.Height == target_h &&
-                            d.ArraySize == 1 && d.SampleDesc.Count == 1 && depth_formats(d.Format).shader != DXGI_FORMAT_UNKNOWN)
-                            fallback = image->texture.map;
-                    }
+                    if (!image->name || !image->texture.map || !readable(image->name, 1) ||
+                        !readable(image->texture.map, sizeof(void*)))
+                        continue;
+                    auto* resource = reinterpret_cast<ID3D11Resource*>(image->texture.map);
+                    D3D11_RESOURCE_DIMENSION dim{};
+                    resource->GetType(&dim);
+                    if (dim != D3D11_RESOURCE_DIMENSION_TEXTURE2D)
+                        continue;
+                    auto* tex = static_cast<ID3D11Texture2D*>(resource);
+                    D3D11_TEXTURE2D_DESC d{};
+                    tex->GetDesc(&d);
+                    if ((d.BindFlags & D3D11_BIND_DEPTH_STENCIL) && d.Width == target_w && d.Height == target_h &&
+                        d.ArraySize == 1 && d.SampleDesc.Count == 1 && depth_formats(d.Format).shader != DXGI_FORMAT_UNKNOWN)
+                        fallback = tex;
                 }
             }
             return scene_resource = fallback;
