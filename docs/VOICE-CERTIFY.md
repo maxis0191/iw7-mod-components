@@ -12,7 +12,7 @@ not owner gameplay acceptance.
 ## Overview
 
 The harness is designed to show, with recorded evidence, whether the upstream-shaped
-voice component (`iw7-mod` branch `feature/voice-chat`: `src/client/component/voice.cpp`
+voice component (`iw7-mod` branch `fix/voice-chat`, auroramod/iw7-mod PR #718: `src/client/component/voice.cpp`
 plus a few `symbols.hpp`/`structs.hpp` entries) carries speech between two real
 clients in Zombies and in Multiplayer. It also checks the cases where a player must
 not hear.
@@ -496,6 +496,24 @@ makes the benches, runs this harness and removes them. No window is driven. Both
 join through the lab fixture's request file (`connect` for Zombies, `connect_mp`
 for Multiplayer). Images come from the server repository's
 `ops/enginelab/Get-LabClient.ps1 -BuildSwitch 'ServerModules,IsolatedLab,VoiceCertify[,VoiceRelay]' -Json`.
+
+## Live results, 4 Dec 2026 (refactored relay, PR #718)
+
+Components `82c8d55`/`b82dce7`, certify base `6DDC1A6D…` (no relay), certify relay
+`79F35D3C…` (iw7-mod `1560596`, patch `1BBD174E`), same harness and benches as below,
+`-Modes CP,MP -Diagnostics`. Evidence copied to
+`%USERPROFILE%\Documents\IW7-Runtime\voicecert\runs-2026-12-04`.
+
+| Run | Image | Result |
+|---|---|---|
+| relay-79F35D3C-PASS | relay `1560596` | 19 of 19 PASS: the 11 heard windows at 100% word recognition (speech coverage 88 to 97%), the 8 silent windows silent. No frame lost to the server's rate limit (B's 226 encoded Zombies frames = A's 36,160 decoded samples) |
+| base-6DDC1A6D | base | 19 of 19 silent while the talkers encoded 865/226 (Zombies) and 384/358 (MP) frames |
+| relay-lean-4E211DFF-FAIL | relay `5f7c405` (no talker registration) | 11 heard windows FAIL, 0 samples: the client never registers remote players in `g_serverSession` by itself (only the local slot, loopback, handle 154). Kept as the proof that the registration loop is needed |
+
+A local Zombies game (Forge client cell, one companion bot, image `B30A2C36…`
+with `VoiceRelay`) ran 221 s with the relay active: no crash, the bot slot stays
+unregistered (bots carry no player-info xuid). Two real players on a listen server
+were not tested.
 
 ## Live results, 11 and 12 Nov 2026
 
