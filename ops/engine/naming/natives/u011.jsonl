@@ -1,0 +1,15 @@
+{"address":"140B4E230","guess":"sets the turret slot field +0x90 of the calling player to float arg 0 in 0..1; script error outside that range","confidence":"medium"}
+{"address":"140B4DDD0","guess":"stores float arg 0 times 1000 as an int in the player turret slot at +0x88 (pitch, when arg 1 is the string pitch) or +0x8C","confidence":"low"}
+{"address":"140B56C80","guess":"sets a per-client boolean flag from int arg 0 (nonzero is true) for the entity; script error unless the entity is a client","confidence":"medium"}
+{"address":"14049C680","guess":"sets the entity timer at +0x1F0 to the current game time plus float arg 0 seconds; error unless entity type is 0x16","confidence":"medium"}
+{"address":"14049C7B0","guess":"returns a vector from a per-entity table when the entity type is 0x16 and a global flag is set, otherwise undefined","confidence":"low"}
+{"address":"14046FAE0","guess":"stores float arg 0 into the player command state at +4; errors unless the state type field equals 1","confidence":"low"}
+{"address":"14046FFC0","guess":"sets a bool at the player command state +0x2C from int arg 0 (nonzero is true); errors unless the state type is 1","confidence":"low"}
+{"address":"14046F750","guess":"maps string arg 0 to an AI mode code: empty 400, attack 401, follow 402, driven 403, cover 404, berserk 405; error on other text","confidence":"medium"}
+{"address":"14046F580","guess":"sets a 16-bit field at +0x20 of the player command state from uint16 arg 0 (via ref read), or 0x7FF when no argument is given","confidence":"low"}
+{"address":"14046FEB0","guess":"sets a float at +0x10 of the player command state from float arg 0; a value of 0 or less becomes 1.0 and raises a script error","confidence":"medium"}
+{"address":"14044D4E0","guess":"starts a scripted move of the entity toward vector arg 0; optional int arg 1 (default 1) is a flag; needs nonzero vector fields","confidence":"low"}
+{"address":"140B44560","guess":"sets or clears bit 0x400 in the flags word at +0x14 of the entity sub-struct from int arg 0 (nonzero sets it)","confidence":"medium"}
+{"address":"1404740C0","guess":"stores float arg 0 and arg 1 at player state +0x18F0 and +0x18F4 as a pair; script error when arg 1 is less than arg 0","confidence":"low"}
+{"address":"140474050","guess":"stores float arg 0 and arg 1 at player state +0x18E8 and +0x18EC; script error when arg 0 is less than arg 1","confidence":"low"}
+{"address":"140473D50","guess":"sets the player target entity from entity arg 0 with optional float arg 1 clamped 0..1 (default 1); calls Player_SetEntityTarget when it is 1","confidence":"medium"}

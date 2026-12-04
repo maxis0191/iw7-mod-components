@@ -1,0 +1,2 @@
+{"address":"14017C900","name":"Omnvar_ResolveByName","evidence":[{"kind":"callee","name":"Omnvar_FindIndexByName"},{"kind":"callee","name":"Omnvar_GetSlot"}],"reason":"Looks up an omnvar index by name, fetches its slot, and returns the value offset from the slot and definition."}
+{"address":"1400A9A40","name":"Com_OverdriveStop","evidence":[{"kind":"callee","name":"Com_OverdriveEndEvent"}],"reason":"Clears flag bit 0x40 on the state and calls Com_OverdriveEndEvent to end overdrive."}

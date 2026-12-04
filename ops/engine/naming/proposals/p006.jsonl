@@ -1,0 +1,6 @@
+{"address":"146B22A80","name":"sv_serverHunk","evidence":[{"func":"140C6E600"},{"func":"140C6E830"}],"reason":"Hunk user handle: SV_InitServerState allocates it as g_serverHunkUser, FUN_140c6e830 frees and clears it."}
+{"address":"145D5F908","name":"db_mapEntsAsset","evidence":[{"func":"140B7AE30"},{"func":"140B7ADF0"}],"reason":"Loaded maps/<map>.mapents asset header (type 0x39); DB_LoadMapEnts sets it, FUN_140b7adf0 clears it on failure."}
+{"address":"146B3173C","name":"sv_hostMigrationClient","evidence":[{"func":"140C5A600"},{"func":"140C59FC0"}],"reason":"Index of the client slot in host migration; -1 when none; reset to -1 by FUN_140c59fc0 and set by SV_AbortHostMigration."}
+{"address":"146B313C0","name":"sv_hostMigrationTable","evidence":[{"func":"140C5A4F0"},{"func":"140C5A8E0"}],"reason":"0x3fc-byte host migration state table, cleared by FUN_140c59fc0 and written by the migration helpers."}
+{"address":"147531E60","name":"bbprint_capacity","evidence":[{"func":"140CD7B90"},{"func":"140CD5B10"}],"reason":"Buffer capacity of the BBPrint record writer (0xfc00); set in BBPrint_WriteRecord and compared by each writer."}
+{"address":"147531E6C","name":"bbprint_overflowed","evidence":[{"func":"140CD5B10"},{"func":"140CD5F10"}],"reason":"Overflow flag of the BBPrint record writer; set to 1 by the writers when a record would exceed capacity."}

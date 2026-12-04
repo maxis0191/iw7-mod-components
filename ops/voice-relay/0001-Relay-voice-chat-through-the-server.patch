@@ -1,25 +1,26 @@
-From fbf17531a4be72a31f1637dba38091c74f49cde0 Mon Sep 17 00:00:00 2001
+From 15605961333a47bc9faf5e37c1754d849f498f4e Mon Sep 17 00:00:00 2001
 From: bigmangeekf <bigmangeekf@gmail.com>
-Date: Mon, 9 Nov 2026 02:58:13 +0100
+Date: Fri, 4 Dec 2026 20:41:33 +0100
 Subject: [PATCH] Relay voice chat through the server
 
-IW7 sends voice peer to peer through Demonware address handles, which
-iw7-mod does not have, so clients never found anyone to send voice to.
-Clients now keep the game's own capture and listener rules but send the
-frames to the server, which forwards them to those listeners.
+The game sends voice peer to peer through Demonware address handles,
+which iw7-mod does not have, so CL_ShouldSendVoiceTo rejects every
+listener and nobody hears anyone. Clients now send their voice frames to
+the server, which forwards them to the listeners the game picked. The
+server can turn this off with sv_voice.
 ---
- src/client/component/voice.cpp | 544 +++++++++++++++++++++++++++++++++
+ src/client/component/voice.cpp | 458 +++++++++++++++++++++++++++++++++
  src/client/game/structs.hpp    |   6 +
  src/client/game/symbols.hpp    |  11 +
- 3 files changed, 561 insertions(+)
+ 3 files changed, 475 insertions(+)
  create mode 100644 src/client/component/voice.cpp
 
 diff --git a/src/client/component/voice.cpp b/src/client/component/voice.cpp
 new file mode 100644
-index 0000000..158baca
+index 0000000..91fa36d
 --- /dev/null
 +++ b/src/client/component/voice.cpp
-@@ -0,0 +1,544 @@
+@@ -0,0 +1,458 @@
 +#include <std_include.hpp>
 +#include "loader/component_loader.hpp"
 +
@@ -34,14 +35,11 @@ index 0000000..158baca
 +{
 +	namespace
 +	{
-+		constexpr auto max_players = 18;
++		constexpr auto max_clients = 18;
 +		constexpr auto max_frames = 10;
 +		constexpr auto max_frame_size = 254;
-+
 +		constexpr auto max_packet_size = 1200;
-+
-+		constexpr auto talker_bytes_per_second = 3000;
-+		constexpr auto packet_cost = 64;
++		constexpr auto max_bytes_per_second = 4096;
 +
 +		constexpr auto cs_player_info = 0xF1A;
 +
@@ -49,31 +47,23 @@ index 0000000..158baca
 +
 +		game::dvar_t* sv_voice = nullptr;
 +
-+		bool choosing_recipients = false;
-+
-+		std::uint64_t registered_xuids[max_players]{};
-+
-+		struct talker_budget
-+		{
-+			game::netadr_s address{};
-+			std::uint32_t time{};
-+			int millibytes{};
-+		};
-+
-+		talker_budget talker_budgets[max_players]{};
-+
 +		struct address_reference
 +		{
-+			void* const* vftable;
++			void* vftable;
 +			volatile long ref_count;
 +		};
 +
-+		void release_address_reference(address_reference*, int)
-+		{
-+		}
++		address_reference relay_address{ nullptr, 1 };
 +
-+		void* const address_reference_vftable[] = { reinterpret_cast<void*>(release_address_reference) };
-+		address_reference relay_address_reference{ address_reference_vftable, 0x40000000 };
++		struct talker_usage
++		{
++			int time;
++			int bytes;
++		};
++
++		talker_usage talker_usages[max_clients]{};
++
++		std::uint64_t registered_talkers[max_clients]{};
 +
 +		bool read_frames(std::string_view data, std::vector<std::string_view>& frames)
 +		{
@@ -98,7 +88,7 @@ index 0000000..158baca
 +				}
 +
 +				const auto size = static_cast<std::uint8_t>(data[0]);
-+				if (size < 1 || size > max_frame_size || size > data.size() - 1)
++				if (size < 1 || size > max_frame_size || size >= data.size())
 +				{
 +					return false;
 +				}
@@ -120,9 +110,31 @@ index 0000000..158baca
 +			}
 +		}
 +
-+		game::SessionData* get_session()
++		const game::netadr_s* get_server_address()
 +		{
-+			return game::g_serverSession.get();
++			const auto* connection = *game::cl_con_data;
++			return connection && connection->address.type == game::NA_IP ? &connection->address : nullptr;
++		}
++
++		bool is_server_relaying()
++		{
++			return sv_voice->current.enabled && game::SV_Loaded() && !game::Com_FrontEndScene_IsActive();
++		}
++
++		bool is_client_relaying()
++		{
++			if (game::environment::is_dedi() || game::clientUIActives[0].connectionState != game::CA_ACTIVE
++				|| game::Com_FrontEndScene_IsActive())
++			{
++				return false;
++			}
++
++			if (game::Com_IsAnyLocalServerRunning())
++			{
++				return is_server_relaying();
++			}
++
++			return get_server_address() != nullptr;
 +		}
 +
 +		int get_local_talker(game::SessionData* session)
@@ -130,54 +142,11 @@ index 0000000..158baca
 +			return game::Voice_GetLocalTalker(game::CL_ControllerIndexFromClientNum(0), session);
 +		}
 +
-+		bool is_server_running()
-+		{
-+			return (game::environment::is_dedi() || game::Com_IsAnyLocalServerRunning()) && game::SV_Loaded()
-+				&& !game::Com_FrontEndScene_IsActive();
-+		}
-+
-+		bool is_relaying()
-+		{
-+			return sv_voice && sv_voice->current.enabled && is_server_running();
-+		}
-+
-+		bool is_in_game()
-+		{
-+			return game::clientUIActives[0].connectionState == game::CA_ACTIVE && !game::Com_FrontEndScene_IsActive();
-+		}
-+
-+		const game::netadr_s* get_server_address()
-+		{
-+			const auto* connection = *game::cl_con_data;
-+			return connection && connection->address.type == game::NA_IP ? &connection->address : nullptr;
-+		}
-+
-+		bool is_relay_active()
-+		{
-+			if (game::environment::is_dedi() || !is_in_game())
-+			{
-+				return false;
-+			}
-+
-+			if (game::Com_IsAnyLocalServerRunning())
-+			{
-+				return is_relaying();
-+			}
-+
-+			return get_server_address() != nullptr;
-+		}
-+
 +		void play_frames(const int talker, const std::vector<std::string_view>& frames)
 +		{
-+			auto* session = get_session();
++			auto* session = game::g_serverSession.get();
 +			if (talker == get_local_talker(session) || !game::Session_IsUserRegistered(session, talker)
-+				|| game::CL_IsPlayerMuted(session, talker))
-+			{
-+				return;
-+			}
-+
-+			const auto* cl_voice = game::Dvar_FindVar("cl_voice");
-+			if (!cl_voice || !cl_voice->current.enabled)
++				|| game::CL_IsPlayerMuted(session, talker) || !game::Dvar_FindVar("cl_voice")->current.enabled)
 +			{
 +				return;
 +			}
@@ -190,7 +159,7 @@ index 0000000..158baca
 +
 +		const game::client_t* get_active_client(const int client_num)
 +		{
-+			if (client_num < 0 || client_num >= std::min(static_cast<int>(*game::svs_numclients), max_players))
++			if (client_num >= std::min(static_cast<int>(*game::svs_numclients), max_clients))
 +			{
 +				return nullptr;
 +			}
@@ -201,10 +170,10 @@ index 0000000..158baca
 +
 +		int find_client(const game::netadr_s& address)
 +		{
-+			for (auto i = 0; i < max_players; i++)
++			for (auto i = 0; i < max_clients; i++)
 +			{
 +				const auto* client = get_active_client(i);
-+				if (client && network::are_addresses_equal(client->remoteAddress, address))
++				if (client && client->remoteAddress == address)
 +				{
 +					return i;
 +				}
@@ -213,30 +182,18 @@ index 0000000..158baca
 +			return -1;
 +		}
 +
-+		bool take_budget(const int talker, const game::netadr_s& address, const size_t size)
++		bool use_bandwidth(const int talker, const size_t size)
 +		{
-+			constexpr auto capacity = talker_bytes_per_second * 1000;
++			auto& usage = talker_usages[talker];
++			const auto now = game::Sys_Milliseconds();
 +
-+			auto& budget = talker_budgets[talker];
-+			const auto now = static_cast<std::uint32_t>(game::Sys_Milliseconds());
-+
-+			if (!network::are_addresses_equal(budget.address, address))
++			if (now - usage.time >= 1000)
 +			{
-+				budget = { address, now, capacity };
++				usage = { now, 0 };
 +			}
 +
-+			const auto elapsed = static_cast<int>(std::min(now - budget.time, 1000u));
-+			budget.time = now;
-+			budget.millibytes = std::min(capacity, budget.millibytes + elapsed * talker_bytes_per_second);
-+
-+			const auto cost = (static_cast<int>(size) + packet_cost) * 1000;
-+			if (budget.millibytes < cost)
-+			{
-+				return false;
-+			}
-+
-+			budget.millibytes -= cost;
-+			return true;
++			usage.bytes += static_cast<int>(size);
++			return usage.bytes <= max_bytes_per_second;
 +		}
 +
 +		void relay_frames(const int talker, const std::uint32_t recipients, const std::vector<std::string_view>& frames)
@@ -245,7 +202,7 @@ index 0000000..158baca
 +			data.push_back(static_cast<char>(talker));
 +			write_frames(data, frames);
 +
-+			for (auto i = 0; i < max_players; i++)
++			for (auto i = 0; i < max_clients; i++)
 +			{
 +				const auto* client = get_active_client(i);
 +				if (!client || i == talker || !(recipients & (1u << i)))
@@ -257,7 +214,7 @@ index 0000000..158baca
 +				{
 +					play_frames(talker, frames);
 +				}
-+				else if (client->remoteAddress.type == game::NA_IP)
++				else
 +				{
 +					network::send(client->remoteAddress, "voiceData", data);
 +				}
@@ -266,13 +223,13 @@ index 0000000..158baca
 +
 +		void receive_from_client(const game::netadr_s& address, const std::string_view& data)
 +		{
-+			if (!is_relaying() || data.size() < sizeof(std::uint32_t) || data.size() > max_packet_size)
++			if (!is_server_relaying() || data.size() < sizeof(std::uint32_t))
 +			{
 +				return;
 +			}
 +
 +			const auto talker = find_client(address);
-+			if (talker < 0)
++			if (talker < 0 || !use_bandwidth(talker, data.size()))
 +			{
 +				return;
 +			}
@@ -281,31 +238,26 @@ index 0000000..158baca
 +			std::memcpy(&recipients, data.data(), sizeof(recipients));
 +
 +			std::vector<std::string_view> frames{};
-+			if (!read_frames(data.substr(sizeof(recipients)), frames) || !take_budget(talker, address, data.size()))
++			if (read_frames(data.substr(sizeof(recipients)), frames))
 +			{
-+				return;
++				relay_frames(talker, recipients, frames);
 +			}
-+
-+			relay_frames(talker, recipients, frames);
 +		}
 +
 +		void receive_from_server(const game::netadr_s& address, const std::string_view& data)
 +		{
 +			const auto* server = get_server_address();
-+			if (!is_relay_active() || !server || !network::are_addresses_equal(*server, address)
-+				|| data.empty() || data.size() > max_packet_size)
++			if (!is_client_relaying() || !server || *server != address || data.empty())
 +			{
 +				return;
 +			}
 +
 +			const auto talker = static_cast<std::uint8_t>(data[0]);
 +			std::vector<std::string_view> frames{};
-+			if (talker >= max_players || !read_frames(data.substr(1), frames))
++			if (talker < max_clients && read_frames(data.substr(1), frames))
 +			{
-+				return;
++				play_frames(talker, frames);
 +			}
-+
-+			play_frames(talker, frames);
 +		}
 +
 +		void send_frames(const std::uint32_t recipients, const std::vector<std::string_view>& frames)
@@ -319,7 +271,7 @@ index 0000000..158baca
 +				return;
 +			}
 +
-+			for (auto i = 0; i < max_players; i++)
++			for (auto i = 0; i < max_clients; i++)
 +			{
 +				const auto* client = get_active_client(i);
 +				if (client && client->remoteAddress.type == game::NA_LOOPBACK)
@@ -332,39 +284,35 @@ index 0000000..158baca
 +
 +		std::uint32_t get_recipients(game::SessionData* session, const int local_client_num, const int talker)
 +		{
-+			choosing_recipients = true;
-+
 +			std::uint32_t recipients{};
-+			for (auto i = 0; i < max_players; i++)
++			for (auto i = 0; i < max_clients; i++)
 +			{
-+				if (i != talker && game::Voice_ShareChannel(talker, i)
-+					&& game::CL_ShouldSendVoiceTo(session, local_client_num, i))
++				if (i != talker && game::Voice_ShareChannel(talker, i) && game::CL_ShouldSendVoiceTo(session, local_client_num, i))
 +				{
 +					recipients |= 1u << i;
 +				}
 +			}
 +
-+			choosing_recipients = false;
 +			return recipients;
 +		}
 +
 +		void cl_voice_flush_stub(const int local_client_num)
 +		{
-+			if (!is_relay_active())
++			if (!is_client_relaying())
 +			{
 +				cl_voice_flush_hook.invoke<void>(local_client_num);
 +				return;
 +			}
 +
-+			auto* session = get_session();
++			auto* session = game::g_serverSession.get();
 +			const auto talker = get_local_talker(session);
-+			const auto count = std::min(*game::cl_voicePacketCount, max_frames);
-+			if (talker < 0 || count <= 0)
++			if (talker < 0)
 +			{
 +				return;
 +			}
 +
-+			const auto* winvoice_loopback = game::Dvar_FindVar("winvoice_loopback");
++			const auto loopback = game::Dvar_FindVar("winvoice_loopback")->current.enabled;
++			const auto count = std::min(*game::cl_voicePacketCount, max_frames);
 +
 +			std::vector<std::string_view> frames{};
 +			for (auto i = 0; i < count; i++)
@@ -377,7 +325,7 @@ index 0000000..158baca
 +
 +				frames.emplace_back(packet.data, packet.dataSize);
 +
-+				if (winvoice_loopback && winvoice_loopback->current.enabled)
++				if (loopback)
 +				{
 +					game::Voice_IncomingVoiceData(session, talker, packet.data, packet.dataSize, local_client_num);
 +				}
@@ -407,26 +355,21 @@ index 0000000..158baca
 +			send_frames(recipients, packet);
 +		}
 +
-+		bool is_loopback_stub(game::SessionData* session, const int client_num)
-+		{
-+			return !choosing_recipients && utils::hook::invoke<bool>(0x140C732A0, session, client_num);
-+		}
-+
 +		void** get_address_reference_stub(void** reference, const int handle)
 +		{
-+			if (!choosing_recipients)
++			if (!is_client_relaying())
 +			{
 +				return utils::hook::invoke<void**>(0x140D92790, reference, handle);
 +			}
 +
-+			_InterlockedIncrement(&relay_address_reference.ref_count);
-+			*reference = &relay_address_reference;
++			_InterlockedIncrement(&relay_address.ref_count);
++			*reference = &relay_address;
 +			return reference;
 +		}
 +
 +		void cl_voice_receive_stub(const int local_client_num, game::msg_t* msg)
 +		{
-+			if (!is_relay_active())
++			if (!is_client_relaying())
 +			{
 +				utils::hook::invoke<void>(0x14037CFF0, local_client_num, msg);
 +			}
@@ -435,10 +378,9 @@ index 0000000..158baca
 +		std::uint64_t get_player_xuid(const int client_num)
 +		{
 +			const std::string info = game::CL_GetConfigString(cs_player_info + client_num);
-+			const auto xuid_string = info.substr(0, info.find(' '));
 +
 +			std::uint64_t xuid{};
-+			if (xuid_string.empty() || !game::StringToXUID(xuid_string.data(), &xuid))
++			if (info.empty() || !game::StringToXUID(info.substr(0, info.find(' ')).data(), &xuid))
 +			{
 +				return 0;
 +			}
@@ -446,88 +388,67 @@ index 0000000..158baca
 +			return xuid;
 +		}
 +
-+		bool is_registered(game::SessionData* session, const std::uint64_t xuid)
++		const game::netadr_s* get_player_address(const int client_num)
 +		{
-+			for (const auto& user : session->dyn.users)
++			if (!game::Com_IsAnyLocalServerRunning())
 +			{
-+				if (user.registered && user.xuid == xuid)
-+				{
-+					return true;
-+				}
++				return get_server_address();
 +			}
 +
-+			return false;
++			const auto* client = get_active_client(client_num);
++			return client ? &client->remoteAddress : nullptr;
 +		}
 +
-+		void release_talkers(game::SessionData* session)
++		void unregister_talker(game::SessionData* session, const int talker)
 +		{
-+			for (auto i = 0; i < max_players; i++)
++			const auto& user = session->dyn.users[talker];
++			if (registered_talkers[talker] && user.registered && user.xuid == registered_talkers[talker])
 +			{
-+				if (registered_xuids[i] && session->dyn.users[i].registered && session->dyn.users[i].xuid == registered_xuids[i])
-+				{
-+					game::Session_UnregisterRemotePlayer(session, i);
-+				}
-+
-+				registered_xuids[i] = 0;
++				game::Session_UnregisterRemotePlayer(session, talker);
 +			}
++
++			registered_talkers[talker] = 0;
 +		}
 +
-+		void register_talkers()
++		void update_talkers()
 +		{
-+			auto* session = get_session();
-+			if (!session->dyn.sessionHandle)
-+			{
-+				std::memset(registered_xuids, 0, sizeof(registered_xuids));
-+				return;
-+			}
++			auto* session = game::g_serverSession.get();
++			const auto local_talker = get_local_talker(session);
 +
-+			if (!is_relay_active())
++			if (!is_client_relaying() || local_talker < 0)
 +			{
 +				if (game::clientUIActives[0].connectionState < game::CA_CONNECTED || game::Com_FrontEndScene_IsActive())
 +				{
-+					release_talkers(session);
++					for (auto i = 0; i < max_clients; i++)
++					{
++						unregister_talker(session, i);
++					}
 +				}
 +
 +				return;
 +			}
 +
-+			const auto local_talker = get_local_talker(session);
-+			if (local_talker < 0)
++			for (auto i = 0; i < max_clients; i++)
 +			{
-+				return;
-+			}
-+
-+			game::netadr_s address{};
-+			address.type = game::NA_LOOPBACK;
-+
-+			for (auto i = 0; i < max_players; i++)
-+			{
-+				const auto& user = session->dyn.users[i];
 +				const auto xuid = i == local_talker ? 0 : get_player_xuid(i);
-+
-+				if (registered_xuids[i] && (!user.registered || user.xuid != registered_xuids[i]))
++				if (registered_talkers[i] != xuid)
 +				{
-+					registered_xuids[i] = 0;
++					unregister_talker(session, i);
 +				}
 +
-+				if (registered_xuids[i] && registered_xuids[i] != xuid)
-+				{
-+					game::Session_UnregisterRemotePlayer(session, i);
-+					registered_xuids[i] = 0;
-+				}
-+
-+				if (!xuid || user.registered || is_registered(session, xuid))
++				const auto& user = session->dyn.users[i];
++				const auto* address = get_player_address(i);
++				if (!xuid || user.registered || !address)
 +				{
 +					continue;
 +				}
 +
-+				std::array<char, 0x25> xnaddr{};
-+				game::Session_RegisterRemotePlayer(game::CL_ControllerIndexFromClientNum(0), session, xuid, false, i, 0,
-+					xnaddr.data(), &address);
++				char xnaddr[0x25]{};
++				game::Session_RegisterRemotePlayer(game::CL_ControllerIndexFromClientNum(0), session, xuid, false, i, 0, xnaddr, address);
 +
 +				if (user.registered && user.xuid == xuid)
 +				{
-+					registered_xuids[i] = xuid;
++					registered_talkers[i] = xuid;
 +				}
 +			}
 +		}
@@ -538,12 +459,8 @@ index 0000000..158baca
 +	public:
 +		void post_unpack() override
 +		{
++			sv_voice = game::Dvar_RegisterBool("sv_voice", true, game::DVAR_FLAG_NONE, "Relay voice chat between players");
 +			network::on("voice", receive_from_client);
-+
-+			scheduler::once([]()
-+			{
-+				sv_voice = game::Dvar_RegisterBool("sv_voice", true, game::DVAR_FLAG_NONE, "Relay voice chat between players");
-+			}, scheduler::pipeline::main);
 +
 +			if (game::environment::is_dedi())
 +			{
@@ -553,12 +470,10 @@ index 0000000..158baca
 +			network::on("voiceData", receive_from_server);
 +
 +			cl_voice_flush_hook.create(0x14037D5C0, cl_voice_flush_stub);
++			utils::hook::call(0x14099E349, get_address_reference_stub);
 +			utils::hook::call(0x1409B0714, cl_voice_receive_stub);
 +
-+			utils::hook::call(0x14099E2DE, is_loopback_stub);
-+			utils::hook::call(0x14099E349, get_address_reference_stub);
-+
-+			scheduler::loop(register_talkers, scheduler::pipeline::main, 250ms);
++			scheduler::loop(update_talkers, scheduler::pipeline::main, 250ms);
 +		}
 +	};
 +}

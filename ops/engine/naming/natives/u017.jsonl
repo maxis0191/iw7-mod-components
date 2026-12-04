@@ -1,0 +1,15 @@
+{"address":"140B02370","guess":"resets self's client state: sets word +0xc48 to 0x7ff and clears the low 4 bits of flag word +0xc44; no args","confidence":"medium"}
+{"address":"140B02620","guess":"sets or clears bit 0x20 of self's client flag word +0xc44 from int arg 0 (nonzero sets it)","confidence":"medium"}
+{"address":"140B02180","guess":"one arg (kind decides): type 0x15 stores its value at +0xc48 and clears bit 0x40; type 4 sets bit 0x40 and fills +0xc4c; sets low nibble to 1","confidence":"low"}
+{"address":"140B02490","guess":"sets or clears bit 0x10 of self's client flag word +0xc44 from int arg 0 (nonzero sets it)","confidence":"medium"}
+{"address":"1404722C0","guess":"returns a float: arg 0 (float) keys a lookup in a per-player table at +0x1350; the exact mapping is unclear","confidence":"low"}
+{"address":"140B446C0","guess":"screen position of world point arg 0 (vector) as a vector if it projects into the box (640 or 853 wide, 480 high); arg 1 float; else undefined","confidence":"medium"}
+{"address":"140494470","guess":"after a game-mode feature check (id 0x1a, errors if missing), returns an int for the entity from helper calls; exact meaning unknown","confidence":"low"}
+{"address":"1404996E0","guess":"no args; returns a vector from self's sub-object at entity offset +0x180 (errors if missing), likely its origin","confidence":"low"}
+{"address":"140B02500","guess":"takes exactly one int arg and passes it to setter FUN_14006d240 on self's client state; the setter's effect is unknown","confidence":"low"}
+{"address":"140B02690","guess":"takes exactly one int arg and passes it to setter FUN_14004b160 on self's client state; the setter's effect is unknown","confidence":"low"}
+{"address":"140560CA0","guess":"sets self's vis value (entity offset +0x130) to int arg 0 and applies it to the vis list of its model; only script_model or brushmodel","confidence":"medium"}
+{"address":"140B03870","guess":"no args; returns int 1 if bit 0x2 is set in the OR of client bytes +0x51d8 and +0x51c0, else 0","confidence":"medium"}
+{"address":"140B03CA0","guess":"no args; returns int 1 if bit 0x10 of client word +0x88c is set, else 0","confidence":"medium"}
+{"address":"140B03AC0","guess":"no args; returns int 1 if bit 0x200 of the OR of client words +0x51d8 and +0x51c0 is set, else 0","confidence":"medium"}
+{"address":"140B06B30","guess":"no args; returns int 0 if bit 0x80 of client word +0x88c is set, else 1","confidence":"medium"}

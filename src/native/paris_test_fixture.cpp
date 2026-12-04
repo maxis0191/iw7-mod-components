@@ -882,6 +882,7 @@ namespace paris_test_fixture
             const bool watch_input = action.rfind("watch:", 0) == 0;
             const bool afk_input = action == "afk";
             const bool teleport_input = action == "owner_tphere" || action == "owner_tp";
+            const bool zlimit_input = action.size() > 6 && action.size() <= 10 && action.rfind("zlimit", 0) == 0 && action.find_first_not_of("0123456789", 6) == std::string::npos;
             const bool cutscene_input = action == "cutscene_space" || action == "cutscene_enter" || action == "cutscene_mouse" || action == "cutscene_release";
             if (teleport_input || cutscene_input)
             {
@@ -899,7 +900,7 @@ namespace paris_test_fixture
             if (watch_input && agent_runtime.client && agent_runtime.client->active()) return;
             if (vote_input && vote_witness_running) return;
             if (vote_input && agent_runtime.client && agent_runtime.client->active()) return;
-            if (action != "capture" && action != "stop" && action != "help" && action != "mods" && action != "close" && action != "connect" && action != "connect_mp" && action != "rejoin" && action != "rejoin_immediate" && !vote_input && !key_input && !watch_input && !afk_input && !teleport_input && !cutscene_input) return;
+            if (action != "capture" && action != "stop" && action != "help" && action != "mods" && action != "close" && action != "connect" && action != "connect_mp" && action != "rejoin" && action != "rejoin_immediate" && !vote_input && !key_input && !watch_input && !afk_input && !teleport_input && !cutscene_input && !zlimit_input && action != "god") return;
             if (action == "rejoin" || action == "rejoin_immediate")
             {
                 const auto* connection = party::get_server_connection_state();
@@ -983,6 +984,16 @@ namespace paris_test_fixture
                 }
                 else vote_buttons(action == "votenext" || action == "voteboth" || action == "voteholdnext",
                     action == "voteprevious" || action == "voteboth", action == "voteholdnext");
+            }
+            else if (action == "god")
+            {
+                console::info("[Paris fixture] client action=god\n");
+                command::execute("god", true);
+            }
+            else if (zlimit_input)
+            {
+                console::info("[Paris fixture] client action=%s\n", action.c_str());
+                command::execute("zlimit " + action.substr(6), true);
             }
             else if (teleport_input) command::execute(action == "owner_tphere" ? "tphere #2" : "tp #2", true);
             else if (action == "help") command::execute("cmd say ..help", true);

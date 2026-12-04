@@ -1,0 +1,22 @@
+{"address":"1404923E0","name":"Save_LoadChecked","evidence":[{"kind":"string","addr":"141481018"}],"reason":"Loads a save and reports a corrupted file when the stored checksum does not match."}
+{"address":"140495E30","name":"Anim_RegisterAlienFunctions","evidence":[{"kind":"string","addr":"1414819F8"}],"reason":"Registers the alien_* script function names through the shared registration helper."}
+{"address":"140496060","name":"Anim_RegisterCivilianFunctions","evidence":[{"kind":"string","addr":"141481890"}],"reason":"Registers the civilian_* script function names through the shared registration helper."}
+{"address":"1404961D0","name":"Anim_RegisterDogFunctions","evidence":[{"kind":"string","addr":"1414817E8"}],"reason":"Registers the dog_* script function names through the shared registration helper."}
+{"address":"14049FDE0","name":"Anim_SetupAlienFunctions","evidence":[{"kind":"string","addr":"1414819F8"}],"reason":"Fills the alien_* function slots of the anim table with their label names."}
+{"address":"14049FF00","name":"Anim_SetupCoverFunctions","evidence":[{"kind":"string","addr":"141478AE0"},{"kind":"callee","name":"Com_Error"}],"reason":"Fills the cover_* and generic anim function slots, then resolves the scripted label."}
+{"address":"1404A0160","name":"Anim_SetupCivilianFunctions","evidence":[{"kind":"string","addr":"141481890"}],"reason":"Fills the civilian_* function slots of the anim table with their label names."}
+{"address":"1404A0350","name":"Anim_SetupDogFunctions","evidence":[{"kind":"string","addr":"1414817E8"}],"reason":"Fills the dog_* function slots of the anim table with their label names."}
+{"address":"1404A0490","name":"Scr_GetMapScriptHandle","evidence":[{"kind":"string","addr":"141481A88"}],"reason":"Builds the scripts/sp/maps/<map>/<name> path and returns its script handle, or zero."}
+{"address":"1404A05B0","name":"Anim_LoadMapEntityTypes","evidence":[{"kind":"string","addr":"141481B08"}],"reason":"Walks the map entities and loads anim types for misc_mg42, misc_turret and civilian/dog/alien entities."}
+{"address":"1404A07B0","name":"Anim_RegisterAitype","evidence":[{"kind":"string","addr":"141481AF8"}],"reason":"Builds the aitype/<name> script label and stores its three resolved handles."}
+{"address":"1404A3270","name":"Scr_ConvertStringValue","evidence":[{"kind":"callee","name":"Scr_AllocVector"},{"kind":"string","addr":"141440D50"}],"reason":"Converts a string to a float, int or vector script value, depending on the type tag."}
+{"address":"1404AEE90","name":"R_CreateShieldDataBuffer","evidence":[{"kind":"string","addr":"141484710"}],"reason":"Creates the GPU buffer named shieldDataBuffer."}
+{"address":"1404AFF30","name":"R_RenderSubsurfaceScatter","evidence":[{"kind":"string","addr":"141484968"}],"reason":"Renders the subsurface scattering pass, citing gfx_d3d rb_sss.cpp in its debug name."}
+{"address":"1404B1690","name":"R_CreateExposureStagingBuffers","evidence":[{"kind":"string","addr":"141484BD8"}],"reason":"Creates the four staging buffers named Exposure Info Staging Buffer."}
+{"address":"1404B1780","name":"R_CreateTonemapExposureResources","evidence":[{"kind":"string","addr":"141484CF0"}],"reason":"Creates the tonemapping exposure buffer, view, constant buffer and tonemap constant buffers."}
+{"address":"1404B23F0","name":"R_CreateDecalVolumeBuffers","evidence":[{"kind":"string","addr":"141484E68"}],"reason":"Creates the decal volume and min-max depth buffers and their constant buffers."}
+{"address":"1404B3780","name":"R_CreateD3D11Device","evidence":[{"kind":"callee","name":"D3D11CreateDevice"},{"kind":"string","addr":"141484F68"}],"reason":"Creates the D3D11 device on a supported adapter, failing with an adapter message."}
+{"address":"1404B3B30","name":"R_SelectDisplayMode","evidence":[{"kind":"string","addr":"141484FF0"}],"reason":"Picks a supported display mode, failing with a display mode message."}
+{"address":"1404B3E90","name":"R_SelectMonitor","evidence":[{"kind":"string","addr":"141484FA0"}],"reason":"Picks the monitor for the display, failing with a monitor message; handles Remote Desktop."}
+{"address":"1404B4270","name":"R_SelectRefreshRate","evidence":[{"kind":"string","addr":"141485028"}],"reason":"Picks a supported refresh rate, failing with a refresh rate message."}
+{"address":"1404B4600","name":"R_BuildDisplayModeList","evidence":[{"kind":"callee","name":"Dvar_FindVar"},{"kind":"string","addr":"141485080"}],"reason":"Reads the video dvars and builds the list of display modes with their refresh rates."}

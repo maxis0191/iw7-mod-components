@@ -1,0 +1,15 @@
+{"address":"140498370","guess":"runs an unnamed helper on self's player state block at +0x4d4; takes no args, returns nothing; script error if no player","confidence":"low"}
+{"address":"140499740","guess":"runs a second unnamed helper on self's player state block at +0x4d4; takes no args, returns nothing; script error if no player","confidence":"low"}
+{"address":"140B0C4A0","guess":"returns the high 32 bits of self's client xuid (via the lobby session lookup); takes no args; returns int 0 when no client","confidence":"medium"}
+{"address":"140B0C670","guess":"returns the low 32 bits of self's client xuid (via the lobby session lookup); takes no args; returns int 0 when no client","confidence":"medium"}
+{"address":"140B04150","guess":"returns int 1 or 0 from bit 5 of a flags word in self's client state; takes no args; errors if no player","confidence":"low"}
+{"address":"140B043D0","guess":"returns int 1 or 0 from bit 3 of a flags word in self's client state; takes no args; errors if no player","confidence":"low"}
+{"address":"14044D290","guess":"sets four float fields on self's player state at +0x4ac..+0x4b8; no args gives defaults 20, 1.25, 24, 20; each float arg overrides one","confidence":"low"}
+{"address":"140B044F0","guess":"returns int 1 or 0 from bit 6 of a flags word in self's client state; takes no args; errors if no player","confidence":"low"}
+{"address":"140B04740","guess":"returns a float from an unnamed helper on self's client state; takes no args; errors if no player","confidence":"low"}
+{"address":"140B05670","guess":"returns the string stored in self's slot record, or a constant default when the record is empty; takes no args","confidence":"low"}
+{"address":"140B05890","guess":"returns int 1 if self's weapon record matches the weapon named by string arg 0 (name, id, variant), else 0","confidence":"medium"}
+{"address":"140B05AB0","guess":"takes weapon named by string arg 0 away from self's inventory when held, then runs a virtual callback on self; else script error","confidence":"low"}
+{"address":"140B05CD0","guess":"if self's current weapon slot matches the weapon named by string arg 0, clears that slot and runs the same virtual callback; else script error","confidence":"low"}
+{"address":"140B5A0B0","guess":"takes exactly 3 args (value, int, int-as-bool) and passes them to an unnamed function on self; self must have a client record, else error","confidence":"low"}
+{"address":"140B5A360","guess":"when dvar sv_recordPingHistogram is enabled, passes int arg 0 to an unnamed function on self (needs client record); otherwise does nothing","confidence":"medium"}

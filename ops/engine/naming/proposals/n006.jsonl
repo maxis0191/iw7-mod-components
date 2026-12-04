@@ -1,0 +1,3 @@
+{"address":"146B39814","name":"sv_entityStateRingHead","evidence":[{"func":"140C64310"},{"func":"140C68690"}],"reason":"Write index of the SV entity-state ring: FUN_140c64310 stores records at index mod ring size, then advances it."}
+{"address":"146B39810","name":"sv_entityStateRingSize","evidence":[{"func":"140C68A00"},{"func":"140C64310"}],"reason":"Capacity of the SV entity-state ring, set from frame and client counts in SV snapshot init; the modulo divisor."}
+{"address":"145C52B70","name":"g_moveFrameTime","evidence":[{"func":"140AD9650"},{"func":"140AD7380"}],"reason":"Frame time in seconds, msec*0.001 set per move in FUN_140ad9650; its inverse turns displacement into velocity."}

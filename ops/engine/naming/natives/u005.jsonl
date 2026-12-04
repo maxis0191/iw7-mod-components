@@ -1,0 +1,15 @@
+{"address":"140B57710","guess":"returns float ratio of self int at +0x1e0 to a max value from a sub-object; 0.0 when no max; no args","confidence":"low"}
+{"address":"140480B20","guess":"returns vector (x,y,0) of self player's stored input axes: signed bytes at +0x4ace/+0x4acf scaled by 1/127 and negated; no args","confidence":"medium"}
+{"address":"14049D690","guess":"arg 0: int; returns int from a lookup on self's client data via FUN_1409c18a0; script error unless self has client data","confidence":"low"}
+{"address":"140497C10","guess":"arg 0: string; only 'gameskill' is accepted, returns the g_gameskill dvar formatted as a string; other names are a script error","confidence":"medium"}
+{"address":"140B0D740","guess":"returns array of other in-game clients whose mask at +0x4d10 has self's int at +0x1ac bit set, excluding self; no args","confidence":"low"}
+{"address":"140B03B40","guess":"returns float at offset 0x1c8 of self's client or entity struct; script error and 0 when none; no args","confidence":"low"}
+{"address":"140B4CFD0","guess":"for self's turret: unless optional int arg 0 is nonzero and turret flag 0x20 is set, clears the entity linked in the turret slot; no return","confidence":"low"}
+{"address":"140B0D4B0","guess":"script error unless dvar camera_thirdPerson is on; otherwise calls a camera routine on self's client and pushes an empty float; no args","confidence":"low"}
+{"address":"140AF2C20","guess":"on a path node ref: returns array of tag strings from node flags 0x200, 0x400, 0x800 (last is 'right'); error on a bad node; no args","confidence":"medium"}
+{"address":"14042FAD0","guess":"on a script_vehicle (errors otherwise): if it holds a linked entity at ushort +0x164, unlinks it via FUN_140b516b0; no args","confidence":"low"}
+{"address":"14049B530","guess":"arg 0: one int; returns int 0/1 from FUN_14047c740 on self's sub-object at +0x198; error if missing or arg count is not 1","confidence":"low"}
+{"address":"140B0F250","guess":"returns int from FUN_1405d0f00 on self client's field at +0x4cc4; no args; error if no client","confidence":"low"}
+{"address":"140B0E220","guess":"returns 1 if self passes two checks against client 0 values (FUN_140446f90, FUN_14044e280), else 0; error if client 0 has no data","confidence":"low"}
+{"address":"140B08480","guess":"arg 0: string name; returns int 1 if that name's bit is set in self's bit array at +0x1f64; error if the name is unknown","confidence":"medium"}
+{"address":"1403E29E0","guess":"returns int from FUN_1403df640 on self's sub-object at +0x198 and a client (optional arg 0); pushes 0 first when no client, then pushes again","confidence":"low"}

@@ -1,0 +1,3 @@
+{"address":"1400A7490","name":"Archetype_IsAssetLoaded","evidence":[{"kind":"caller","name":"GScr_archetypeassetloaded"}],"reason":"Returns whether the archetype tree entry for the key holds a non-null loaded asset pointer."}
+{"address":"14040AC70","name":"Scr_GetUniqueEntity","evidence":[{"kind":"callee","name":"Scr_ErrorInternal"},{"kind":"caller","name":"GScr_getent"}],"reason":"Finds the single entity matching a field value, pushes it to script, and errors if a second match exists."}
+{"address":"14040AD60","name":"Scr_CollectMatchingEntities","evidence":[{"kind":"callee","name":"Scr_ErrorInternal"},{"kind":"caller","name":"GScr_getentarray"}],"reason":"Walks the entity table and pushes every entity matching a field value into the script array."}

@@ -3,6 +3,7 @@
 #include "owner_cheats.hpp"
 #include "owner_cheats_policy.hpp"
 #include "owner_cheats_crypto.hpp"
+#include "paris_zlimit.hpp"
 #include "auth.hpp"
 #include "network.hpp"
 #include "party.hpp"
@@ -370,6 +371,7 @@ namespace owner_cheats
                     else console::info("[Owner cheats] local_allowed=%d\n", client_allowed());
                 });
                 if (!configured) return;
+                if (dedicated) paris_zlimit::owner_check = server_allowed;
                 if (dedicated)
                 {
                     command::add_sv("tp", [](int slot, const command::params_sv& args) { teleport(slot, args, false); });

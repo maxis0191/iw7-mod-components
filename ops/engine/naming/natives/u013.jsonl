@@ -1,0 +1,15 @@
+{"address":"140470930","guess":"reads three values (args 0 to 2) and passes them with self to unnamed helper FUN_14046b920; no direct world effect visible","confidence":"low"}
+{"address":"14047FDB0","guess":"takes two sound alias names (args 0,1); each non-empty one is checked and registered as a config string, indices stored on self at 0x374/0x376","confidence":"medium"}
+{"address":"140497160","guess":"takes one int (arg 0) and stores it in self's client state at offset 0x60; script error when no argument is given","confidence":"medium"}
+{"address":"140B0F2B0","guess":"takes two strings (args 0,1); each non-empty one is set as a nameplate, the returned id plus 1 is stored on the player at 0x4c7c/0x4c80","confidence":"medium"}
+{"address":"140B578F0","guess":"takes a float fraction (arg 0, clamped to 1.0) and sets self's int at 0x1e0 to that fraction of a maximum read from the player state","confidence":"medium"}
+{"address":"140B074E0","guess":"takes one constant string, matches it against a table of 7 entries and stores the matching index 0 to 6 in the player state at 0x864","confidence":"medium"}
+{"address":"14049D7D0","guess":"takes an int (arg 0) and an entity from a ref; converts the entity number and calls unnamed FUN_1409c25b0 with the int","confidence":"low"}
+{"address":"140B17700","guess":"takes a type-1 selector for a 0x30-byte slot table; when the local client entity has data, clears the slot, sets kind 3 and stores an int","confidence":"low"}
+{"address":"140B4DC00","guess":"stores arg 0 (32-bit value) at offset 0x4c of the turret slot self uses; script error when self has no turret slot","confidence":"medium"}
+{"address":"140473F20","guess":"takes one value (arg 0) and passes it with the client sub-struct at 0x11f0 to unnamed FUN_140ade950; error flag when byte 0x1d52 is set","confidence":"low"}
+{"address":"140B3BAF0","guess":"takes 2 or 3 args; arg 1 string is looked up (-1 errors); with 2 args sends a 'mb' server command to self's client with arg 0 text, the index and a float","confidence":"low"}
+{"address":"140B3E650","guess":"takes two strings: arg 0 an audio zone name, arg 1 looked up to an index (-1 errors); sends a partial audio zone message for self","confidence":"medium"}
+{"address":"140B3F340","guess":"takes strings args 0 and 1 and a value from arg 2; looks up arg 0 to an index and sends a partial audio zone message for self with the arg 2 value","confidence":"low"}
+{"address":"140473A50","guess":"takes a vector (arg 0) and stores it in self's client state at 0x1c38 to 0x1c40 with a set flag at 0x1c34; calls unnamed FUN_1404540f0 when it changed","confidence":"medium"}
+{"address":"140B39590","guess":"takes an entity (arg 0); finds self's map entity index (error if missing) and passes it with arg 0 to unnamed FUN_140bf95b0, probably a binding","confidence":"low"}

@@ -1,0 +1,13 @@
+{"string_addr":"1414D3340","what":"local client slots in use at once","value":null}
+{"string_addr":"1414DC131","what":"raw file size limit in bytes from the caller buffer","value":null}
+{"string_addr":"1414F3580","what":"entity handles in use at once","value":null}
+{"string_addr":"1414F3A21","what":"disconnected path entries in the pool","value":null}
+{"string_addr":"1414F3A21","what":"disconnected path entries in the pool","value":null}
+{"string_addr":"1414F39F9","what":"path nodes in the loaded map","value":null}
+{"string_addr":"1414F9BF1","what":"server client slots for saved history state","value":null}
+{"string_addr":"141506290","what":"task sets that can exist at once","value":null}
+{"string_addr":"141508F20","what":"skeleton instances (DObjs) in use at once","value":null}
+{"string_addr":"141508F20","what":"skeleton instances (DObjs) in use at once","value":null}
+{"string_addr":"141508F20","what":"skeleton instances (DObjs) in use at once","value":null}
+{"string_addr":"14150C6A1","what":"replicated scriptable parts a map may hold","value":null}
+{"string_addr":"14150DCE9","what":"characters in one file path","value":null}

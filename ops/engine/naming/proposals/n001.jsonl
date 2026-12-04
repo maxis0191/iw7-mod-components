@@ -1,0 +1,8 @@
+{"address":"146B39880","name":"sv_snapshotBufferCount","evidence":[{"func":"140C68A00"},{"func":"140C65DC0"}],"reason":"Set from snapshot config as a ring size; readers take index modulo it over 0x4ba0-byte slots."}
+{"address":"144E6ECC2","name":"nav_linkListHead","evidence":[{"func":"140439450"},{"func":"1404396C0"}],"reason":"Head index of the nav link list, -1 terminated; destroy and walk loops start from it."}
+{"address":"144E4F4B2","name":"nav_volumeListHead","evidence":[{"func":"1405EADB0"},{"func":"1404441C0"}],"reason":"Head index of the nav volume list in a 0x268-byte pool; alloc sets it, lookups walk from it."}
+{"address":"146B183B8","name":"scr_stackBase","evidence":[{"func":"140C0C8F0"},{"func":"140C0A1D0"}],"reason":"Script VM stack base; init sets it, Scr_PushValue compares the top pointer against it for overflow."}
+{"address":"1483E8E50","name":"r_multiGPUDvar","evidence":[{"func":"140DF62C0"},{"func":"140E04FB0"}],"reason":"Dvar handle for r_multiGPU: registered at init, set by GPU count detection."}
+{"address":"145B96270","name":"g_perSlotPoolBase","evidence":[{"func":"140AB8250"},{"func":"140AB2DA0"}],"reason":"Pool base pointer; allocated with a per-slot stride of 0x2060 and indexed by slot number."}
+{"address":"1453E3098","name":"r_gpuVisibleProbesBuf","evidence":[{"func":"1409F0DC0"},{"func":"140A2D780"}],"reason":"Current gpuVisibleProbes buffer pointer; probe create and stream routines swap it with the view buffer."}
+{"address":"1452A80B8","name":"g_fastfileLoadPhase","evidence":[{"func":"1409E9360"},{"func":"1409E8960"}],"reason":"Two-state load phase flag for fastfile loading; set to 1 or 2 in the load path, advanced from 1 to 2 later."}

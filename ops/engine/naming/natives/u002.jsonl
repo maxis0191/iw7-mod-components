@@ -1,0 +1,9 @@
+{"address":"140480280","guess":"no args; sets status bit 1 at +0x18 on the object linked at self+0x170; errors on a bad entity","confidence":"low"}
+{"address":"140B386B0","guess":"no args; errors unless self is a trigger_damage entity; then sets flag 0x2000 in self's flags word at +0x1c8","confidence":"medium"}
+{"address":"14047FED0","guess":"arg 0: int; sets a boolean on self's player state at +0x6b79, non-zero means true","confidence":"medium"}
+{"address":"140B07030","guess":"no args; clears flag 0x8000 in the word at +0x88c of self's player state","confidence":"medium"}
+{"address":"14046FCF0","guess":"optional arg 0: int (default 0); passes it as a bool to a self client routine, forced true when client byte +0x1328 is set","confidence":"medium"}
+{"address":"14046FD70","guess":"optional arg 0: int (default 0); passes it as a bool to a self client routine, without the forced-true check of its pair","confidence":"medium"}
+{"address":"14049A700","guess":"arg 0: int; sets or clears flag 0x2 in self's word at +0x1cc; errors if self has no player state","confidence":"medium"}
+{"address":"14042F900","guess":"no args; self must be a script_vehicle; tears it down through a virtual call and two helpers, likely removal","confidence":"low"}
+{"address":"140470A90","guess":"args: vector 0, vector 1, int 2 mode, vector 3, float 4, int 5, int 6 clamp flag; returns a clamped view-angle vector for self","confidence":"low"}

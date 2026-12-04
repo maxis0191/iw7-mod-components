@@ -1,0 +1,26 @@
+{"address": "1404ADDA0", "verdict": "agree", "note": "Waits while the local server busy flag is set (sleeps if param 0), then returns whether the second flag is clear."}
+{"address": "1404ECD60", "verdict": "agree", "note": "Stores an int in a LUI model slot as type 2 and notifies only when the value changes."}
+{"address": "140550EC0", "verdict": "unsure", "note": "Loops the entity list and calls an unnamed helper per entity; visibility or solidity is not shown in this function."}
+{"address": "1405B0750", "verdict": "agree", "note": "Returns a feature mask from front-end state (0 when front end is active) and the active game mode."}
+{"address": "1405B1440", "verdict": "agree", "note": "Copies a 32-byte DDL state by index from a cache when enabled, otherwise via a fresh lookup."}
+{"address": "1405EDE40", "verdict": "agree", "note": "Finds the entry for an id and picks a variant index by random roll over cumulative weights."}
+{"address": "1406AD550", "verdict": "agree", "note": "Applies typed bindings (int, float, string, string-table, flag) to LUI models from a path."}
+{"address": "1406F4720", "verdict": "agree", "note": "Clears the two seated conditional bits when both feature checks pass."}
+{"address": "1406F5C50", "verdict": "agree", "note": "Sets or clears the on-wall conditional bit when the feature checks pass."}
+{"address": "140715F10", "verdict": "agree", "note": "Scans up to 15 slot indices for a 16-byte weapon key; returns its list position or -1."}
+{"address": "14071BDF0", "verdict": "agree", "note": "Clears viewmodel anim flags and timers in both slot blocks, then rebuilds the weapon anim arrays."}
+{"address": "14073BCE0", "verdict": "agree", "note": "Returns the weapon ref when weapon and variant are valid, otherwise a fallback entry."}
+{"address": "140749BA0", "verdict": "agree", "note": "Checks a weapon ref against weapon-def limits and slot counts; returns whether it can be given."}
+{"address": "14074E380", "verdict": "agree", "note": "Sets a weapon's ammo stock in its slot table, allocating a new slot when the key is missing."}
+{"address": "1409CC2F0", "verdict": "agree", "note": "Returns the client slot record when the server runs and the slot is active, else a dummy record."}
+{"address": "1409CC340", "verdict": "agree", "note": "Copies address and identity fields of an active client slot into the caller buffer; returns success."}
+{"address": "140AEDE50", "verdict": "disagree", "note": "Returns one candidate object passing distance and trace checks, not a list of zones.", "better": "Zone_FindNearestUsable"}
+{"address": "140AF5BF0", "verdict": "agree", "note": "Transforms the point in place by the zone's stored 3x4 matrix, looked up from the object's zone index."}
+{"address": "140B19D30", "verdict": "agree", "note": "Adds ammo up to the weapon maximum, split across clip and stock pools; the caller is not verified here."}
+{"address": "140B4FC60", "verdict": "agree", "note": "Maps a script entity ref to its g_entities slot and raises a script error on a bad or unused entity."}
+{"address": "140B50A80", "verdict": "agree", "note": "Reads a script argument by omnvar value type (bool, time, int, range-checked int) and stores it in the slot."}
+{"address": "140B61850", "verdict": "agree", "note": "Clears a script model's pending anim state and releases its bound object when one was set."}
+{"address": "140B62340", "verdict": "agree", "note": "Builds an entity trajectory moving linearly to a target over a duration, with optional accel and decel."}
+{"address": "140B6B6E0", "verdict": "agree", "note": "Stores a client's spawn weapon, then applies it or sends it on depending on the client state."}
+{"address": "140B8E0D0", "verdict": "agree", "note": "Drains queued input and video events; routes input to hooks and command text, sets vid cvars, else errors."}
+{"address": "140BB4040", "verdict": "agree", "note": "Writes up to 64 bits into the msg buffer at its bit position, setting overflow when full."}

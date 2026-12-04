@@ -1,0 +1,3 @@
+{"address":"140444230","name":"Nav_FindVolumeById","evidence":[{"kind":"caller","name":"GScr_createnavlink"}],"reason":"Scans the nav volume list for the entry whose id matches the argument, or returns the pool end when it is null."}
+{"address":"14099E7F0","name":"CG_GameMessagePrintFiltered","evidence":[{"kind":"caller","name":"CG_Utils_GameMessage"}],"reason":"Drops game message types suppressed by the cl_noprint and cl_lessprint dvars, then prints the rest."}
+{"address":"140ADABD0","name":"Sentient_CachedCanSee","evidence":[{"kind":"caller","name":"PlayerCmd_cansee"}],"reason":"Returns a visibility result cached for the current game time, recomputing it only when the cache is stale."}

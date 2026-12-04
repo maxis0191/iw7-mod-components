@@ -1,0 +1,4 @@
+{"string_addr":"1415CFC98","what":"values returned by one table unpack call","value":null}
+{"string_addr":"1415D0200","what":"call stack levels visible to a lookup","value":null}
+{"string_addr":"1415D0270","what":"call stack levels visible to a set-local call","value":null}
+{"string_addr":"1415D2F28","what":"instructions spanned by one control jump","value":null}

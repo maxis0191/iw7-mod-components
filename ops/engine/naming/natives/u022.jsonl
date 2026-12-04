@@ -1,0 +1,15 @@
+{"address": "14042B200", "guess": "sets a script vehicle's mode from string arg 0 (three named modes, the default one maps to 0); writes flag bits 0x400 or 0x800 on it", "confidence": "medium"}
+{"address": "14042B340", "guess": "returns a const string naming a script vehicle's current mode (field 0x8d8): spline for 2, follow for 3, two other names for 0 and 1", "confidence": "medium"}
+{"address": "1403E2110", "guess": "fires a shot from self: arg 0 string, args 1-2 vectors, arg 3 float >= 0 (default 1), arg 4 vector or entity, args 5-6 bools, arg 7 weapon name, arg 8 bool", "confidence": "low"}
+{"address": "140B35930", "guess": "sets or clears flag bit 0x20 on an object of self from int arg 0 (nonzero sets it); errors if the object is missing", "confidence": "low"}
+{"address": "140B40590", "guess": "shows the tutorial message: stores string arg 0 on the player at +0x2e4 and sets the ui_tutorial_message_show omnvar to 1 for that client", "confidence": "medium"}
+{"address": "140B41530", "guess": "hides the tutorial message: optional int arg 0; nonzero clears the stored text field, otherwise sets ui_tutorial_message_show omnvar to 0", "confidence": "medium"}
+{"address": "14042A980", "guess": "returns int 1 if a script vehicle's state field at 0x230 is 1, else 0; no args", "confidence": "medium"}
+{"address": "140B03400", "guess": "returns int 1 or 0 from a check on self's object (FUN_14004a120); no args", "confidence": "low"}
+{"address": "140B41DC0", "guess": "shows a HUD warning for self: string arg 0 is a key in hudwarnings.csv; its number is passed to UI_SetHudWarning with show 1", "confidence": "high"}
+{"address": "140B42630", "guess": "hides the HUD warning for self: calls UI_SetHudWarning(0,0); no args", "confidence": "high"}
+{"address": "14042C9F0", "guess": "sets an aircraft's weapon: string arg 0 is a full weapon name; if it differs from the current one, assigns it to the aircraft slot", "confidence": "medium"}
+{"address": "14042CB80", "guess": "sets flag 0x4000 on an aircraft self from int arg 0: zero turns it on, nonzero turns it off", "confidence": "medium"}
+{"address": "14042CBE0", "guess": "precaches a vehicle: string arg 0 is the vehicle name; stores its index on self's vehicle state at 0x220 and in entity word 0x54 above bit 6", "confidence": "medium"}
+{"address": "140B3D850", "guess": "stores at self+0x270 the key code bound to arg 0: a key name gives its active binding, otherwise the binding for a command name", "confidence": "low"}
+{"address":"140B3FD70","guess":"stores int arg 0 as a byte at self+0x3f6 if it is 1 to 255, otherwise stores 0; no return value","confidence":"medium"}

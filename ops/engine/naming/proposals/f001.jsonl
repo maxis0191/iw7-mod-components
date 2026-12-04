@@ -1,0 +1,5 @@
+{"struct":"gentity_s","offset":"0x20","name":"origin","type":"vec3_t","evidence":[{"func":"140AE2A00","disp":"0x20"}],"reason":"Read as the local origin vec3; written out as world origin when parentNum is none, else transformed by the parent matrix."}
+{"struct":"gentity_s","offset":"0x38","name":"attachEntNum","type":"unsigned __int16","evidence":[{"func":"140AF5BF0","disp":"0x38"}],"reason":"Entity index (0 = none) whose transform matrix is applied to the origin in this function."}
+{"struct":"gentity_s","offset":"0x3A","name":"parentNum","type":"short","evidence":[{"func":"140AE2A00","disp":"0x3A"}],"reason":"Parent entity number; 0x7FE/0x7FF (none) means no parent transform is applied."}
+{"struct":"gentity_s","offset":"0x168","name":"freeTime","type":"int","evidence":[{"func":"140417120","disp":"0x168"}],"reason":"gameTime at which the entity was freed; G_AllocEntity reuses it only after a minimum delay."}
+{"struct":"gentity_s","offset":"0x310","name":"nextFree","type":"void*","evidence":[{"func":"140417120","disp":"0x310"}],"reason":"Next entity in the free list; G_AllocEntity pops the head and clears this link."}

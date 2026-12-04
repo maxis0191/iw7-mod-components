@@ -1,0 +1,1 @@
+{"struct":"gentity_s","offset":"0x1E0","name":"health","type":"int","evidence":[{"func":"140C2B9A0","disp":"0x1E0"}],"reason":"Target entity's int at 0x1E0 must be above 0 before the use or attack check continues: a live-value test, health."}

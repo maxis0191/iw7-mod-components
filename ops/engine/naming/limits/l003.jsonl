@@ -1,0 +1,20 @@
+{"string_addr":"1414A6661","what":"highest primary index of a customization asset","value":65534}
+{"string_addr":"1414A6661","what":"highest primary index of a customization asset","value":65534}
+{"string_addr":"1414A6741","what":"highest secondary index of a customization asset","value":65534}
+{"string_addr":"1414A6511","what":"customization assets of one type that fit in memory","value":null}
+{"string_addr":"1414A6661","what":"highest primary index of a customization asset","value":65534}
+{"string_addr":"1414A6741","what":"highest secondary index of a customization asset","value":65534}
+{"string_addr":"1414A7C21","what":"transient nodes in the main node buffer","value":3000}
+{"string_addr":"1414A7C21","what":"transient named entries in the second buffer","value":384}
+{"string_addr":"1414A94E1","what":"client tags a server can register","value":64}
+{"string_addr":"1414A94E1","what":"player head icons","value":15}
+{"string_addr":"1414A94E1","what":"hint strings","value":255}
+{"string_addr":"1414A94E1","what":"materials that can be registered","value":350}
+{"string_addr":"1414A94E1","what":"models precached at once","value":2048}
+{"string_addr":"1414A94E1","what":"rumble definitions","value":128}
+{"string_addr":"1414A94E1","what":"shellshock definitions","value":32}
+{"string_addr":"1414A94E1","what":"suit definitions","value":32}
+{"string_addr":"1414A94E1","what":"vehicle definitions","value":32}
+{"string_addr":"1414A9729","what":"navmeshes loaded at once","value":4}
+{"string_addr":"1414B7EF1","what":"animations in one anim tree for the shadow map","value":4000}
+{"string_addr":"1414B7DA1","what":"transition or event anim length in milliseconds","value":null}

@@ -42,6 +42,51 @@ Names and notes go to `ops/engine/knowledge/engine-knowledge.json` (committed: o
 bytes). Every other command shows them at once; the Ghidra project gets the names at the next `analyze` step.
 Commit the file with your work. A name already used at another address is refused (`--replace` moves it).
 
+## Naming at scale: worklist, proposals, verifier
+
+Decompilation is complete (295,016 of 295,050 functions; the 34 that failed are two huge ones and 32 protector stubs).
+What is missing is meaning: of 295 k functions about 4.7 k had real names. Names are proposed by helper agents, but only
+a checker decides what enters `engine-knowledge.json`.
+
+```
+python -B ops/engine/naming/worklist.py --out <batch dir> --skip 100 --limit 400 --batch 25   # unnamed functions with a readable string, most called first
+python -B ops/engine/naming/verify_proposals.py ops/engine/naming/proposals/*.jsonl            # read-only report
+python -B ops/engine/naming/verify_proposals.py ops/engine/naming/proposals/*.jsonl --merge all
+```
+
+A proposal is one JSON line: `{"address","name","evidence":[{"kind":"string","addr"} | {"kind":"callee"|"caller","name"}],"reason"}`.
+The verifier refuses: an address that is not an unnamed function start, a name already used, a generic or malformed name, a
+name in the reserved builtin families (`GScr_`, `PlayerCmd_`, `LUI_CoD_LuaCall_`, ...: the builtins atlas reads them), and any
+evidence that is not in the `refs` or `calls` tables. `grounded` means the name shares a word with its evidence; `semantic`
+means the evidence is true but the name rests on reading the code (spot-read these). The proposals folder holds names,
+addresses and evidence addresses only, no game text. Batch files (with string texts) are made in a scratch folder.
+
+Measured 30 Nov 2026 (Haiku 5.5 workers, one batch of 25 functions each, about 60 s and 110 k tokens per batch): about 150 naming batches
+and 40 reviewer batches ran. The knowledge file went from 35 to about 1,750 names; a second, independent reviewer judged the code-read
+names: 94% agree, 5% unsure, 1% disagree (those were renamed or removed). The yield per batch falls from 20 names (functions with an error
+string) to 3 (helpers with no string): what is left needs a person or a stronger model. Havok reflection registrations (about 1,400
+functions) are filtered out of the worklists on purpose.
+
+Lanes beside plain naming (same pattern: worklist, helper proposals, checker, merge):
+
+| Lane | Tool | Output |
+| --- | --- | --- |
+| Reviewer | `apply_reviews.py` over `reviews/*.jsonl` | `review: agree/unsure` on each name; `disagree` renames or removes it |
+| Structure fields | `fieldlist.py`, `verify_fields.py --min-evidence 2` | `fields` in the knowledge file; `engine.py struct gentity_s` prints them. A field needs two different functions that index entities by 0x3F8 and use that displacement |
+| Capacity limits | `limits_tool.py` | `docs/ENGINE-LIMITS.md` (166 limits, value checked against the guard constants) |
+| Script natives | `ops/engine/script_api.py` | `docs/SCRIPT-API.md` (argument and result kinds of 2,155 natives, 1,581 with a recovered signature) |
+| Name index | `names_index.py` | `docs/ENGINE-NAMES.md` |
+| Console variables | `ops/engine/dvars_doc.py`, `naming/dvar_globals.py` | `docs/ENGINE-DVARS.md` (2,577 dvars with type, default, range); each dvar handle global is named `dvar_<name>` |
+| Lua UI natives | `ops/engine/lui_api.py` | `docs/LUI-API.md` (873 natives, argument count and result kind) |
+| Unknown script natives | `naming/unknown_natives.py` | `docs/UNKNOWN-NATIVES.md`: 516 natives whose script name is unknown (`_meth_XXXX`), each with a helper's reading of what it does and a confidence; guesses, not proofs |
+| Script string ids | `naming/script_strings.py` | about 1,500 globals named `scr_str_<text>` (the ids used by notify/waittill); the three initialiser functions are `Scr_InitGlobalStrings*` |
+| Asset handle globals | `naming/asset_globals.py` | `mat_<name>`, `font_<name>`, `snd_<name>` globals from `Material_RegisterHandle`, `R_RegisterFont` and sound alias lookups |
+| Debugger symbols | `ops/engine/export_symbols.py` | `ops/engine/symbols/`: csv, x64dbg labels (RVA from 0x140000000), Ghidra and IDA name files; names and addresses only |
+
+The checker resolves names given as evidence through the knowledge file too (a name that is only in the knowledge file is not in the
+database). Known faults of this method: a name is a reading of the code, not proof; only the evidence it cites is checked. Names inside
+`PlayerCmd_`, `GScr_`, `LUI_CoD_LuaCall_` are reserved for the real script and Lua entry points and refused for helpers.
+
 ## MCP tools for agents
 
 `ops/engine/engine_mcp.py` is a standard-library MCP server (stdio) whose tools are the commands above (find, at,

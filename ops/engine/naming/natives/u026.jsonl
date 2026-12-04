@@ -1,0 +1,15 @@
+{"address":"1404705F0","guess":"sets a 16-bit field at player state +0x1ef0 from a value computed from the player's client data; takes no args","confidence":"low"}
+{"address":"1403E0760","guess":"returns the vector at player state +0x18b0, or undefined when the fields at +0x1878 and +0x1890 are both empty; no args","confidence":"medium"}
+{"address":"140B445D0","guess":"returns a constant string naming the player's jump phase, chosen by the int at state +0x524; no args","confidence":"low"}
+{"address":"140B46FC0","guess":"returns a float in seconds: weapon named by string arg0, mode from string arg1 (3 keywords), value in ms times 0.001","confidence":"medium"}
+{"address":"140497930","guess":"calls a player-side function on the entity with const string arg0 and optional vector arg1 and object arg2; returns nothing","confidence":"low"}
+{"address":"1403E2820","guess":"returns an array of entity refs from a player-state list (up to 256), filtered by optional int arg0","confidence":"low"}
+{"address":"1403E2500","guess":"returns an object with position and entity fields for the player's current trace hit if one exists, else undefined; no args","confidence":"low"}
+{"address":"140480A10","guess":"sets or clears flag bit 8 in the player's flags at +0x18 from int arg0: nonzero sets, zero clears","confidence":"medium"}
+{"address":"140B45190","guess":"adds entity arg0 (a non-player not in two stored slots) to the player's tracked set at +0x4d4, else script error","confidence":"low"}
+{"address":"140B45880","guess":"resets the player's tracked-entity set at +0x4d4; no args; pairs with the native that adds to it","confidence":"low"}
+{"address":"140497F30","guess":"takes 4 args: two strings converted to ids as in the weapon-time native, then two ints; stores them in player state","confidence":"low"}
+{"address":"1403E07D0","guess":"sets the player's controller mode: int arg0 false disables; else name args (soldier, soldier_boost) build a mode mask","confidence":"medium"}
+{"address":"140499A60","guess":"for entity type 0x1d only: int arg0 nonzero sets bit 0 and clears bit 1 of flags +0x54; zero clears bit 0 of +0x54","confidence":"medium"}
+{"address":"140499AB0","guess":"for entity type 0x1d only: int arg0 nonzero sets bit 1 and clears bit 0 of flags +0x54; zero clears bit 1; sibling of the one above","confidence":"medium"}
+{"address":"140498280","guess":"clears the player's tracked sets at +0x4d4 and +0x540; no args; the reset that pairs with the add and the id-set natives","confidence":"low"}

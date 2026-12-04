@@ -1,0 +1,26 @@
+{"address":"140066260","verdict":"agree","note":"Per-client array indexed by client, then stance 0/1/2-3 selects a fixed block offset."}
+{"address":"1400A7490","verdict":"agree","note":"Key lookup in a tree returning whether the stored pointer is non-null; archetype domain comes from the caller only."}
+{"address":"140119190","verdict":"agree","note":"Gets the local client entity, copies origin, adds weapon and angle offsets via AngleVectors."}
+{"address":"1401194B0","verdict":"agree","note":"vsprintf into a 512-byte buffer then Com_Error with code 1 (fatal)."}
+{"address":"14011DF00","verdict":"agree","note":"Suffix dispatch: string via SL_FindString, range as float, else angle parse helper."}
+{"address":"14017CA90","verdict":"agree","note":"Returns per-player or global omnvar slot address for an index, chosen by a descriptor flag."}
+{"address":"1402A7F00","verdict":"agree","note":"Loop reading entity indices and fields from the save stream, Com_Error at 0x800 entities."}
+{"address":"1402C1C30","verdict":"agree","note":"Projects a world target to screen and keeps the entity index within a distance-scaled radius."}
+{"address":"140346B40","verdict":"agree","note":"Copies four 0x80-byte zone slots from the save block, then unloads fastfile zones by flags."}
+{"address":"14037BC40","verdict":"agree","note":"Pushes session xuid to Lua only when the user is registered with the session."}
+{"address":"1403D8490","verdict":"agree","note":"Reads indexed 0x40-byte records from the save stream, Com_Error past 0x500."}
+{"address":"1403FAF30","verdict":"unsure","note":"Code syncs origin, angles and a field from a table indexed by entity field; cover-wall meaning not shown."}
+{"address":"1404008B0","verdict":"agree","note":"Decodes packed light values: three compressed components, two byte colours, three uints. Reason text miscounts components."}
+{"address":"14040AC70","verdict":"agree","note":"Finds the single matching entity, pushes it, and errors on a second match."}
+{"address":"14040AD60","verdict":"agree","note":"Walks the entity table and pushes every entity matching a field value into script."}
+{"address":"1404179D0","verdict":"unsure","note":"Takes a free 0x910-byte slot from a 64-entry pool; vehicle meaning is not shown by the code."}
+{"address":"14046E4C0","verdict":"agree","note":"Stores pitch and yaw on player state and derives forward, right and up vectors."}
+{"address":"140476190","verdict":"agree","note":"Maps a script entity object to its game entity, script error when the slot is invalid."}
+{"address":"1404764B0","verdict":"agree","note":"Extends a move by 30 units and tests whether it crosses any navigation boundary edge."}
+{"address":"140476670","verdict":"agree","note":"Traces a move using plus and minus 72 height offsets and returns whether the move is allowed."}
+{"address":"140477160","verdict":"unsure","note":"Spawns a player-linked entity of type 6 with model and flags; drone identity is not shown in the code."}
+{"address":"14047A1C0","verdict":"agree","note":"Stores turret entity on the player and sets its in-use flag if the use check passes, else clears."}
+{"address":"14047CA50","verdict":"agree","note":"Starts or updates the prone timer and stance state, then runs the stance transition."}
+{"address":"14047CBD0","verdict":"agree","note":"Ends the prone timer and stores the negated stance value."}
+{"address":"14048F9C0","verdict":"agree","note":"Reads fixed ranges of config strings from a stream and sets each via SV_SetConfigString."}
+{"address":"1404958C0","verdict":"unsure","note":"Reads script anim arguments and calls a helper; the relative meaning comes from the script name, not the body."}

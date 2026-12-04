@@ -1,0 +1,14 @@
+{"address":"140499330","guess":"sets an int field at offset 0x4d4 of the self player state from int arg 0; errors unless exactly one arg","confidence":"medium"}
+{"address":"14049BD80","guess":"turret: sets bit 0x2000000 of the turret slot flags of self when int arg 0 is nonzero, clears it otherwise","confidence":"medium"}
+{"address":"14049BE30","guess":"turret: sets bit 0x4000000 of the turret slot flags of self when int arg 0 is nonzero, clears it otherwise","confidence":"medium"}
+{"address":"1403E0B40","guess":"returns an int: byte at 0x1334 of self player state, forced to 0 when the linked object at 0x2b0 exists; no args","confidence":"low"}
+{"address":"1403E0BC0","guess":"returns a vector: self point at 0x14c/0x150/0x154 moved by float arg 0 in x and y, if FUN_140adf620 accepts it; else nothing","confidence":"medium"}
+{"address":"140470830","guess":"stores float arg 0 at offset 0x1f78 of the client record of entity self and sets its byte flag at 0x1f7c to 1","confidence":"medium"}
+{"address":"140563280","guess":"takes int arg 0 and vector arg 1; on self of type 0x1b runs three checks then FUN_14056cb20 with int!=0 and the vector","confidence":"low"}
+{"address":"140B0ED60","guess":"takes arg 0 and an optional int arg 1 choosing a variant of FUN_14044ea00 on self; errors if its count differs from FUN_140b4f810","confidence":"low"}
+{"address":"140B365F0","guess":"returns a float: field at offset 0x40 of self sub-object found by FUN_140413d70; errors when that object is missing; no args","confidence":"medium"}
+{"address":"140B37830","guess":"returns a vector: the muzzle angles of self current weapon (fallback weapon if none) via Weapon_GetMuzzlePosAngles; no args","confidence":"medium"}
+{"address":"140B3A260","guess":"returns a float: field at 0x8ec of the object at 0x188 of self sub-object, only when a flag at 0x3b8 is set; errors otherwise; no args","confidence":"low"}
+{"address":"140B3A630","guess":"returns an int: FUN_14005ce90 result for self sub-object and FUN_14041bba0 value; errors when sub-objects are missing; no args","confidence":"low"}
+{"address":"140B5FF20","guess":"sets or clears bit 0x4 of flags at 0x5c of self when int arg 0 is nonzero; self must be type 6 model, origin, weapon, light or vehicle","confidence":"medium"}
+{"address":"140C45B50","guess":"returns an int: result of FUN_140c22690 on FUN_140c23430 of self, only when the FUN_140c3bcd0 check passes; errors otherwise; no args","confidence":"low"}

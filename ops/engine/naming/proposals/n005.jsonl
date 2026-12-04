@@ -1,0 +1,6 @@
+{"address": "143F2C830", "name": "g_vehicleSlotArray", "evidence": [{"func": "1404179D0"}, {"func": "14041A280"}], "reason": "Array of 64 vehicle slots, 0x910 bytes each; Vehicle_AllocSlot scans it for a free slot and clears it."}
+{"address": "143F9B880", "name": "g_slotEntryCount", "evidence": [{"func": "140438FF0"}, {"func": "140439790"}], "reason": "Live entry count of the 0xA0-byte table at DAT_143f9b380; the removal function compacts it and decrements."}
+{"address": "144013BE8", "name": "r_monitorEntries", "evidence": [{"func": "1404B3E90"}, {"func": "1404B2E50"}], "reason": "Pointer to 0x100-byte per-monitor records, allocated in R_SelectMonitor and freed at renderer shutdown."}
+{"address": "144E1D590", "name": "g_dbTechsetEntryCount", "evidence": [{"func": "1405DDB50"}, {"func": "1405DDCE0"}], "reason": "Entry count of the 0x18-byte hashed table filled by the techsets loader; reset by DB_LoadTechsets."}
+{"address": "144E1D250", "name": "g_dbLiveEntryCount", "evidence": [{"func": "1405DD070"}, {"func": "1405DBF20"}], "reason": "Live entry count of the 16-byte table at DAT_144e1ba50; FUN_1405dd070 compacts out entries in state 0 or 3."}
+{"address": "145AAC250", "name": "g_lookupIndex", "evidence": [{"func": "140A9CF80"}, {"func": "140A9E5C0"}], "reason": "Rolling cursor into a float table of 16361 entries; it wraps to 0 at 0x3FE9 on each step."}

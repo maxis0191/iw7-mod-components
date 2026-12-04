@@ -1,0 +1,20 @@
+{"string_addr":"14143AAE1","what":"gestures loaded at once","value":255}
+{"string_addr":"14143B959","what":"archived omnvars in the omnvar table","value":63}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C4D9","what":"unique spaceship vehicles loaded at once","value":16}
+{"string_addr":"14143C879","what":"spaceship targets loaded at once","value":14}
+{"string_addr":"14144C1F8","what":"vision settings per cinematic scene","value":3}
+{"string_addr":"14144C280","what":"dof settings per cinematic scene","value":2}
+{"string_addr":"14144C3B8","what":"fov settings per cinematic scene","value":3}
+{"string_addr":"14144C338","what":"sound cues per cinematic scene","value":5}
+{"string_addr":"14144C1F8","what":"vision settings per cinematic scene","value":3}
+{"string_addr":"14145B5C9","what":"entities restored by a game load","value":2047}
+{"string_addr":"1414600B0","what":"animated bone pool size in bytes","value":1048561}
+{"string_addr":"141464960","what":"compressed packet message size in bytes","value":2048}
+{"string_addr":"141465AE0","what":"operand stack depth in cinematic levels parser","value":7}
+{"string_addr":"1414679E1","what":"pending fastfile entries","value":373}
+{"string_addr":"1414679E1","what":"pending fastfile entries","value":373}

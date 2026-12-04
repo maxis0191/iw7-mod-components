@@ -6,21 +6,21 @@ $ErrorActionPreference='Stop'
 # preserved and refused. See docs/VOICE.md.
 
 function Get-IW7VoiceRelayPin {
-    # The relay is the local feature/voice-chat commit fbf1753 on auroramod
-    # develop 85ada7c. The patch file in ops/voice-relay is its durable copy
-    # (git format-patch -1 fbf1753 --no-signature). A rebase, a new commit or a
+    # The relay is commit 1560596 on maxis0191/iw7-mod fix/voice-chat,
+    # based on auroramod develop 57dba4b. The patch file in ops/voice-relay is its durable copy
+    # (git format-patch -1 1560596 --no-signature). A rebase, a new commit or a
     # ServerModules pin bump changes these constants; re-record all of them.
     [pscustomobject]@{
-        UpstreamCommit='fbf17531a4be72a31f1637dba38091c74f49cde0'
-        UpstreamBase='85ada7c61e2b8722e9d3a704db490b909bb23ccb'
-        UpstreamBranch='feature/voice-chat'
+        UpstreamCommit='15605961333a47bc9faf5e37c1754d849f498f4e'
+        UpstreamBase='57dba4bd78e631fc671aaaf8bca238b4f37af567'
+        UpstreamBranch='fix/voice-chat'
         NativeCommit='cfca45b11ee14641945b9a264a95638387f48a4a'
         PatchPath='ops/voice-relay/0001-Relay-voice-chat-through-the-server.patch'
-        PatchSHA256='C705EC499172261C96F7A8736AD6EBC2C5D681B90F89930B116F7E5A3E2680A6'
+        PatchSHA256='1BBD174E249E10AAD2D0E28B61F5B3F77355BF70A44C8AC647F1BE761BDDE617'
         # Hashes of LF text. Native checkouts made with core.autocrlf=true hold
         # CRLF copies; they are compared after CRLF to LF normalisation.
         Files=@(
-            [pscustomobject]@{Path='src/client/component/voice.cpp';BaseSHA256=$null;AfterSHA256='0A5536325AB1B211F68AACA0AD49009469EF74CB2BE94231EC3119367214AC65'}
+            [pscustomobject]@{Path='src/client/component/voice.cpp';BaseSHA256=$null;AfterSHA256='73D183B8D46F1F281889193D5FF451D182B0DD2419D516727954A3C1FA326FF2'}
             [pscustomobject]@{Path='src/client/game/structs.hpp';BaseSHA256='C8B934A33631DAD43365071E4E350911BF2628A03681395BAE6ACADDF95A198B';AfterSHA256='DDB496C2F32B5BBD973728B7C5D703E7A7E6318556BA3A1D8A200AE86ED62B62'}
             [pscustomobject]@{Path='src/client/game/symbols.hpp';BaseSHA256='00749680108A094A3EFC3A02E9148EB4E76168E6CF80A0E0B657A804B6C8B2C9';AfterSHA256='0BC1D65F541B524DABF08838EF017C4FDBA037428F59D5C1204EBCF2948EAAB2'}
         )

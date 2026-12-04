@@ -1,0 +1,15 @@
+{"string_addr":"14150D6A0","what":"script precache entries per compile","value":2048}
+{"string_addr":"14150DD60","what":"script parent object slots","value":null}
+{"string_addr":"14150DFA8","what":"nested script function calls","value":29}
+{"string_addr":"14150EB31","what":"config string length in bytes","value":1016}
+{"string_addr":"141510DB1","what":"valid bot nodes per search","value":4000}
+{"string_addr":"141510DF1","what":"selective valid bot nodes per search","value":2000}
+{"string_addr":"141515680","what":"queued server commands per client","value":128}
+{"string_addr":"141515698","what":"reliable command buffer bytes per client","value":4096}
+{"string_addr":"141517040","what":"sound restore buffer bytes","value":32768}
+{"string_addr":"1415212B8","what":"game windows hidden at once","value":4}
+{"string_addr":"141524301","what":"save-game string length in characters","value":1023}
+{"string_addr":"141524549","what":"nested parse sessions per thread","value":15}
+{"string_addr":"14152A8B9","what":"dobj transfer entries","value":1024}
+{"string_addr":"14152A5D1","what":"anim const strings registered","value":128}
+{"string_addr":"14152A881","what":"anim transfer entries","value":2048}

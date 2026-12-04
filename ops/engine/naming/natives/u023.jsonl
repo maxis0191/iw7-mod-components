@@ -1,0 +1,15 @@
+{"address":"140B3CE60","guess":"sets a float field on self to the float arg clamped at 0 or more; arg 0: float","confidence":"medium"}
+{"address":"140B3D0A0","guess":"sets a second float field on self to the float arg clamped at 0 or more; arg 0: float","confidence":"medium"}
+{"address":"140B3D270","guess":"maps a lowercase string arg to an index via a lookup, stores it on self, or 255 if none; arg 0: string","confidence":"low"}
+{"address":"140B3F910","guess":"sets bit 1 of a flag byte on self when the int arg is nonzero, clears it otherwise; arg 0: int","confidence":"medium"}
+{"address":"140B3E340","guess":"stores a mode on self from a string: empty sets 0, disable sets 1, a second keyword sets 2; arg 0: string","confidence":"medium"}
+{"address":"140442480","guess":"returns a vector for self's linked object, script error if the entity or object is missing; no args","confidence":"low"}
+{"address":"14046F070","guess":"clears bit 4 of the flags of self's linked object; no args","confidence":"low"}
+{"address":"14046F0B0","guess":"sets bit 4 of the flags of self's linked object; no args","confidence":"low"}
+{"address":"1404810A0","guess":"sets or clears bit 1 of self's sub-object flags from the int arg; needs game mode feature 0x34; arg 0: int","confidence":"medium"}
+{"address":"140470540","guess":"sets an inverted flag byte on the player client struct from an optional int arg, default true; arg 0: int optional","confidence":"medium"}
+{"address":"1403E1D60","guess":"inserts self into a behavior tree instance named by the string arg; returns int 1 on success, 0 if no tree; arg 0: string","confidence":"medium"}
+{"address":"1403E1A10","guess":"returns a vector for self's current target or aim point through a virtual call, if one exists; no args","confidence":"low"}
+{"address":"14042FE00","guess":"vehicle routine: checks self is a script vehicle and passes an optional entity arg (or none) to it; arg 0: entity optional","confidence":"low"}
+{"address":"140B3EDA0","guess":"sets bit 2 of a flag byte on self when the int arg is nonzero, clears it otherwise; arg 0: int","confidence":"medium"}
+{"address":"140C1C970","guess":"returns int 1 if a stored timer on self has elapsed by the optional int ms arg (default 0), else 0; arg 0: int optional","confidence":"low"}

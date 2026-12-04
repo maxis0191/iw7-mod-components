@@ -1,0 +1,3 @@
+{"address":"146B398EC","name":"sv_clientCount","evidence":[{"func":"140C68A00"},{"func":"140C68F40"}],"reason":"Set to the client count in SV_InitSnapshotBufferSizes; the same count sizes the entity ring; read by snapshot alloc and restart check"}
+{"address":"146B398A0","name":"sv_agentStateRingSize","evidence":[{"func":"140C68A00"},{"func":"140C61A60"}],"reason":"Written as clients*24 in SV_InitSnapshotBufferSizes (per-client agent-state ring); read by the snapshot readers"}
+{"address":"146B398C0","name":"sv_clientRecordRingSize","evidence":[{"func":"140C68A00"},{"func":"140C61A60"}],"reason":"Written as clients*255 in SV_InitSnapshotBufferSizes (per-frame 16-byte record ring); read by snapshot readers"}

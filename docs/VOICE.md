@@ -8,13 +8,15 @@
   player-client build profile). The old relay never carried speech between real
   players. The server repository retired its own voice tooling in its PR #414
   (merged as `dbec8516`); its `docs/VOICE-STATUS.md` is the server-side record.
-- Its replacement is an upstream-shaped component: the local commit
-  `fbf17531a4be72a31f1637dba38091c74f49cde0` on branch `feature/voice-chat`,
-  based on auroramod `develop` `85ada7c61e2b8722e9d3a704db490b909bb23ccb`. It is
-  not pushed anywhere. Its durable copy here is
+- Its replacement is an upstream-shaped component, refactored on 4 Dec 2026:
+  commit `15605961333a47bc9faf5e37c1754d849f498f4e` on `maxis0191/iw7-mod`
+  branch `fix/voice-chat`, based on auroramod `develop`
+  `57dba4bd78e631fc671aaaf8bca238b4f37af567`, opened upstream as
+  auroramod/iw7-mod PR #718. Its durable copy here is
   `ops/voice-relay/0001-Relay-voice-chat-through-the-server.patch`.
-- The new relay builds (Release and Debug, upstream tree). It has **not been
-  tested in game**. The owner has not accepted it.
+- It builds (Release and Debug, upstream tree, no warnings) and passes the live
+  certification 19 of 19 (docs/VOICE-CERTIFY.md, "Live results, 4 Dec 2026").
+  The owner has not accepted it in game.
 - Main (UDP 27016) and Canada still run native image `0577712C`, which contains
   the old relay. Nothing in this change deploys anything. Their deployment
   pipeline in the server repository is unchanged and pins this repository at the
@@ -89,7 +91,7 @@ never overwritten.
 
 How the overlays work (`ops/Voice-RelayOverlay.Core.ps1`):
 
-- The patch is pinned by SHA-256 (`C705EC49...`), together with the LF hashes of
+- The patch is pinned by SHA-256 (`1BBD174E...`), together with the LF hashes of
   the two headers before and after, and of `voice.cpp`. It applies only to native
   pin `cfca45b11ee14641945b9a264a95638387f48a4a`.
 - It is applied in a fresh temporary repository with `core.autocrlf` off, and the
@@ -107,7 +109,7 @@ How the overlays work (`ops/Voice-RelayOverlay.Core.ps1`):
   when `structs.hpp`/`symbols.hpp` differ from the pinned commit.
 - The manifest fields `VoiceRelay` and `VoiceCertify` come from the verified
   receipts, not from the switches.
-- A rebase of `feature/voice-chat` (for example for the Aurora PR), a new relay
+- A rebase of `fix/voice-chat` (for example after Aurora review), a new relay
   commit or a ServerModules pin bump changes every pinned constant. Regenerate the
   patch with `git format-patch -1 <commit> --no-signature`, update
   `Get-IW7VoiceRelayPin` and run `tests/ops/voice_relay_overlay_test.ps1
