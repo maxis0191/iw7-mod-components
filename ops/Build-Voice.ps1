@@ -1,4 +1,4 @@
-param([ValidateRange(0,86400)][int]$WaitForSlotSeconds = 0, [switch]$OwnTree, [switch]$NoLabLink, [switch]$NoCache, [switch]$Serial, [switch]$TestsOnly, [switch]$Sanitizers, [switch]$RhinoExperiment, [switch]$EnemyExperiment, [switch]$ServerModules, [switch]$IsolatedLab, [switch]$Debugger, [switch]$CollisionProvider, [switch]$WordProvenance, [switch]$OwnerCheats, [switch]$Capacity64, [switch]$VoiceRelay, [switch]$VoiceCertify, [switch]$Perf, [switch]$AgentCapacity,
+param([ValidateRange(0,86400)][int]$WaitForSlotSeconds = 0, [switch]$OwnTree, [switch]$NoLabLink, [switch]$NoCache, [switch]$Serial, [switch]$TestsOnly, [switch]$Sanitizers, [switch]$RhinoExperiment, [switch]$EnemyExperiment, [switch]$ServerModules, [switch]$IW2Bridge, [switch]$IsolatedLab, [switch]$Debugger, [switch]$CollisionProvider, [switch]$WordProvenance, [switch]$OwnerCheats, [switch]$Capacity64, [switch]$VoiceRelay, [switch]$VoiceCertify, [switch]$Perf, [switch]$AgentCapacity,
     [ValidateSet('Rave','Slasher')][string]$EnemyProfile = 'Rave',
     [ValidateRange(1,2)][int]$BuildJobs = 1,
     [ValidateNotNullOrEmpty()][string]$NativeRoot = 'auto')   # 'auto': a pooled tree of the machine build cache (ops/build/Build-Cache.Core.ps1); or the absolute path of your own tree
@@ -25,6 +25,7 @@ function Resolve-IW7VoiceBuildNativeRoot([string]$Path) {
     }
     $full
 }
+if ($IW2Bridge -and !$ServerModules) { throw 'IW2Bridge requires ServerModules.' }
 if ($Debugger -and (!$ServerModules -or !$IsolatedLab)) { throw 'Debugger requires ServerModules and IsolatedLab.' }
 if ($Perf -and (!$ServerModules -or !$IsolatedLab)) { throw 'Perf requires ServerModules and IsolatedLab.' }
 if ($Capacity64 -and !$ServerModules) { throw 'Capacity64 requires the current ServerModules profile.' }
@@ -52,7 +53,7 @@ if (Test-Path -LiteralPath (Join-Path $repo 'source-workspace.json')) {
 $buildStart = Get-Date
 $lapAt = Get-Date
 function Write-IW7Lap([string]$Name) { Write-Output ('Step {0}: {1:n1} s' -f $Name, ((Get-Date) - $script:lapAt).TotalSeconds); $script:lapAt = Get-Date }
-$switchNames = @('Sanitizers','RhinoExperiment','EnemyExperiment','ServerModules','IsolatedLab','Debugger','CollisionProvider','WordProvenance','OwnerCheats','Capacity64','VoiceRelay','VoiceCertify','Perf','AgentCapacity') | Where-Object { (Get-Variable -Name $_ -ValueOnly).IsPresent }
+$switchNames = @('Sanitizers','RhinoExperiment','EnemyExperiment','ServerModules','IW2Bridge','IsolatedLab','Debugger','CollisionProvider','WordProvenance','OwnerCheats','Capacity64','VoiceRelay','VoiceCertify','Perf','AgentCapacity') | Where-Object { (Get-Variable -Name $_ -ValueOnly).IsPresent }
 $pin = $null
 if ($RhinoExperiment -or $EnemyExperiment) { $pin = '77e6d4d24e918ee363b3feee3735c3b889dff7d7' }
 if ($ServerModules) { $pin = 'cfca45b11ee14641945b9a264a95638387f48a4a' }
@@ -343,6 +344,18 @@ else {
     }
 }
 # End collision provider source selection.
+# Copy the IW2 bridge as a client component only for the opt-in profile.
+$iw2Sources = @('iw2_abi.h','iw2_bridge_component.cpp','iw2_kernel_host.h')
+foreach ($file in $iw2Sources) {
+    $relative = "src/client/component/$file"
+    $target = Join-Path $root $relative
+    if (!(Test-Path -LiteralPath $target)) { continue }
+    & git -C $root ls-files --error-unmatch -- $relative *> $null
+    if ($LASTEXITCODE -eq 0) { throw "IW2 overlay conflicts with a tracked native file: $relative" }
+    if (!$IW2Bridge) { Remove-Item -LiteralPath $target -Force }
+}
+if ($IW2Bridge) { $nativeSources += $iw2Sources }
+
 . "$PSScriptRoot/agent-capacity/Build-Copy.Core.ps1"
 # Debugger already requires IsolatedLab+ServerModules (pinned CP SDK).
 # Main/nondebugger profiles contain no capacity watcher translation unit.
@@ -744,6 +757,7 @@ $manifest.WordProvenanceLifecycleHelperSHA256=(Get-FileHash -LiteralPath "$PSScr
 $manifest.WordProvenanceLifecycleCoreSHA256=(Get-FileHash -LiteralPath "$PSScriptRoot/agent-capacity/Provenance-LifecycleOverlay.Core.ps1").Hash
 if ($symbols -and (Get-FileHash -LiteralPath (Join-Path $symbols 'iw7-paris-native-trace.exe')).Hash -ne $manifest.SHA256) { throw 'Archived diagnostic executable mismatch.' }
 $manifest.ServerModules = [bool]$ServerModules
+if ($IW2Bridge) { $manifest.IW2Bridge = $true }
 $manifest.OwnerCheatsEnabled = [bool]$OwnerCheats
 $manifest.OwnerCheatsOverlay = $ownerCheatsOverlay
 $manifest.CutsceneOverlay = $cutsceneOverlay
