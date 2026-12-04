@@ -12,6 +12,13 @@
 #include <utils/hook.hpp>
 #include <wrl/client.h>
 #include "iw2_kernel_host.h"
+#include "iw2_dx11_state.h"
+#include <atomic>
+#include <fstream>
+#include <deque>
+#include <unordered_map>
+#include <memory>
+#include <thread>
 #if __has_include("paris_debugger.hpp")
 #include "paris_debugger.hpp"
 #endif
@@ -89,6 +96,8 @@ namespace iw2_bridge
             decltype(&iw2_kernel_tick) tick{};
             decltype(&iw2_kernel_render_pre) pre{};
             decltype(&iw2_kernel_render_post) post{};
+            decltype(&iw2_kernel_render_scene) scene{};
+            decltype(&iw2_kernel_scene_callbacks) scene_callbacks{};
             decltype(&iw2_kernel_poll_hot_reload) poll{};
             decltype(&iw2_kernel_read_logs) logs{};
             decltype(&iw2_kernel_visit_dvars) visit_dvars{};
@@ -208,6 +217,92 @@ namespace iw2_bridge
         ComPtr<ID3D11ShaderResourceView> depth_view;
         D3D11_TEXTURE2D_DESC depth_copy_desc{};
 
+
+        // ---- Scene-HDR injection (ABI v2) --------------------------------------------------------------
+        // IW7 renders the lit scene into "Frontend Color" (R11G11B10_FLOAT) with "Frontend Depth". Before any
+        // post-processing reads it, the first RTV bind of a post target (default list below) triggers one
+        // injection into THAT context (immediate or deferred), right before the engine's own bind call.
+        // The cp_zmb 1080p pool names and the pass order: iw2/docs/HDR-INJECTION.md.
+        constexpr char default_triggers[] = "Resolved Scene;MBlur Scene Color;Tonemap Scene Mip 0;Postfx color";
+        constexpr char color_target_name[] = "Frontend Color";
+        constexpr char floatz_target_name[] = "Frontend FloatZ Full";
+
+        struct Trigger
+        {
+            ID3D11Resource* resource{};
+            int pool_index{};
+            std::string name;
+        };
+
+        // Immutable once published. The hook reads it through an atomic shared_ptr and never takes a lock.
+        struct Targets
+        {
+            ComPtr<ID3D11Device> device;
+            ComPtr<ID3D11Texture2D> color, depth, floatz;
+            ComPtr<ID3D11RenderTargetView> color_rtv;
+            ComPtr<ID3D11ShaderResourceView> color_srv, depth_srv, stencil_srv, floatz_srv;
+            std::vector<Trigger> triggers;
+            int color_index{-1}, depth_index{-1};
+            UINT width{}, height{};
+            DXGI_FORMAT color_format{};
+        };
+
+        std::atomic<std::shared_ptr<const Targets>> targets_snapshot;
+        std::atomic<bool> hdr_enabled{};                     // a scene callback exists and iw2_hdr_inject is 1
+        std::atomic<bool> hdr_switch{true};                  // iw2_hdr_inject
+        std::atomic<bool> hdr_armed{};                       // Frontend Color + Frontend Depth were bound
+        std::atomic<int> hdr_inflight{};
+        std::atomic<uint64_t> hdr_frame_counter{};
+        std::mutex trigger_mutex;
+        std::string trigger_text = default_triggers;
+        std::atomic<bool> targets_dirty{true};
+        uint64_t targets_checked_frame{};
+        thread_local bool injecting{};
+
+        std::mutex camera_mutex;
+        std::deque<Camera> camera_fifo;                      // one entry per finalized world view, oldest first
+        constexpr size_t camera_fifo_cap = 4;
+
+        struct HdrStats
+        {
+            std::atomic<uint64_t> binds{}, scene_binds{}, armed{}, triggers{}, trigger_unarmed{}, injections{},
+                no_camera{}, no_targets{}, immediate_injections{}, deferred_injections{}, cameras{};
+        } hdr_stats;
+        std::mutex last_mutex;
+        std::string last_trigger;
+        uint64_t last_injection_thread{};
+        bool last_injection_deferred{};
+        void* immediate_vtable{};
+        void* deferred_vtable{};
+
+        // Per-vtable original entry points for OMSetRenderTargets / ...AndUnorderedAccessViews. Immutable
+        // after publication so the hook finds its original without a lock.
+        struct Originals
+        {
+            void** vtable{};
+            void* om{};
+            void* om_uav{};
+        };
+        std::array<Originals, 8> originals;
+        std::atomic<size_t> original_count{};
+
+        const Originals* find_originals(void* context)
+        {
+            auto** table = *reinterpret_cast<void***>(context);
+            const auto count = original_count.load(std::memory_order_acquire);
+            for (size_t i = 0; i < count; ++i)
+                if (originals[i].vtable == table)
+                    return &originals[i];
+            return nullptr;
+        }
+
+        // Trace of render-target binds, to settle the injection point from the live game.
+        std::atomic<int> trace_budget{};
+        std::mutex trace_mutex;
+        std::vector<std::string> trace_lines;
+        std::unordered_map<ID3D11Resource*, std::string> trace_names;
+        std::atomic<uint64_t> trace_seq{};
+
         struct Frame
         {
             iw2_render_frame_t abi{};
@@ -242,10 +337,25 @@ namespace iw2_bridge
             if (!view || !in_game())
                 return;
 
+            const auto& p = view->projection;
+            if (hdr_enabled.load(std::memory_order_relaxed) && p._34 == 1.0f && p._44 == 0.0f &&
+                std::isfinite(p._11) && std::isfinite(p._22) && std::isfinite(p._43) &&
+                p._11 > 0.0f && p._22 > 0.0f && p._43 > 0.0f && p._33 <= 0.0f &&
+                std::isfinite(view->origin.x) && std::isfinite(view->origin.y) && std::isfinite(view->origin.z) &&
+                !XMMatrixIsNaN(XMLoadFloat4x4(&view->view)) && !XMMatrixIsInfinite(XMLoadFloat4x4(&view->view)))
+            {
+                // One camera per finalized world view, consumed in order by the scene injections. The engine's
+                // frontend may run a frame ahead of the backend that records the commands.
+                std::lock_guard camera_lock(camera_mutex);
+                camera_fifo.push_back(Camera{view->view, p, view->origin});
+                while (camera_fifo.size() > camera_fifo_cap)
+                    camera_fifo.pop_front();
+                hdr_stats.cameras.fetch_add(1, std::memory_order_relaxed);
+            }
+
             std::lock_guard lock(state_mutex);
             // Take the first complete perspective world view since the preceding Present.
             // Reflection/cubemap helpers use other call sites to finalize matrices.
-            const auto& p = view->projection;
             if (active && !pending_camera && p._34 == 1.0f && p._44 == 0.0f &&
                 std::isfinite(p._11) && std::isfinite(p._22) && std::isfinite(p._43) &&
                 p._11 > 0.0f && p._22 > 0.0f && p._43 > 0.0f &&
@@ -510,24 +620,395 @@ namespace iw2_bridge
         }
 
         void STDMETHODCALLTYPE om_set_targets(ID3D11DeviceContext* context, UINT count,
+            ID3D11RenderTargetView* const* targets, ID3D11DepthStencilView* depth);
+        void STDMETHODCALLTYPE om_set_targets_and_uavs(ID3D11DeviceContext* context, UINT count,
+            ID3D11RenderTargetView* const* targets, ID3D11DepthStencilView* depth, UINT uav_start,
+            UINT uav_count, ID3D11UnorderedAccessView* const* uavs, const UINT* initial_counts);
+
+        // ---- pool lookup -----------------------------------------------------------------------------
+        bool pool_entry_readable(const game::GfxImage* image)
+        {
+            return image->name && image->texture.map && readable(image->name, 1) &&
+                readable(image->texture.map, sizeof(void*));
+        }
+
+        int pool_find(std::string_view wanted, int hint, ID3D11Texture2D** out)
+        {
+            const auto matches = [&](int index) -> ID3D11Texture2D* {
+                const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
+                if (!pool_entry_readable(image))
+                    return nullptr;
+                const size_t n = strnlen(image->name, 63);
+                if (n != wanted.size() || _strnicmp(image->name, wanted.data(), n) != 0)
+                    return nullptr;
+                auto* resource = reinterpret_cast<ID3D11Resource*>(image->texture.map);
+                D3D11_RESOURCE_DIMENSION dim{};
+                resource->GetType(&dim);
+                return dim == D3D11_RESOURCE_DIMENSION_TEXTURE2D ? static_cast<ID3D11Texture2D*>(resource) : nullptr;
+            };
+            if (hint >= 0 && hint < render_target_count)
+                if (auto* hit = matches(hint))
+                {
+                    *out = hit;
+                    return hint;
+                }
+            for (int index = 0; index < render_target_count; ++index)
+                if (auto* hit = matches(index))
+                {
+                    *out = hit;
+                    return index;
+                }
+            return -1;
+        }
+
+        std::vector<std::string> split_triggers(const std::string& text)
+        {
+            std::vector<std::string> names;
+            size_t start = 0;
+            while (start <= text.size())
+            {
+                auto end = text.find(';', start);
+                if (end == std::string::npos)
+                    end = text.size();
+                auto name = text.substr(start, end - start);
+                while (!name.empty() && name.front() == ' ') name.erase(name.begin());
+                while (!name.empty() && name.back() == ' ') name.pop_back();
+                if (!name.empty())
+                    names.push_back(std::move(name));
+                start = end + 1;
+            }
+            return names;
+        }
+
+        // Called from the renderer pipeline loop. Builds the immutable target snapshot (views over the
+        // engine's own textures) when the pool changed: map load, resolution change, device reset.
+        void refresh_targets()
+        {
+            if (!hdr_enabled.load() || !dx::device || !in_game())
+                return;
+            if (!targets_dirty.load() && frame_index - targets_checked_frame < 20)
+                return;
+            targets_checked_frame = frame_index;
+            const auto previous = targets_snapshot.load();
+            ID3D11Texture2D *color{}, *depth{}, *floatz{};
+            const int color_index = pool_find(color_target_name, previous ? previous->color_index : 110, &color);
+            const int depth_index = pool_find(scene_depth_name, previous ? previous->depth_index : 109, &depth);
+            if (color_index < 0 || depth_index < 0)
+            {
+                targets_snapshot.store(std::shared_ptr<const Targets>());
+                return;
+            }
+            std::string text;
+            {
+                std::lock_guard lock(trigger_mutex);
+                text = trigger_text;
+            }
+            std::vector<Trigger> triggers;
+            for (const auto& name : split_triggers(text))
+            {
+                ID3D11Texture2D* texture{};
+                const int index = pool_find(name, -1, &texture);
+                if (index >= 0)
+                    triggers.push_back({texture, index, name});
+            }
+            pool_find(floatz_target_name, -1, &floatz);
+
+            if (previous && previous->color.Get() == color && previous->depth.Get() == depth &&
+                previous->floatz.Get() == floatz && previous->triggers.size() == triggers.size() &&
+                std::equal(triggers.begin(), triggers.end(), previous->triggers.begin(),
+                    [](const Trigger& a, const Trigger& b) { return a.resource == b.resource; }))
+            {
+                targets_dirty = false;
+                return;
+            }
+
+            auto next = std::make_shared<Targets>();
+            next->device = dx::device;
+            next->color = color;
+            next->depth = depth;
+            next->floatz = floatz;
+            D3D11_TEXTURE2D_DESC cd{}, dd{};
+            color->GetDesc(&cd);
+            depth->GetDesc(&dd);
+            // The module needs a single-sample R11G11B10 colour and a typeless D32S8 whose depth plane is readable.
+            if (cd.Format != DXGI_FORMAT_R11G11B10_FLOAT || cd.SampleDesc.Count != 1 || cd.ArraySize != 1 ||
+                !(cd.BindFlags & D3D11_BIND_RENDER_TARGET) || !(cd.BindFlags & D3D11_BIND_SHADER_RESOURCE) ||
+                dd.Format != DXGI_FORMAT_R32G8X24_TYPELESS || !(dd.BindFlags & D3D11_BIND_SHADER_RESOURCE) ||
+                dd.SampleDesc.Count != 1 || dd.Width != cd.Width || dd.Height != cd.Height)
+            {
+                console::warn("[IW2] HDR scene targets unsuitable: colour fmt %u bind %x, depth fmt %u bind %x\n",
+                    static_cast<unsigned>(cd.Format), cd.BindFlags, static_cast<unsigned>(dd.Format), dd.BindFlags);
+                targets_snapshot.store(std::shared_ptr<const Targets>());
+                targets_dirty = false;
+                return;
+            }
+            D3D11_SHADER_RESOURCE_VIEW_DESC srv{};
+            srv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+            srv.Texture2D.MipLevels = 1;
+            srv.Format = DXGI_FORMAT_R32_FLOAT_X8X24_TYPELESS;
+            const bool ok = SUCCEEDED(dx::device->CreateRenderTargetView(color, nullptr, next->color_rtv.GetAddressOf())) &&
+                SUCCEEDED(dx::device->CreateShaderResourceView(color, nullptr, next->color_srv.GetAddressOf())) &&
+                SUCCEEDED(dx::device->CreateShaderResourceView(depth, &srv, next->depth_srv.GetAddressOf()));
+            srv.Format = DXGI_FORMAT_X32_TYPELESS_G8X24_UINT;
+            dx::device->CreateShaderResourceView(depth, &srv, next->stencil_srv.GetAddressOf());   // optional
+            if (floatz)
+            {
+                D3D11_TEXTURE2D_DESC fd{};
+                floatz->GetDesc(&fd);
+                if ((fd.BindFlags & D3D11_BIND_SHADER_RESOURCE) && fd.Format == DXGI_FORMAT_R32_TYPELESS)
+                {
+                    srv.Format = DXGI_FORMAT_R32_FLOAT;
+                    dx::device->CreateShaderResourceView(floatz, &srv, next->floatz_srv.GetAddressOf());   // optional
+                }
+            }
+            if (!ok)
+            {
+                console::warn("[IW2] Could not create views over the HDR scene targets\n");
+                targets_snapshot.store(std::shared_ptr<const Targets>());
+                targets_dirty = false;
+                return;
+            }
+            next->triggers = std::move(triggers);
+            next->color_index = color_index;
+            next->depth_index = depth_index;
+            next->width = cd.Width;
+            next->height = cd.Height;
+            next->color_format = cd.Format;
+            targets_snapshot.store(std::shared_ptr<const Targets>(std::move(next)));
+            targets_dirty = false;
+        }
+
+        // ---- injection -------------------------------------------------------------------------------
+        std::string trace_name(ID3D11Resource* resource)
+        {
+            if (!resource)
+                return "-";
+            std::lock_guard lock(trace_mutex);
+            const auto it = trace_names.find(resource);
+            if (it != trace_names.end())
+                return it->second;
+            char text[32];
+            std::snprintf(text, sizeof(text), "?%p", static_cast<void*>(resource));
+            return text;
+        }
+
+        void trace_event(ID3D11DeviceContext* context, UINT count, ID3D11Resource* rtv0, ID3D11Resource* dsv,
+            const char* event)
+        {
+            const auto budget = trace_budget.fetch_sub(1);
+            if (budget <= 0)
+            {
+                trace_budget = 0;
+                return;
+            }
+            char line[320];
+            std::snprintf(line, sizeof(line), "#%llu thr=%lu ctx=%p %s n=%u rtv0=%s dsv=%s%s%s",
+                static_cast<unsigned long long>(trace_seq.fetch_add(1)), GetCurrentThreadId(),
+                static_cast<void*>(context),
+                context->GetType() == D3D11_DEVICE_CONTEXT_DEFERRED ? "DEFERRED" : "IMMEDIATE", count,
+                trace_name(rtv0).c_str(), trace_name(dsv).c_str(), *event ? " ** " : "", event);
+            std::lock_guard lock(trace_mutex);
+            trace_lines.emplace_back(line);
+        }
+
+        void inject_scene(ID3D11DeviceContext* context, const Targets& targets, const Trigger& trigger)
+        {
+            std::optional<Camera> camera;
+            {
+                std::lock_guard lock(camera_mutex);
+                if (!camera_fifo.empty())
+                {
+                    camera = camera_fifo.front();
+                    camera_fifo.pop_front();
+                }
+            }
+            if (!camera)
+            {
+                hdr_stats.no_camera.fetch_add(1, std::memory_order_relaxed);
+                return;
+            }
+            hdr_inflight.fetch_add(1);
+            if (!hdr_enabled.load())
+            {
+                hdr_inflight.fetch_sub(1);
+                return;
+            }
+            const bool deferred = context->GetType() == D3D11_DEVICE_CONTEXT_DEFERRED;
+            const auto frame_number = hdr_frame_counter.fetch_add(1) + 1;
+            iw2_scene_frame_t scene{};
+            scene.struct_size = sizeof(scene);
+            scene.flags = deferred ? IW2_SCENE_DEFERRED : 0u;
+            scene.d3d11_device = targets.device.Get();
+            scene.d3d11_context = context;
+            scene.color_tex = targets.color.Get();
+            scene.color_rtv = targets.color_rtv.Get();
+            scene.color_srv = targets.color_srv.Get();
+            scene.depth_tex = targets.depth.Get();
+            scene.depth_srv = targets.depth_srv.Get();
+            scene.stencil_srv = targets.stencil_srv.Get();
+            scene.linear_z_srv = targets.floatz_srv.Get();
+            scene.width = targets.width;
+            scene.height = targets.height;
+            scene.color_format = targets.color_format;
+            scene.trigger_pool_index = static_cast<uint32_t>(trigger.pool_index);
+            scene.frame.d3d11_device = targets.device.Get();
+            scene.frame.d3d11_context = context;
+            scene.frame.width = targets.width;
+            scene.frame.height = targets.height;
+            scene.frame.frame_index = frame_number;
+            const auto now = Clock::now();
+            if (!first_frame.time_since_epoch().count())
+                first_frame = now;
+            scene.frame.elapsed_seconds = std::chrono::duration<float>(now - first_frame).count();
+            fill_camera(scene.frame, camera);
+
+            injecting = true;
+            {
+                iw2::Dx11StateBlock state;
+                state.capture(context);
+                kernel.scene(&scene);
+                state.restore(context);
+            }
+            injecting = false;
+            hdr_inflight.fetch_sub(1);
+            hdr_stats.injections.fetch_add(1, std::memory_order_relaxed);
+            (deferred ? hdr_stats.deferred_injections : hdr_stats.immediate_injections).fetch_add(1);
+            std::lock_guard lock(last_mutex);
+            last_trigger = trigger.name;
+            last_injection_thread = GetCurrentThreadId();
+            last_injection_deferred = deferred;
+        }
+
+        // Runs before the engine's own OMSetRenderTargets call on any context. No locks on the common path.
+        void hdr_bind(ID3D11DeviceContext* context, UINT count, ID3D11RenderTargetView* const* views,
+            ID3D11DepthStencilView* depth)
+        {
+            if (injecting || count == 0 || !views || !views[0] || !hdr_enabled.load(std::memory_order_relaxed))
+                return;
+            const auto targets = targets_snapshot.load();
+            const bool tracing = trace_budget.load(std::memory_order_relaxed) > 0;
+            if (!targets)
+            {
+                if (tracing)
+                {
+                    ComPtr<ID3D11Resource> r0;
+                    views[0]->GetResource(r0.GetAddressOf());
+                    trace_event(context, count, r0.Get(), nullptr, "no-targets");
+                }
+                hdr_stats.no_targets.fetch_add(1, std::memory_order_relaxed);
+                return;
+            }
+            hdr_stats.binds.fetch_add(1, std::memory_order_relaxed);
+            ComPtr<ID3D11Resource> color;
+            views[0]->GetResource(color.GetAddressOf());
+            const char* event = "";
+            if (color.Get() == static_cast<ID3D11Resource*>(targets->color.Get()))
+            {
+                bool with_depth = false;
+                if (depth)
+                {
+                    ComPtr<ID3D11Resource> z;
+                    depth->GetResource(z.GetAddressOf());
+                    with_depth = z.Get() == static_cast<ID3D11Resource*>(targets->depth.Get());
+                }
+                if (with_depth)
+                {
+                    hdr_armed.store(true, std::memory_order_relaxed);
+                    hdr_stats.scene_binds.fetch_add(1, std::memory_order_relaxed);
+                    event = "ARM (Frontend Color + Frontend Depth)";
+                }
+            }
+            else
+            {
+                for (const auto& trigger : targets->triggers)
+                {
+                    if (color.Get() != trigger.resource)
+                        continue;
+                    hdr_stats.triggers.fetch_add(1, std::memory_order_relaxed);
+                    if (hdr_armed.exchange(false))
+                    {
+                        if (tracing)
+                            trace_event(context, count, color.Get(), nullptr, ("INJECT before " + trigger.name).c_str());
+                        inject_scene(context, *targets, trigger);
+                        return;
+                    }
+                    hdr_stats.trigger_unarmed.fetch_add(1, std::memory_order_relaxed);
+                    event = "trigger bind, not armed";
+                    break;
+                }
+            }
+            if (tracing)
+            {
+                ComPtr<ID3D11Resource> z;
+                if (depth)
+                    depth->GetResource(z.GetAddressOf());
+                trace_event(context, count, color.Get(), z.Get(), event);
+            }
+        }
+
+        // Patch the OM binds of the vtable `object` belongs to. Immediate and deferred contexts have different
+        // vtables on this runtime (measured by the module test), so each is patched on its own.
+        bool patch_om_vtable(void* object)
+        {
+            if (!object || find_originals(object))
+                return true;
+            const auto count = original_count.load();
+            if (count >= originals.size())
+                return false;
+            auto** table = *reinterpret_cast<void***>(object);
+            const Originals entry{table, table[om_set_targets_slot], table[om_set_targets_and_uavs_slot]};
+            if (!patch_slot(slot(object, om_set_targets_slot), reinterpret_cast<void*>(&om_set_targets)) ||
+                !patch_slot(slot(object, om_set_targets_and_uavs_slot), reinterpret_cast<void*>(&om_set_targets_and_uavs)))
+                return false;
+            originals[count] = entry;
+            original_count.store(count + 1, std::memory_order_release);
+            return true;
+        }
+
+        void STDMETHODCALLTYPE om_set_targets(ID3D11DeviceContext* context, UINT count,
             ID3D11RenderTargetView* const* targets, ID3D11DepthStencilView* depth)
         {
-            std::lock_guard lock(state_mutex);
-            const auto original = reinterpret_cast<SetTargets>(patches.at(slot(context, om_set_targets_slot)).original);
-            original(context, count, targets, depth);
-            scene_binding_changed(context, depth);
+            const auto* known = find_originals(context);
+            if (!known)
+            {
+                // A context whose vtable was never registered cannot reach here: the slot is only patched through
+                // patch_om_vtable. Stay safe if a teardown race removed the entry.
+                std::lock_guard lock(state_mutex);
+                reinterpret_cast<SetTargets>(patches.at(slot(context, om_set_targets_slot)).original)(
+                    context, count, targets, depth);
+                return;
+            }
+            hdr_bind(context, count, targets, depth);
+            reinterpret_cast<SetTargets>(known->om)(context, count, targets, depth);
+            // The legacy scene-depth snapshot (Present path, capture hook) only follows the immediate context.
+            if (context == depth_context && !injecting)
+            {
+                std::lock_guard lock(state_mutex);
+                scene_binding_changed(context, depth);
+            }
         }
 
         void STDMETHODCALLTYPE om_set_targets_and_uavs(ID3D11DeviceContext* context, UINT count,
             ID3D11RenderTargetView* const* targets, ID3D11DepthStencilView* depth, UINT uav_start,
             UINT uav_count, ID3D11UnorderedAccessView* const* uavs, const UINT* initial_counts)
         {
-            std::lock_guard lock(state_mutex);
-            const auto original = reinterpret_cast<SetTargetsAndUavs>(
-                patches.at(slot(context, om_set_targets_and_uavs_slot)).original);
-            original(context, count, targets, depth, uav_start, uav_count, uavs, initial_counts);
+            const auto* known = find_originals(context);
+            if (!known)
+            {
+                std::lock_guard lock(state_mutex);
+                reinterpret_cast<SetTargetsAndUavs>(patches.at(slot(context, om_set_targets_and_uavs_slot)).original)(
+                    context, count, targets, depth, uav_start, uav_count, uavs, initial_counts);
+                return;
+            }
             if (count != D3D11_KEEP_RENDER_TARGETS_AND_DEPTH_STENCIL)
+                hdr_bind(context, count, targets, depth);
+            reinterpret_cast<SetTargetsAndUavs>(known->om_uav)(
+                context, count, targets, depth, uav_start, uav_count, uavs, initial_counts);
+            if (count != D3D11_KEEP_RENDER_TARGETS_AND_DEPTH_STENCIL && context == depth_context && !injecting)
+            {
+                std::lock_guard lock(state_mutex);
                 scene_binding_changed(context, depth);
+            }
         }
 
         void dispatch_commands()
@@ -590,6 +1071,11 @@ namespace iw2_bridge
 
         HRESULT STDMETHODCALLTYPE present(IDXGISwapChain* chain, UINT interval, UINT flags)
         {
+            if (trace_budget.load(std::memory_order_relaxed) > 0 && !(flags & DXGI_PRESENT_TEST))
+            {
+                std::lock_guard trace_lock(trace_mutex);
+                trace_lines.emplace_back("---- Present ----");
+            }
             Present original;
             Frame frame;
             bool dispatch{};
@@ -702,11 +1188,89 @@ namespace iw2_bridge
             }
         }
 
+        fs::path configured_path(const wchar_t* name, const fs::path& fallback);
+
+        void flush_trace()
+        {
+            std::vector<std::string> lines;
+            {
+                std::lock_guard lock(trace_mutex);
+                lines.swap(trace_lines);
+            }
+            if (lines.empty())
+                return;
+            std::ofstream file(configured_path(L"IW2_DATA_DIR", L"iw2/data") / "hdr_trace.txt", std::ios::app);
+            for (const auto& line : lines)
+            {
+                console::info("[IW2/hdr] %s\n", line.c_str());
+                file << line << '\n';
+            }
+        }
+
+        void start_trace(int binds)
+        {
+            // Name every pool image once so the hook can print names without scanning.
+            std::unordered_map<ID3D11Resource*, std::string> names;
+            for (int index = 0; index < render_target_count; ++index)
+            {
+                const auto* image = reinterpret_cast<const game::GfxImage*>(render_target_pool + render_target_stride * index);
+                if (!pool_entry_readable(image))
+                    continue;
+                char text[96];
+                std::snprintf(text, sizeof(text), "%.63s[%d]", image->name, index);
+                names.emplace(reinterpret_cast<ID3D11Resource*>(image->texture.map), text);
+            }
+            {
+                std::lock_guard lock(trace_mutex);
+                trace_names = std::move(names);
+                trace_lines.clear();
+            }
+            trace_seq = 0;
+            trace_budget = binds;
+        }
+
+        void print_status()
+        {
+            const auto targets = targets_snapshot.load();
+            console::info("[IW2/hdr] enabled=%d switch=%d targets=%s armed=%d inflight=%d\n", hdr_enabled.load() ? 1 : 0,
+                hdr_switch.load() ? 1 : 0, targets ? "ready" : "none", hdr_armed.load() ? 1 : 0, hdr_inflight.load());
+            console::info("[IW2/hdr] binds=%llu scene_binds=%llu trigger_binds=%llu unarmed=%llu injections=%llu "
+                "(immediate %llu, deferred %llu) no_camera=%llu no_targets=%llu cameras=%llu\n",
+                static_cast<unsigned long long>(hdr_stats.binds.load()), static_cast<unsigned long long>(hdr_stats.scene_binds.load()),
+                static_cast<unsigned long long>(hdr_stats.triggers.load()), static_cast<unsigned long long>(hdr_stats.trigger_unarmed.load()),
+                static_cast<unsigned long long>(hdr_stats.injections.load()), static_cast<unsigned long long>(hdr_stats.immediate_injections.load()),
+                static_cast<unsigned long long>(hdr_stats.deferred_injections.load()), static_cast<unsigned long long>(hdr_stats.no_camera.load()),
+                static_cast<unsigned long long>(hdr_stats.no_targets.load()), static_cast<unsigned long long>(hdr_stats.cameras.load()));
+            console::info("[IW2/hdr] vtables immediate=%p deferred=%p originals=%zu\n", immediate_vtable, deferred_vtable,
+                original_count.load());
+            if (targets)
+            {
+                console::info("[IW2/hdr] Frontend Color [%d] %ux%u fmt %u, Frontend Depth [%d], FloatZ %s, stencil view %s\n",
+                    targets->color_index, targets->width, targets->height, static_cast<unsigned>(targets->color_format),
+                    targets->depth_index, targets->floatz_srv ? "yes" : "no", targets->stencil_srv ? "yes" : "no");
+                for (const auto& trigger : targets->triggers)
+                    console::info("[IW2/hdr] trigger '%s' pool index %d\n", trigger.name.c_str(), trigger.pool_index);
+            }
+            std::lock_guard lock(last_mutex);
+            console::info("[IW2/hdr] last injection: trigger '%s' thread %llu %s\n", last_trigger.c_str(),
+                static_cast<unsigned long long>(last_injection_thread), last_injection_deferred ? "deferred" : "immediate");
+        }
+
         void main_tick()
         {
             std::lock_guard lock(state_mutex);
             if (!active)
                 return;
+            const bool want_hdr = hdr_switch.load() && kernel.scene_callbacks() > 0;
+            if (want_hdr != hdr_enabled.load())
+            {
+                hdr_enabled = want_hdr;
+                hdr_armed = false;
+                targets_dirty = true;
+                std::lock_guard camera_lock(camera_mutex);
+                camera_fifo.clear();
+            }
+            flush_trace();
             kernel.visit_dvars("iw2_", sync_dvar, nullptr);
             iw2_log_entry_t entries[16];
             size_t count;
@@ -786,11 +1350,25 @@ namespace iw2_bridge
 
                 if (depth_context)
                 {
-                    patch_slot(slot(depth_context, om_set_targets_slot), reinterpret_cast<void*>(&om_set_targets));
-                    patch_slot(slot(depth_context, om_set_targets_and_uavs_slot),
-                        reinterpret_cast<void*>(&om_set_targets_and_uavs));
+                    patch_om_vtable(depth_context);
+                    immediate_vtable = *reinterpret_cast<void**>(depth_context);
+                    // Deferred contexts are another class with their own vtable: patch it through a throwaway
+                    // context, so every deferred context the engine made earlier or makes later is covered.
+                    ComPtr<ID3D11DeviceContext> probe;
+                    if (dx::device && SUCCEEDED(dx::device->CreateDeferredContext(0, probe.GetAddressOf())))
+                    {
+                        deferred_vtable = *reinterpret_cast<void**>(probe.Get());
+                        if (!patch_om_vtable(probe.Get()))
+                            console::warn("[IW2] Could not patch the deferred context vtable\n");
+                        console::info("[IW2] context vtables: immediate %p, deferred %p (%s)\n", immediate_vtable,
+                            deferred_vtable, immediate_vtable == deferred_vtable ? "shared" : "separate, both patched");
+                    }
+                    else
+                        console::warn("[IW2] CreateDeferredContext probe failed; only the immediate context is hooked\n");
+                    targets_dirty = true;
                 }
             }
+            refresh_targets();
         }
 
         fs::path configured_path(const wchar_t* name, const fs::path& fallback)
@@ -833,6 +1411,8 @@ namespace iw2_bridge
             IW2_BIND(tick, iw2_kernel_tick);
             IW2_BIND(pre, iw2_kernel_render_pre);
             IW2_BIND(post, iw2_kernel_render_post);
+            IW2_BIND(scene, iw2_kernel_render_scene);
+            IW2_BIND(scene_callbacks, iw2_kernel_scene_callbacks);
             IW2_BIND(poll, iw2_kernel_poll_hot_reload);
             IW2_BIND(logs, iw2_kernel_read_logs);
             IW2_BIND(visit_dvars, iw2_kernel_visit_dvars);
@@ -878,6 +1458,27 @@ namespace iw2_bridge
                 else
                     forward(args, "mod", 1);
             });
+            command::add("iw2_hdr_inject", [](const command::params& args)
+            {
+                hdr_switch = args.size() < 2 || std::atoi(args[1]) != 0;
+                console::info("[IW2/hdr] injection switch %s\n", hdr_switch.load() ? "on" : "off");
+            });
+            command::add("iw2_hdr_trigger", [](const command::params& args)
+            {
+                {
+                    std::lock_guard lock(trigger_mutex);
+                    trigger_text = args.size() > 1 ? args[1] : default_triggers;
+                }
+                targets_dirty = true;
+                console::info("[IW2/hdr] triggers: %s\n", args.size() > 1 ? args[1] : default_triggers);
+            });
+            command::add("iw2_hdr_trace", [](const command::params& args)
+            {
+                const int binds = args.size() > 1 ? std::max(1, std::atoi(args[1])) : 600;
+                start_trace(binds);
+                console::info("[IW2/hdr] tracing the next %d render-target binds into iw2/data/hdr_trace.txt\n", binds);
+            });
+            command::add("iw2_hdr_status", [] { print_status(); });
             command::add("iw2_depth_status", []
             {
                 std::lock_guard lock(state_mutex);
@@ -900,6 +1501,10 @@ namespace iw2_bridge
 #ifdef PARIS_DEBUGGER_PRESENT_LISTENER
             paris_see::set_before_capture(nullptr);
 #endif
+            hdr_enabled = false;
+            for (int i = 0; i < 2000 && hdr_inflight.load() > 0; ++i)
+                std::this_thread::sleep_for(1ms);
+            targets_snapshot.store(std::shared_ptr<const Targets>());
             std::lock_guard lock(state_mutex);
             active = false;
             rendered_before_capture = false;

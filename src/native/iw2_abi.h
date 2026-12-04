@@ -9,7 +9,9 @@
 extern "C" {
 #endif
 
-#define IW2_ABI_VERSION 1u
+// v2: adds the scene-HDR injection callback (on_render_scene, appended to iw2_host_api_t).
+// The v1 prefix of iw2_render_frame_t and of iw2_host_api_t is unchanged; a v1 module is refused.
+#define IW2_ABI_VERSION 2u
 
 typedef enum iw2_log_level_e {
     IW2_LOG_DEBUG = 0,
@@ -72,9 +74,43 @@ typedef struct iw2_render_frame_s {
     float    inv_view_proj[16];
 } iw2_render_frame_t;
 
+// Scene-HDR injection (ABI v2). The host calls this while the engine records its frame, on the
+// engine's context (immediate OR deferred, see IW2_SCENE_DEFERRED), at the point where the lit HDR
+// scene colour is complete and nothing has read it for post-processing yet (engine tonemap, bloom,
+// SMAA, viewmodel overlay and HUD all come later).
+//   * The module may only use d3d11_context. It must never touch the immediate context from here.
+//   * The host saves and restores the context's pipeline state around the call (OM, RS, IA, VS/HS/DS/GS/PS,
+//     PS SRVs 0..7, PS CB 0..1, PS samplers 0..3, blend, depth-stencil). The module starts from the engine's
+//     dirty state and must set every stage it uses itself.
+//   * It must not read and write the same resource: color_tex is bound as RTV on entry; unbind with
+//     OMSetRenderTargets(0,...) before any SRV use of color_srv or depth_srv, and copy colour first.
+//   * Linear HDR R11G11B10_FLOAT: no alpha, no negatives. Write finite, non-negative values only.
+//   * All COM pointers are borrowed for the call. The context may be recorded on any thread.
+//   * Queries (timestamps) issued here resolve on the immediate context after the command list ran.
+#define IW2_SCENE_DEFERRED 1u   // d3d11_context is a deferred context
+typedef struct iw2_scene_frame_s {
+    uint32_t struct_size;
+    uint32_t flags;               // IW2_SCENE_*
+    void*    d3d11_device;        // ID3D11Device*
+    void*    d3d11_context;       // ID3D11DeviceContext* (maybe deferred)
+    void*    color_tex;           // ID3D11Texture2D* "Frontend Color", R11G11B10_FLOAT, RTV|SRV|UAV capable
+    void*    color_rtv;           // ID3D11RenderTargetView* over color_tex (host-owned)
+    void*    color_srv;           // ID3D11ShaderResourceView* over color_tex (host-owned)
+    void*    depth_tex;           // ID3D11Texture2D* "Frontend Depth" (R32G8X24_TYPELESS)
+    void*    depth_srv;           // SRV R32_FLOAT_X8X24_TYPELESS: hardware depth, plane 0
+    void*    stencil_srv;         // SRV X32_TYPELESS_G8X24_UINT: stencil, .g (optional)
+    void*    linear_z_srv;        // SRV R32_FLOAT "Frontend FloatZ Full" (optional, may not be filled yet)
+    uint32_t width;
+    uint32_t height;
+    uint32_t color_format;        // DXGI_FORMAT of color_tex
+    uint32_t trigger_pool_index;  // pool index of the target whose bind triggered the injection
+    iw2_render_frame_t frame;     // camera, timing and sizes; backbuffer_* and depth_* are null here
+} iw2_scene_frame_t;
+
 typedef void (*iw2_cmd_fn)(int argc, const char** argv, void* user_data);
 typedef void (*iw2_frame_fn)(float delta_seconds, uint64_t frame_index, void* user_data);
 typedef void (*iw2_render_fn)(const iw2_render_frame_t* frame, void* user_data);
+typedef void (*iw2_scene_fn)(const iw2_scene_frame_t* scene, void* user_data);
 
 typedef uint64_t iw2_handle_t;
 #define IW2_INVALID_HANDLE ((iw2_handle_t)0)
@@ -121,6 +157,9 @@ typedef struct iw2_host_api_s {
     // Paths
     const char* (*get_modules_dir)(void);
     const char* (*get_data_dir)(void);
+
+    // ABI v2: scene-HDR injection (SEH-protected like every callback). Called on the engine's render thread.
+    iw2_handle_t (*on_render_scene)(iw2_handle_t mod, iw2_scene_fn fn, void* user_data);
 } iw2_host_api_t;
 
 // Required DLL exports for every IW2 module:

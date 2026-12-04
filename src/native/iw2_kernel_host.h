@@ -51,6 +51,9 @@ IW2_KERNEL_API int iw2_kernel_command(const char* line);
 IW2_KERNEL_API void iw2_kernel_tick(float delta_seconds, uint64_t frame_index);
 IW2_KERNEL_API void iw2_kernel_render_pre(const iw2_render_frame_t* frame);
 IW2_KERNEL_API void iw2_kernel_render_post(const iw2_render_frame_t* frame);
+// ABI v2: scene-HDR injection. iw2_kernel_scene_callbacks() is the number of registered scene callbacks.
+IW2_KERNEL_API size_t iw2_kernel_scene_callbacks(void);
+IW2_KERNEL_API void iw2_kernel_render_scene(const iw2_scene_frame_t* scene);
 IW2_KERNEL_API size_t iw2_kernel_poll_hot_reload(void);
 IW2_KERNEL_API int iw2_kernel_module_status(const char* name, iw2_module_status_t* status);
 IW2_KERNEL_API iw2_kernel_counts_t iw2_kernel_counts(void);
