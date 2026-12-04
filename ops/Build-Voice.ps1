@@ -345,7 +345,7 @@ else {
 }
 # End collision provider source selection.
 # Copy the IW2 bridge as a client component only for the opt-in profile.
-$iw2Sources = @('iw2_abi.h','iw2_bridge_component.cpp','iw2_kernel_host.h')
+$iw2Sources = @('iw2_abi.h','iw2_bridge_component.cpp','iw2_dx11_state.h','iw2_kernel_host.h')
 foreach ($file in $iw2Sources) {
     $relative = "src/client/component/$file"
     $target = Join-Path $root $relative
