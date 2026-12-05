@@ -23,6 +23,7 @@
 #include <fstream>
 #include <new>
 #include <unordered_map>
+#include <unordered_set>
 #include <memory>
 #include <thread>
 #include <vector>
@@ -135,6 +136,10 @@ namespace iw2_bridge
         std::atomic<size_t> shader_original_count{};
         std::atomic<uint64_t> material_shaders{}, material_indexed{}, material_instanced{}, material_candidates{}, material_world_draws{},
             material_clears{}, material_draws{}, material_frames{};
+        // material_shaders counts companion creations; material_unique counts distinct input digests among them.
+        std::atomic<uint64_t> material_unique{};
+        std::mutex material_digest_mutex;
+        std::unordered_set<uint64_t> material_digests;
         constexpr GUID material_companion{0x0f938132, 0x343b, 0x467d, {0xb6, 0xd4, 0x37, 0xb5, 0xca, 0x82, 0xa2, 0x5d}};
         IDXGISwapChain* active_chain{};
         std::optional<Camera> pending_camera;
@@ -146,6 +151,10 @@ namespace iw2_bridge
         bool looked_for_scene{};
         UINT backbuffer_width{}, backbuffer_height{};
         std::atomic<bool> captured_scene{};
+        // Lock-free mirrors of the scene-binding state, written only with state_mutex held (publish_scene_binding),
+        // read without it by the OM hooks to skip the lock when scene_binding_changed could not do anything.
+        std::atomic<ID3D11DepthStencilView*> bound_view_mirror{};
+        std::atomic<bool> scene_binding_idle{};
 
         struct DepthStatus
         {
@@ -257,10 +266,24 @@ namespace iw2_bridge
                 if (SUCCEEDED(created) &&
                     SUCCEEDED((*output)->SetPrivateDataInterface(material_companion, companion.Get())))
                 {
-                    if (material_shaders.fetch_add(1, std::memory_order_relaxed) < 3)
-                        console::info("[IW2/material] companion shader created (%zu bytes, rewrite_us=%lld create_us=%lld)\n",
-                            replacement.size(), std::chrono::duration_cast<std::chrono::microseconds>(rewrite_time).count(),
+                    material_shaders.fetch_add(1, std::memory_order_relaxed);
+                    // FNV-1a over the input bytecode; the first creation of each digest is logged once.
+                    uint64_t digest = 1469598103934665603ull;
+                    for (SIZE_T i = 0; i < length; ++i)
+                        digest = (digest ^ static_cast<const unsigned char*>(shader)[i]) * 1099511628211ull;
+                    bool first;
+                    {
+                        std::lock_guard digest_lock(material_digest_mutex);
+                        first = material_digests.insert(digest).second;
+                    }
+                    if (first)
+                    {
+                        material_unique.fetch_add(1, std::memory_order_relaxed);
+                        console::info("[IW2/material] companion shader created digest=%016llx input=%zu bytes (%zu bytes, rewrite_us=%lld create_us=%lld)\n",
+                            static_cast<unsigned long long>(digest), static_cast<size_t>(length), replacement.size(),
+                            std::chrono::duration_cast<std::chrono::microseconds>(rewrite_time).count(),
                             std::chrono::duration_cast<std::chrono::microseconds>(create_time).count());
+                    }
                 }
                 else
                     console::warn("[IW2/material] Driver refused the pavement companion or its association\n");
@@ -467,7 +490,8 @@ namespace iw2_bridge
         {
             std::atomic<uint64_t> binds{}, scene_binds{}, triggers{}, trigger_unarmed{}, injections{},
                 no_camera{}, no_targets{}, immediate_injections{}, deferred_injections{}, cameras{},
-                duplicate_triggers{}, extra_views{}, om_samples{}, om_ns{}, bridge_scene_ns{}, module_scene_ns{};
+                duplicate_triggers{}, extra_views{}, om_samples{}, om_ns{}, bridge_scene_ns{}, module_scene_ns{},
+                om_calls{}, om_locked{}, om_lock_ns{}, om_bind_ns{};
         } hdr_stats;
         std::mutex last_mutex;
         std::string last_trigger;
@@ -532,6 +556,14 @@ namespace iw2_bridge
             ComPtr<ID3D11ShaderResourceView> depth_srv;
         };
 
+        // Caller holds state_mutex. Idle means scene_binding_changed would change nothing for any `next`: no bound
+        // depth to snapshot, and the scene depth lookup already ran and found nothing.
+        void publish_scene_binding()
+        {
+            bound_view_mirror.store(bound_scene_view.Get(), std::memory_order_release);
+            scene_binding_idle.store(!bound_scene_depth && looked_for_scene && !scene_resource, std::memory_order_release);
+        }
+
         void reset_depth_frame()
         {
             bound_scene_view.Reset();
@@ -540,6 +572,7 @@ namespace iw2_bridge
             looked_for_scene = false;
             captured_scene = false;
             pending_depth_status = {};
+            publish_scene_binding();
         }
 
         bool in_game()
@@ -808,6 +841,10 @@ namespace iw2_bridge
                 bound_scene_view.Get() == next)
                 return;
 
+            struct Publish
+            {
+                ~Publish() { publish_scene_binding(); }
+            } publish;
             // The application has just left its primary scene DSV. Keep the first
             // copy before a later post-process, HUD binding or clear can replace it.
             snapshot_scene(context);
@@ -871,6 +908,7 @@ namespace iw2_bridge
                     bound_scene_depth = direct_scene;
                     snapshot_scene(frame.context.Get());
                 }
+                publish_scene_binding();
             }
             if (captured_scene && depth_copy_desc.Width == out.width && depth_copy_desc.Height == out.height)
             {
@@ -1348,11 +1386,36 @@ namespace iw2_bridge
             static bool sample()
             {
                 static thread_local unsigned phase{};
-                return !injecting && ++phase % stride == 0;
+                if (injecting)
+                    return false;
+                const auto n = ++phase;
+                // Exact hooked-call count, flushed per thread every 1024 calls (error below 1024 per thread).
+                if ((n & 1023) == 0)
+                    hdr_stats.om_calls.fetch_add(1024, std::memory_order_relaxed);
+                return n % stride == 0;
             }
             Clock::time_point start = sample() ? Clock::now() : Clock::time_point{};
             Clock::duration before{};
+            Clock::duration lock_wait{};
             bool separate_scene{};
+
+            // Scene-depth bookkeeping after the original call. Skips state_mutex when scene_binding_changed
+            // provably returns without effect: inside_present (thread local), idle state, or the DSV already bound.
+            // The mirrors can only be stale relative to a writer holding state_mutex, which is the same outcome as
+            // this call having run just before that writer; scene_binding_changed re-checks under the lock.
+            void scene_binding(ID3D11DeviceContext* context, ID3D11DepthStencilView* depth)
+            {
+                if (inside_present || scene_binding_idle.load(std::memory_order_acquire) ||
+                    bound_view_mirror.load(std::memory_order_acquire) == depth)
+                    return;
+                const bool sampled = start.time_since_epoch().count() != 0;
+                const auto waited = sampled ? Clock::now() : Clock::time_point{};
+                std::lock_guard lock(state_mutex);
+                if (sampled)
+                    lock_wait += Clock::now() - waited;
+                hdr_stats.om_locked.fetch_add(1, std::memory_order_relaxed);
+                scene_binding_changed(context, depth);
+            }
 
             void stop_before_original(bool scene_attempt)
             {
@@ -1371,6 +1434,8 @@ namespace iw2_bridge
                 if (!start.time_since_epoch().count() || separate_scene)
                     return;
                 hdr_stats.om_ns.fetch_add(nanoseconds(before + (Clock::now() - start)), std::memory_order_relaxed);
+                hdr_stats.om_bind_ns.fetch_add(nanoseconds(before), std::memory_order_relaxed);
+                hdr_stats.om_lock_ns.fetch_add(nanoseconds(lock_wait), std::memory_order_relaxed);
                 hdr_stats.om_samples.fetch_add(1, std::memory_order_relaxed);
             }
         };
@@ -1609,10 +1674,7 @@ namespace iw2_bridge
             timing.resume_after_original();
             // The legacy scene-depth snapshot (Present path, capture hook) only follows the immediate context.
             if (!injecting && context == depth_context && !captured_scene.load(std::memory_order_relaxed))
-            {
-                std::lock_guard lock(state_mutex);
-                scene_binding_changed(context, depth);
-            }
+                timing.scene_binding(context, depth);
             timing.finish();
         }
 
@@ -1635,10 +1697,7 @@ namespace iw2_bridge
             timing.resume_after_original();
             if (!injecting && count != D3D11_KEEP_RENDER_TARGETS_AND_DEPTH_STENCIL && context == depth_context &&
                 !captured_scene.load(std::memory_order_relaxed))
-            {
-                std::lock_guard lock(state_mutex);
-                scene_binding_changed(context, depth);
-            }
+                timing.scene_binding(context, depth);
             timing.finish();
         }
 
@@ -1913,6 +1972,15 @@ namespace iw2_bridge
                 static_cast<unsigned long long>(hdr_stats.om_ns.load()),
                 static_cast<unsigned long long>(hdr_stats.bridge_scene_ns.load()),
                 static_cast<unsigned long long>(hdr_stats.module_scene_ns.load()));
+            {
+                const auto calls = hdr_stats.om_calls.load();
+                const auto epochs = std::max<uint64_t>(1, hdr_present_epoch.load() - 1);
+                console::info("[IW2/hdr] om_split om_calls=%llu calls_per_present=%.1f om_locked=%llu om_lock_ns=%llu om_bind_ns=%llu (sampled 1 in %u; om_ns - om_bind_ns - om_lock_ns = work after the original call)\n",
+                    static_cast<unsigned long long>(calls), static_cast<double>(calls) / static_cast<double>(epochs),
+                    static_cast<unsigned long long>(hdr_stats.om_locked.load()),
+                    static_cast<unsigned long long>(hdr_stats.om_lock_ns.load()),
+                    static_cast<unsigned long long>(hdr_stats.om_bind_ns.load()), OmTiming::stride);
+            }
             console::info("[IW2/hdr] vtables immediate=%p deferred=%p originals=%zu\n", immediate_vtable, deferred_vtable,
                 original_count.load());
             if (targets)
@@ -2211,14 +2279,15 @@ namespace iw2_bridge
             {
                 if (material_hooks && args.size() > 1)
                     material_enabled = std::atoi(args[1]) != 0;
-                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu indexed=%llu instanced=%llu candidates=%llu matched_targets=%llu clears=%llu draws=%llu frames=%llu\n",
+                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu indexed=%llu instanced=%llu candidates=%llu matched_targets=%llu clears=%llu draws=%llu frames=%llu unique=%llu\n",
                     material_enabled.load() ? 1 : 0, static_cast<unsigned long long>(material_shaders.load()),
                     static_cast<unsigned long long>(material_indexed.load()),
                     static_cast<unsigned long long>(material_instanced.load()),
                     static_cast<unsigned long long>(material_candidates.load()),
                     static_cast<unsigned long long>(material_world_draws.load()),
                     static_cast<unsigned long long>(material_clears.load()), static_cast<unsigned long long>(material_draws.load()),
-                    static_cast<unsigned long long>(material_frames.load()));
+                    static_cast<unsigned long long>(material_frames.load()),
+                    static_cast<unsigned long long>(material_unique.load()));
             });
             command::add("iw2_depth_status", []
             {
