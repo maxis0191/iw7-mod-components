@@ -1318,12 +1318,12 @@ namespace iw2_bridge
             if (color_texture.Get() != static_cast<ID3D11Resource*>(targets->color.Get()) ||
                 depth_texture.Get() != static_cast<ID3D11Resource*>(targets->depth.Get()))
                 return false;
-            D3D11_RENDER_TARGET_VIEW_DESC color_view{};
-            D3D11_DEPTH_STENCIL_VIEW_DESC depth_view{};
-            color->GetDesc(&color_view);
-            depth->GetDesc(&depth_view);
-            if (color_view.ViewDimension != D3D11_RTV_DIMENSION_TEXTURE2D || color_view.Texture2D.MipSlice != 0 ||
-                depth_view.ViewDimension != D3D11_DSV_DIMENSION_TEXTURE2D || depth_view.Texture2D.MipSlice != 0)
+            D3D11_RENDER_TARGET_VIEW_DESC color_view_desc{};
+            D3D11_DEPTH_STENCIL_VIEW_DESC depth_view_desc{};
+            color->GetDesc(&color_view_desc);
+            depth->GetDesc(&depth_view_desc);
+            if (color_view_desc.ViewDimension != D3D11_RTV_DIMENSION_TEXTURE2D || color_view_desc.Texture2D.MipSlice != 0 ||
+                depth_view_desc.ViewDimension != D3D11_DSV_DIMENSION_TEXTURE2D || depth_view_desc.Texture2D.MipSlice != 0)
                 return false;
 
             ComPtr<ID3D11UnorderedAccessView> slot_one;
