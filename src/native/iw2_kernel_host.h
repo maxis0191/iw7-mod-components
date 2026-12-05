@@ -60,6 +60,9 @@ IW2_KERNEL_API iw2_kernel_counts_t iw2_kernel_counts(void);
 IW2_KERNEL_API void iw2_kernel_visit_dvars(const char* prefix, iw2_dvar_visitor_fn visitor, void* user);
 // 1 = written, 0 = unknown name, -1 = invalid value.
 IW2_KERNEL_API int iw2_kernel_set_dvar_text(const char* name, const char* value);
+// Optional native bridge export. A null destination queries the required
+// capacity. With a destination, returns bytes written or zero to use stock.
+IW2_KERNEL_API size_t iw2_kernel_patch_world_shader(const void* shader, size_t size, void* destination, size_t capacity);
 
 #ifdef __cplusplus
 }

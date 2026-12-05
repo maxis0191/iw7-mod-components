@@ -9,16 +9,22 @@
 #include "game/game.hpp"
 
 #include <DirectXMath.h>
+#include <d3d11_1.h>
 #include <utils/hook.hpp>
+#include <utils/nt.hpp>
 #include <wrl/client.h>
 #include "iw2_kernel_host.h"
 #include "iw2_dx11_state.h"
 #include <array>
 #include <atomic>
+#include <cstddef>
+#include <cstring>
 #include <fstream>
+#include <new>
 #include <unordered_map>
 #include <memory>
 #include <thread>
+#include <vector>
 #if __has_include("paris_debugger.hpp")
 #include "paris_debugger.hpp"
 #endif
@@ -45,6 +51,10 @@ namespace iw2_bridge
         using SetTargetsAndUavs = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, UINT,
             ID3D11RenderTargetView* const*, ID3D11DepthStencilView*, UINT, UINT,
             ID3D11UnorderedAccessView* const*, const UINT*);
+        using DrawIndexed = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, UINT, UINT, INT);
+        using ClearDepth = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, ID3D11DepthStencilView*, UINT, FLOAT, UINT8);
+        using CreatePixelShader = HRESULT (STDMETHODCALLTYPE*)(ID3D11Device*, const void*, SIZE_T,
+            ID3D11ClassLinkage*, ID3D11PixelShader**);
 
         // These globals are per-build and match gui::get_swap_chain in this client.
         constexpr uintptr_t active_window_address = 0x148B1BE34;
@@ -52,6 +62,9 @@ namespace iw2_bridge
         constexpr size_t present_slot = 8;
         constexpr size_t om_set_targets_slot = 33;
         constexpr size_t om_set_targets_and_uavs_slot = 34;
+        constexpr size_t draw_indexed_slot = 12;
+        constexpr size_t clear_depth_slot = 53;
+        constexpr size_t create_pixel_shader_slot = 15;
         // The second world-view matrix finalization in the engine's scene setup.
         constexpr uintptr_t world_view_call = 0x140E35A69;
         constexpr uintptr_t finalize_view_address = 0x140E3BF40;
@@ -103,12 +116,18 @@ namespace iw2_bridge
             decltype(&iw2_kernel_read_logs) logs{};
             decltype(&iw2_kernel_visit_dvars) visit_dvars{};
             decltype(&iw2_kernel_set_dvar_text) set_dvar{};
+            decltype(&iw2_kernel_patch_world_shader) patch_world_shader{};
         };
 
         Kernel kernel;
         fs::path kernel_shadow;
         std::recursive_mutex state_mutex;
         bool active{};
+        bool material_hooks{};
+        std::atomic<bool> material_enabled{};
+        std::atomic<decltype(&D3D11CreateDevice)> original_create_device{};
+        std::atomic<uint64_t> material_shaders{}, material_clears{}, material_draws{}, material_frames{};
+        constexpr GUID material_companion{0x0f938132, 0x343b, 0x467d, {0xb6, 0xd4, 0x37, 0xb5, 0xca, 0x82, 0xa2, 0x5d}};
         IDXGISwapChain* active_chain{};
         std::optional<Camera> pending_camera;
         std::atomic<ID3D11DeviceContext*> depth_context{};
@@ -180,6 +199,105 @@ namespace iw2_bridge
                 return false;
             }
             return true;
+        }
+
+        HRESULT STDMETHODCALLTYPE create_material_shader(ID3D11Device* device, const void* shader, SIZE_T length,
+            ID3D11ClassLinkage* linkage, ID3D11PixelShader** output)
+        {
+            CreatePixelShader original{};
+            std::vector<std::byte> replacement;
+            {
+                std::lock_guard lock(state_mutex);
+                original = reinterpret_cast<CreatePixelShader>(patches.at(slot(device, create_pixel_shader_slot)).original);
+                if (active && kernel.patch_world_shader && output && !linkage && device == dx::device)
+                {
+                    if (const auto size = kernel.patch_world_shader(shader, length, nullptr, 0))
+                    {
+                        try
+                        {
+                            replacement.resize(size);
+                            replacement.resize(kernel.patch_world_shader(shader, length, replacement.data(), size));
+                        }
+                        catch (const std::bad_alloc&)
+                        {
+                            replacement.clear();
+                        }
+                    }
+                }
+            }
+            const auto result = original(device, shader, length, linkage, output);
+            if (SUCCEEDED(result) && !replacement.empty() && *output)
+            {
+                ComPtr<ID3D11PixelShader> companion;
+                if (SUCCEEDED(original(device, replacement.data(), replacement.size(), nullptr, companion.GetAddressOf())) &&
+                    SUCCEEDED((*output)->SetPrivateDataInterface(material_companion, companion.Get())))
+                    material_shaders.fetch_add(1, std::memory_order_relaxed);
+                else
+                    console::warn("[IW2/material] Driver refused the pavement companion or its association\n");
+            }
+            return result;
+        }
+
+        void patch_material_device(ID3D11Device* device)
+        {
+            if (device && !patch_slot(slot(device, create_pixel_shader_slot), reinterpret_cast<void*>(&create_material_shader)))
+                console::warn("[IW2/material] Could not intercept CreatePixelShader\n");
+        }
+
+        HRESULT WINAPI create_material_device(IDXGIAdapter* adapter, D3D_DRIVER_TYPE type, HMODULE software,
+            UINT flags, const D3D_FEATURE_LEVEL* levels, UINT num_levels, UINT sdk, ID3D11Device** device,
+            D3D_FEATURE_LEVEL* feature, ID3D11DeviceContext** context)
+        {
+            const auto result = original_create_device.load(std::memory_order_acquire)(
+                adapter, type, software, flags, levels, num_levels, sdk, device, feature, context);
+            if (SUCCEEDED(result) && device && *device && *device == dx::device)
+            {
+                std::lock_guard lock(state_mutex);
+                if (active)
+                    patch_material_device(*device);
+            }
+            return result;
+        }
+
+        // Use the stock import's name table even when its address already
+        // points to the native directx stub (the normal IW7-mod setup).
+        void** find_device_import()
+        {
+            const utils::nt::library host{reinterpret_cast<HMODULE>(game::base_address)};
+            const auto* header = host.get_optional_header();
+            if (!header)
+                return nullptr;
+            auto* base = host.get_ptr();
+            const size_t size = header->SizeOfImage;
+            const auto in_image = [size](size_t offset, size_t count)
+            { return offset < size && count <= size - offset; };
+            const auto& dir = header->DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+            if (!dir.VirtualAddress || !in_image(dir.VirtualAddress, dir.Size))
+                return nullptr;
+            const auto* imports = reinterpret_cast<const IMAGE_IMPORT_DESCRIPTOR*>(base + dir.VirtualAddress);
+            constexpr char library[] = "d3d11.dll";
+            constexpr char symbol[] = "D3D11CreateDevice";
+            for (size_t i = 0; i < dir.Size / sizeof(*imports) && imports[i].Name; ++i)
+            {
+                const auto& item = imports[i];
+                if (!in_image(item.Name, sizeof(library)) ||
+                    _strnicmp(reinterpret_cast<const char*>(base + item.Name), library, sizeof(library)) != 0 ||
+                    !item.OriginalFirstThunk || !item.FirstThunk)
+                    continue;
+                for (size_t lookup = item.OriginalFirstThunk, address = item.FirstThunk;
+                    in_image(lookup, sizeof(IMAGE_THUNK_DATA64)) && in_image(address, sizeof(void*));
+                    lookup += sizeof(IMAGE_THUNK_DATA64), address += sizeof(void*))
+                {
+                    const auto name = reinterpret_cast<const IMAGE_THUNK_DATA64*>(base + lookup)->u1.AddressOfData;
+                    if (!name)
+                        break;
+                    constexpr size_t offset = offsetof(IMAGE_IMPORT_BY_NAME, Name);
+                    if (!IMAGE_SNAP_BY_ORDINAL64(name) && in_image(name, offset + sizeof(symbol)) &&
+                        std::memcmp(base + name + offset, symbol, sizeof(symbol)) == 0)
+                        return reinterpret_cast<void**>(base + address);
+                }
+            }
+            return nullptr;
         }
 
         IDXGISwapChain* get_swap_chain()
@@ -261,6 +379,10 @@ namespace iw2_bridge
             int color_index{-1}, depth_index{-1};
             UINT width{}, height{};
             DXGI_FORMAT color_format{};
+            ComPtr<ID3D11RenderTargetView> material_rtv;
+            ComPtr<ID3D11ShaderResourceView> material_srv;
+            ComPtr<ID3D11BlendState> material_blend;
+            mutable std::atomic<uint64_t> material_clear_epoch{}, material_draw_epoch{};
         };
 
         std::atomic<std::shared_ptr<const Targets>> targets_snapshot;
@@ -306,6 +428,8 @@ namespace iw2_bridge
             void** vtable{};
             void* om{};
             void* om_uav{};
+            void* draw{};
+            void* clear_depth{};
         };
         std::array<Originals, 8> originals;
         std::atomic<size_t> original_count{};
@@ -721,6 +845,44 @@ namespace iw2_bridge
             return names;
         }
 
+        void create_material_target(Targets& targets, const D3D11_TEXTURE2D_DESC& color)
+        {
+            D3D11_TEXTURE2D_DESC desc{};
+            desc.Width = color.Width;
+            desc.Height = color.Height;
+            desc.MipLevels = 1;
+            desc.ArraySize = 1;
+            desc.Format = DXGI_FORMAT_R32G32B32A32_FLOAT;
+            desc.SampleDesc = color.SampleDesc;
+            desc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+            ComPtr<ID3D11Texture2D> texture;
+            ComPtr<ID3D11RenderTargetView> rtv;
+            ComPtr<ID3D11ShaderResourceView> srv;
+            D3D11_BLEND_DESC blend{};
+            blend.IndependentBlendEnable = TRUE;
+            for (auto& target : blend.RenderTarget)
+            {
+                target.SrcBlend = target.SrcBlendAlpha = D3D11_BLEND_ONE;
+                target.DestBlend = target.DestBlendAlpha = D3D11_BLEND_ZERO;
+                target.BlendOp = target.BlendOpAlpha = D3D11_BLEND_OP_ADD;
+            }
+            blend.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+            blend.RenderTarget[1].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+            if (FAILED(targets.device->CreateTexture2D(&desc, nullptr, texture.GetAddressOf())) ||
+                FAILED(targets.device->CreateRenderTargetView(texture.Get(), nullptr, rtv.GetAddressOf())) ||
+                FAILED(targets.device->CreateShaderResourceView(texture.Get(), nullptr, srv.GetAddressOf())) ||
+                FAILED(targets.device->CreateBlendState(&blend, targets.material_blend.GetAddressOf())))
+            {
+                console::warn("[IW2/material] Could not create normal/gloss capture target\n");
+                return;
+            }
+            constexpr GUID field_name{0x429b8c22, 0x9188, 0x4b0c, {0x87, 0x42, 0xac, 0xb0, 0xbf, 0x85, 0xc2, 0x00}};
+            constexpr char label[] = "IW2 World Material";
+            texture->SetPrivateData(field_name, sizeof(label) - 1, label);
+            targets.material_rtv = std::move(rtv);
+            targets.material_srv = std::move(srv);
+        }
+
         // Called from the renderer pipeline loop. Builds the immutable target snapshot (views over the
         // engine's own textures) when the pool changed: map load, resolution change, device reset.
         void refresh_targets()
@@ -845,6 +1007,8 @@ namespace iw2_bridge
             next->width = cd.Width;
             next->height = cd.Height;
             next->color_format = cd.Format;
+            if (material_hooks)
+                create_material_target(*next, cd);
             targets_snapshot.store(std::shared_ptr<const Targets>(std::move(next)));
             targets_dirty = false;
         }
@@ -910,8 +1074,9 @@ namespace iw2_bridge
                 return;
             }
             const bool deferred = context->GetType() == D3D11_DEVICE_CONTEXT_DEFERRED;
-            iw2_scene_frame_t scene{};
-            scene.struct_size = sizeof(scene);
+            iw2_scene_world_frame_t world{};
+            auto& scene = world.scene;
+            scene.struct_size = sizeof(world);
             scene.flags = deferred ? IW2_SCENE_DEFERRED : 0u;
             scene.d3d11_device = targets.device.Get();
             scene.d3d11_context = context;
@@ -925,6 +1090,13 @@ namespace iw2_bridge
             scene.prepass_color_srv = targets.input_srvs[PrepassColor].Get();
             scene.albedo_srv = targets.input_srvs[Albedo].Get();
             scene.specular_srv = targets.input_srvs[Specular].Get();
+            if (material_enabled.load(std::memory_order_relaxed) &&
+                targets.material_clear_epoch.load(std::memory_order_relaxed) == epoch &&
+                targets.material_draw_epoch.load(std::memory_order_relaxed) == epoch)
+            {
+                world.world_material_srv = targets.material_srv.Get();
+                material_frames.fetch_add(1, std::memory_order_relaxed);
+            }
             scene.width = targets.width;
             scene.height = targets.height;
             scene.color_format = targets.color_format;
@@ -1076,6 +1248,148 @@ namespace iw2_bridge
             }
         };
 
+        bool opaque_material_state(ID3D11BlendState* stock)
+        {
+            if (!stock)
+                return false;
+            D3D11_BLEND_DESC desc{};
+            stock->GetDesc(&desc);
+            if (desc.AlphaToCoverageEnable || !desc.IndependentBlendEnable || desc.RenderTarget[0].BlendEnable ||
+                desc.RenderTarget[0].RenderTargetWriteMask != D3D11_COLOR_WRITE_ENABLE_ALL ||
+                desc.RenderTarget[1].RenderTargetWriteMask != 0)
+                return false;
+            ComPtr<ID3D11BlendState1> extended;
+            if (SUCCEEDED(stock->QueryInterface(IID_PPV_ARGS(extended.GetAddressOf()))))
+            {
+                D3D11_BLEND_DESC1 desc1{};
+                extended->GetDesc1(&desc1);
+                if (desc1.RenderTarget[0].LogicOpEnable)
+                    return false;
+            }
+            return true;
+        }
+
+        bool draw_material(ID3D11DeviceContext* context, const Originals& original, UINT count, UINT start, INT base)
+        {
+            if (injecting || !material_enabled.load(std::memory_order_relaxed) ||
+                !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed))
+                return false;
+            const auto targets = targets_snapshot.load();
+            const auto epoch = hdr_present_epoch.load(std::memory_order_relaxed);
+            if (!targets || !targets->material_rtv ||
+                targets->material_clear_epoch.load(std::memory_order_relaxed) != epoch)
+                return false;
+
+            ComPtr<ID3D11PixelShader> shader;
+            context->PSGetShader(shader.GetAddressOf(), nullptr, nullptr);
+            if (!shader)
+                return false;
+            ComPtr<IUnknown> companion;
+            UINT bytes = sizeof(IUnknown*);
+            if (FAILED(shader->GetPrivateData(material_companion, &bytes, companion.GetAddressOf())))
+                return false;
+            ComPtr<ID3D11PixelShader> replacement;
+            if (FAILED(companion.As(&replacement)))
+                return false;
+
+            // Pre-existing single-target world draw only. The scope lasts one
+            // draw so stock shaders that export o1, later draws, and command-list
+            // resets cannot write to our target or inherit our state.
+            constexpr UINT slots = D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT;
+            ID3D11RenderTargetView* raw[slots]{};
+            ComPtr<ID3D11DepthStencilView> depth;
+            context->OMGetRenderTargets(slots, raw, depth.GetAddressOf());
+            ComPtr<ID3D11RenderTargetView> color;
+            color.Attach(raw[0]);
+            bool additional_targets = false;
+            for (UINT i = 1; i < slots; ++i)
+            {
+                if (raw[i])
+                {
+                    additional_targets = true;
+                    raw[i]->Release();
+                }
+            }
+            if (!color || !depth || additional_targets)
+                return false;
+            ComPtr<ID3D11Resource> color_texture, depth_texture;
+            color->GetResource(color_texture.GetAddressOf());
+            depth->GetResource(depth_texture.GetAddressOf());
+            if (color_texture.Get() != static_cast<ID3D11Resource*>(targets->color.Get()) ||
+                depth_texture.Get() != static_cast<ID3D11Resource*>(targets->depth.Get()))
+                return false;
+            D3D11_RENDER_TARGET_VIEW_DESC color_view{};
+            D3D11_DEPTH_STENCIL_VIEW_DESC depth_view{};
+            color->GetDesc(&color_view);
+            depth->GetDesc(&depth_view);
+            if (color_view.ViewDimension != D3D11_RTV_DIMENSION_TEXTURE2D || color_view.Texture2D.MipSlice != 0 ||
+                depth_view.ViewDimension != D3D11_DSV_DIMENSION_TEXTURE2D || depth_view.Texture2D.MipSlice != 0)
+                return false;
+
+            ComPtr<ID3D11UnorderedAccessView> slot_one;
+            context->OMGetRenderTargetsAndUnorderedAccessViews(0, nullptr, nullptr, 1, 1, slot_one.GetAddressOf());
+            if (slot_one)
+                return false;
+            ComPtr<ID3D11DepthStencilState> z_state;
+            UINT stencil{};
+            context->OMGetDepthStencilState(z_state.GetAddressOf(), &stencil);
+            if (!z_state)
+                return false;
+            D3D11_DEPTH_STENCIL_DESC depth_state{};
+            z_state->GetDesc(&depth_state);
+            if (!depth_state.DepthEnable || depth_state.DepthWriteMask != D3D11_DEPTH_WRITE_MASK_ZERO ||
+                (depth_state.DepthFunc != D3D11_COMPARISON_GREATER_EQUAL && depth_state.DepthFunc != D3D11_COMPARISON_EQUAL))
+                return false;
+            ComPtr<ID3D11BlendState> blend;
+            FLOAT factors[4]{};
+            UINT sample_mask{};
+            context->OMGetBlendState(blend.GetAddressOf(), factors, &sample_mask);
+            if (!opaque_material_state(blend.Get()))
+                return false;
+
+            ID3D11RenderTargetView* views[]{color.Get(), targets->material_rtv.Get()};
+            const auto set_targets = reinterpret_cast<SetTargetsAndUavs>(original.om_uav);
+            set_targets(context, 2, views, depth.Get(), 2, D3D11_KEEP_UNORDERED_ACCESS_VIEWS, nullptr, nullptr);
+            context->OMSetBlendState(targets->material_blend.Get(), factors, sample_mask);
+            context->PSSetShader(replacement.Get(), nullptr, 0);
+            reinterpret_cast<DrawIndexed>(original.draw)(context, count, start, base);
+            context->PSSetShader(shader.Get(), nullptr, 0);
+            context->OMSetBlendState(blend.Get(), factors, sample_mask);
+            set_targets(context, 1, views, depth.Get(), 1, D3D11_KEEP_UNORDERED_ACCESS_VIEWS, nullptr, nullptr);
+            targets->material_draw_epoch.store(epoch, std::memory_order_relaxed);
+            material_draws.fetch_add(1, std::memory_order_relaxed);
+            return true;
+        }
+
+        void STDMETHODCALLTYPE material_draw_indexed(ID3D11DeviceContext* context, UINT count, UINT start, INT base)
+        {
+            const auto* original = find_originals(context);
+            if (!draw_material(context, *original, count, start, base))
+                reinterpret_cast<DrawIndexed>(original->draw)(context, count, start, base);
+        }
+
+        void STDMETHODCALLTYPE material_clear_depth(ID3D11DeviceContext* context, ID3D11DepthStencilView* depth,
+            UINT flags, FLOAT value, UINT8 stencil)
+        {
+            const auto* original = find_originals(context);
+            reinterpret_cast<ClearDepth>(original->clear_depth)(context, depth, flags, value, stencil);
+            if (injecting || !depth || !(flags & D3D11_CLEAR_DEPTH) ||
+                !material_enabled.load(std::memory_order_relaxed))
+                return;
+            const auto targets = targets_snapshot.load();
+            if (!targets || !targets->material_rtv)
+                return;
+            ComPtr<ID3D11Resource> resource;
+            depth->GetResource(resource.GetAddressOf());
+            if (resource.Get() != static_cast<ID3D11Resource*>(targets->depth.Get()))
+                return;
+            constexpr FLOAT invalid[]{0, 0, 0, -1};
+            context->ClearRenderTargetView(targets->material_rtv.Get(), invalid);
+            targets->material_draw_epoch.store(0, std::memory_order_relaxed);
+            targets->material_clear_epoch.store(hdr_present_epoch.load(std::memory_order_relaxed), std::memory_order_relaxed);
+            material_clears.fetch_add(1, std::memory_order_relaxed);
+        }
+
         // Patch the OM binds of the vtable `object` belongs to. Immediate and deferred contexts have different
         // vtables on this runtime (measured by the module test), so each is patched on its own.
         bool patch_om_vtable(void* object)
@@ -1086,12 +1400,17 @@ namespace iw2_bridge
             if (count >= originals.size())
                 return false;
             auto** table = *reinterpret_cast<void***>(object);
-            const Originals entry{table, table[om_set_targets_slot], table[om_set_targets_and_uavs_slot]};
+            const Originals entry{table, table[om_set_targets_slot], table[om_set_targets_and_uavs_slot],
+                table[draw_indexed_slot], table[clear_depth_slot]};
             if (!patch_slot(slot(object, om_set_targets_slot), reinterpret_cast<void*>(&om_set_targets)) ||
                 !patch_slot(slot(object, om_set_targets_and_uavs_slot), reinterpret_cast<void*>(&om_set_targets_and_uavs)))
                 return false;
             originals[count] = entry;
             original_count.store(count + 1, std::memory_order_release);
+            if (material_hooks &&
+                (!patch_slot(slot(object, clear_depth_slot), reinterpret_cast<void*>(&material_clear_depth)) ||
+                    !patch_slot(slot(object, draw_indexed_slot), reinterpret_cast<void*>(&material_draw_indexed))))
+                console::warn("[IW2/material] Could not intercept depth clear and indexed draw on one context class\n");
             return true;
         }
 
@@ -1518,6 +1837,8 @@ namespace iw2_bridge
 
                 if (context)
                 {
+                    if (material_hooks)
+                        patch_material_device(dx::device);
                     patch_om_vtable(context);
                     immediate_vtable = *reinterpret_cast<void**>(context);
                     // Deferred contexts are another class with their own vtable: patch it through a throwaway
@@ -1618,6 +1939,8 @@ namespace iw2_bridge
             IW2_BIND(visit_dvars, iw2_kernel_visit_dvars);
             IW2_BIND(set_dvar, iw2_kernel_set_dvar_text);
 #undef IW2_BIND
+            kernel.patch_world_shader = reinterpret_cast<decltype(kernel.patch_world_shader)>(
+                GetProcAddress(kernel.image, "iw2_kernel_patch_world_shader"));
             if (!kernel.start(modules.c_str(), data.c_str()))
                 return false;
             autoload_directory = std::move(modules);
@@ -1639,6 +1962,22 @@ namespace iw2_bridge
                 return;
             }
             active = true;
+            wchar_t material_env[2]{};
+            material_hooks = kernel.patch_world_shader &&
+                GetEnvironmentVariableW(L"IW2_WORLD_MATERIAL", material_env, 2) == 1 && material_env[0] == L'1';
+            if (material_hooks)
+            {
+                material_enabled = true;
+                if (auto** import = find_device_import(); import && *import)
+                {
+                    original_create_device.store(reinterpret_cast<decltype(&D3D11CreateDevice)>(*import), std::memory_order_release);
+                    if (!patch_slot(import, reinterpret_cast<void*>(&create_material_device)))
+                        console::warn("[IW2/material] Could not intercept the early device import\n");
+                }
+                else
+                    console::warn("[IW2/material] Early device import unavailable; will attach on the renderer tick\n");
+                patch_material_device(dx::device);
+            }
             const auto* site = reinterpret_cast<const unsigned char*>(world_view_call);
             if (readable(site, world_view_call_bytes.size()) &&
                 std::equal(world_view_call_bytes.begin(), world_view_call_bytes.end(), site))
@@ -1677,6 +2016,15 @@ namespace iw2_bridge
                 console::info("[IW2/hdr] tracing the next %d render-target binds into iw2/data/hdr_trace.txt\n", binds);
             });
             command::add("iw2_hdr_status", [] { print_status(); });
+            command::add("iw2_material_capture", [](const command::params& args)
+            {
+                if (material_hooks && args.size() > 1)
+                    material_enabled = std::atoi(args[1]) != 0;
+                console::info("[IW2/material] GL PROBE enabled=%d shaders=%llu clears=%llu draws=%llu frames=%llu\n",
+                    material_enabled.load() ? 1 : 0, static_cast<unsigned long long>(material_shaders.load()),
+                    static_cast<unsigned long long>(material_clears.load()), static_cast<unsigned long long>(material_draws.load()),
+                    static_cast<unsigned long long>(material_frames.load()));
+            });
             command::add("iw2_depth_status", []
             {
                 std::lock_guard lock(state_mutex);
@@ -1700,6 +2048,7 @@ namespace iw2_bridge
             paris_see::set_before_capture(nullptr);
 #endif
             hdr_enabled = false;
+            material_enabled = false;
             for (int i = 0; i < 2000 && hdr_inflight.load() > 0; ++i)
                 std::this_thread::sleep_for(1ms);
             targets_snapshot.store(std::shared_ptr<const Targets>());

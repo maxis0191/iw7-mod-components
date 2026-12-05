@@ -112,6 +112,15 @@ typedef struct iw2_scene_frame_s {
     void*    specular_srv;        // ID3D11ShaderResourceView* "Frontend Specular"
 } iw2_scene_frame_t;
 
+// Extended scene storage. Check scene.struct_size before casting the callback
+// pointer to this type. Keep sizeof(iw2_scene_frame_t) stable for v2 consumers.
+typedef struct iw2_scene_world_frame_s {
+    iw2_scene_frame_t scene;
+    // R/G octahedral world normal remapped to [0,1], B native gloss, A SV_Position.z.
+    // Negative alpha is uncovered. Accept a nonnegative alpha only when it matches depth_srv.
+    void*    world_material_srv;  // Optional DXGI_FORMAT_R32G32B32A32_FLOAT material capture
+} iw2_scene_world_frame_t;
+
 typedef void (*iw2_cmd_fn)(int argc, const char** argv, void* user_data);
 typedef void (*iw2_frame_fn)(float delta_seconds, uint64_t frame_index, void* user_data);
 typedef void (*iw2_render_fn)(const iw2_render_frame_t* frame, void* user_data);
