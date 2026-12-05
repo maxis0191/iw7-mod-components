@@ -52,7 +52,6 @@ namespace iw2_bridge
             ID3D11RenderTargetView* const*, ID3D11DepthStencilView*, UINT, UINT,
             ID3D11UnorderedAccessView* const*, const UINT*);
         using DrawIndexed = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, UINT, UINT, INT);
-        using ClearDepth = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, ID3D11DepthStencilView*, UINT, FLOAT, UINT8);
         using CreatePixelShader = HRESULT (STDMETHODCALLTYPE*)(ID3D11Device*, const void*, SIZE_T,
             ID3D11ClassLinkage*, ID3D11PixelShader**);
 
@@ -63,7 +62,6 @@ namespace iw2_bridge
         constexpr size_t om_set_targets_slot = 33;
         constexpr size_t om_set_targets_and_uavs_slot = 34;
         constexpr size_t draw_indexed_slot = 12;
-        constexpr size_t clear_depth_slot = 53;
         constexpr size_t create_pixel_shader_slot = 15;
         // The second world-view matrix finalization in the engine's scene setup.
         constexpr uintptr_t world_view_call = 0x140E35A69;
@@ -126,7 +124,17 @@ namespace iw2_bridge
         bool material_hooks{};
         std::atomic<bool> material_enabled{};
         std::atomic<decltype(&D3D11CreateDevice)> original_create_device{};
-        std::atomic<uint64_t> material_shaders{}, material_clears{}, material_draws{}, material_frames{};
+        std::atomic<ID3D11Device*> material_device{};
+        std::mutex material_rewriter_mutex;
+        decltype(&iw2_kernel_patch_world_shader) material_rewriter{};
+        struct ShaderOriginal
+        {
+            void** slot;
+            CreatePixelShader create;
+        };
+        std::array<ShaderOriginal, 8> shader_originals{};
+        std::atomic<size_t> shader_original_count{};
+        std::atomic<uint64_t> material_shaders{}, material_candidates{}, material_clears{}, material_draws{}, material_frames{};
         constexpr GUID material_companion{0x0f938132, 0x343b, 0x467d, {0xb6, 0xd4, 0x37, 0xb5, 0xca, 0x82, 0xa2, 0x5d}};
         IDXGISwapChain* active_chain{};
         std::optional<Camera> pending_camera;
@@ -204,36 +212,55 @@ namespace iw2_bridge
         HRESULT STDMETHODCALLTYPE create_material_shader(ID3D11Device* device, const void* shader, SIZE_T length,
             ID3D11ClassLinkage* linkage, ID3D11PixelShader** output)
         {
-            CreatePixelShader original{};
+            const auto* address = slot(device, create_pixel_shader_slot);
+            const auto end = shader_originals.begin() + shader_original_count.load(std::memory_order_acquire);
+            const auto hook = std::find_if(shader_originals.begin(), end,
+                [address](const ShaderOriginal& entry) { return entry.slot == address; });
+            if (hook == end)
+                return E_UNEXPECTED;
+            const auto original = hook->create;
+            const auto result = original(device, shader, length, linkage, output);
+            if (FAILED(result) || !output || !*output || linkage || device != material_device.load())
+                return result;
+
             std::vector<std::byte> replacement;
+            Clock::duration rewrite_time{};
             {
-                std::lock_guard lock(state_mutex);
-                original = reinterpret_cast<CreatePixelShader>(patches.at(slot(device, create_pixel_shader_slot)).original);
-                if (active && kernel.patch_world_shader && output && !linkage && device == dx::device)
+                // Shader creation can run on a zone worker while the renderer waits on the
+                // driver. The rewriter lock protects the kernel DLL without taking state_mutex
+                // or entering D3D while held.
+                std::lock_guard lock(material_rewriter_mutex);
+                if (material_rewriter)
                 {
-                    if (const auto size = kernel.patch_world_shader(shader, length, nullptr, 0))
+                    if (const auto size = material_rewriter(shader, length, nullptr, 0))
                     {
+                        const auto began = Clock::now();
                         try
                         {
                             replacement.resize(size);
-                            replacement.resize(kernel.patch_world_shader(shader, length, replacement.data(), size));
+                            replacement.resize(material_rewriter(shader, length, replacement.data(), size));
                         }
                         catch (const std::bad_alloc&)
                         {
                             replacement.clear();
                         }
+                        rewrite_time = Clock::now() - began;
                     }
                 }
             }
-            const auto result = original(device, shader, length, linkage, output);
-            if (SUCCEEDED(result) && !replacement.empty() && *output)
+            if (!replacement.empty())
             {
                 ComPtr<ID3D11PixelShader> companion;
-                if (SUCCEEDED(original(device, replacement.data(), replacement.size(), nullptr, companion.GetAddressOf())) &&
+                const auto began = Clock::now();
+                const auto created = original(device, replacement.data(), replacement.size(), nullptr, companion.GetAddressOf());
+                const auto create_time = Clock::now() - began;
+                if (SUCCEEDED(created) &&
                     SUCCEEDED((*output)->SetPrivateDataInterface(material_companion, companion.Get())))
                 {
                     if (material_shaders.fetch_add(1, std::memory_order_relaxed) < 3)
-                        console::info("[IW2/material] companion shader created (%zu bytes)\n", replacement.size());
+                        console::info("[IW2/material] companion shader created (%zu bytes, rewrite_us=%lld create_us=%lld)\n",
+                            replacement.size(), std::chrono::duration_cast<std::chrono::microseconds>(rewrite_time).count(),
+                            std::chrono::duration_cast<std::chrono::microseconds>(create_time).count());
                 }
                 else
                     console::warn("[IW2/material] Driver refused the pavement companion or its association\n");
@@ -243,7 +270,24 @@ namespace iw2_bridge
 
         void patch_material_device(ID3D11Device* device)
         {
-            if (device && !patch_slot(slot(device, create_pixel_shader_slot), reinterpret_cast<void*>(&create_material_shader)))
+            if (!device)
+                return;
+            auto** address = slot(device, create_pixel_shader_slot);
+            const auto count = shader_original_count.load();
+            const auto end = shader_originals.begin() + count;
+            if (std::none_of(shader_originals.begin(), end,
+                [address](const ShaderOriginal& entry) { return entry.slot == address; }))
+            {
+                if (count == shader_originals.size())
+                {
+                    console::warn("[IW2/material] No slot for another D3D11 device class\n");
+                    return;
+                }
+                shader_originals[count] = {address, reinterpret_cast<CreatePixelShader>(*address)};
+                shader_original_count.store(count + 1, std::memory_order_release);
+            }
+            material_device.store(device);
+            if (!patch_slot(address, reinterpret_cast<void*>(&create_material_shader)))
                 console::warn("[IW2/material] Could not intercept CreatePixelShader\n");
         }
 
@@ -432,7 +476,6 @@ namespace iw2_bridge
             void* om{};
             void* om_uav{};
             void* draw{};
-            void* clear_depth{};
         };
         std::array<Originals, 8> originals;
         std::atomic<size_t> original_count{};
@@ -850,6 +893,7 @@ namespace iw2_bridge
 
         void create_material_target(Targets& targets, const D3D11_TEXTURE2D_DESC& color)
         {
+            const auto began = Clock::now();
             D3D11_TEXTURE2D_DESC desc{};
             desc.Width = color.Width;
             desc.Height = color.Height;
@@ -882,7 +926,8 @@ namespace iw2_bridge
             constexpr GUID field_name{0x429b8c22, 0x9188, 0x4b0c, {0x87, 0x42, 0xac, 0xb0, 0xbf, 0x85, 0xc2, 0x00}};
             constexpr char label[] = "IW2 World Material";
             texture->SetPrivateData(field_name, sizeof(label) - 1, label);
-            console::info("[IW2/material] capture target %ux%u created\n", color.Width, color.Height);
+            console::info("[IW2/material] capture target %ux%u created (create_us=%lld)\n", color.Width, color.Height,
+                std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - began).count());
             targets.material_rtv = std::move(rtv);
             targets.material_srv = std::move(srv);
         }
@@ -1276,12 +1321,12 @@ namespace iw2_bridge
         bool draw_material(ID3D11DeviceContext* context, const Originals& original, UINT count, UINT start, INT base)
         {
             if (injecting || !material_enabled.load(std::memory_order_relaxed) ||
-                !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed))
+                !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed) ||
+                hdr_armed_context.load(std::memory_order_relaxed) != context)
                 return false;
             const auto targets = targets_snapshot.load();
             const auto epoch = hdr_present_epoch.load(std::memory_order_relaxed);
-            if (!targets || !targets->material_rtv ||
-                targets->material_clear_epoch.load(std::memory_order_relaxed) != epoch)
+            if (!targets || !targets->material_rtv)
                 return false;
 
             ComPtr<ID3D11PixelShader> shader;
@@ -1295,6 +1340,7 @@ namespace iw2_bridge
             ComPtr<ID3D11PixelShader> replacement;
             if (FAILED(companion.As(&replacement)))
                 return false;
+            material_candidates.fetch_add(1, std::memory_order_relaxed);
 
             // Pre-existing single-target world draw only. The scope lasts one
             // draw so stock shaders that export o1, later draws, and command-list
@@ -1351,6 +1397,14 @@ namespace iw2_bridge
             if (!opaque_material_state(blend.Get()))
                 return false;
 
+            // The first eligible draw initializes the side target on the same command stream.
+            // The world depth view need not receive a ClearDepthStencilView for this frame.
+            if (targets->material_clear_epoch.exchange(epoch, std::memory_order_relaxed) != epoch)
+            {
+                constexpr FLOAT invalid[]{0, 0, 0, -1};
+                context->ClearRenderTargetView(targets->material_rtv.Get(), invalid);
+                material_clears.fetch_add(1, std::memory_order_relaxed);
+            }
             ID3D11RenderTargetView* views[]{color.Get(), targets->material_rtv.Get()};
             const auto set_targets = reinterpret_cast<SetTargetsAndUavs>(original.om_uav);
             set_targets(context, 2, views, depth.Get(), 2, D3D11_KEEP_UNORDERED_ACCESS_VIEWS, nullptr, nullptr);
@@ -1372,29 +1426,6 @@ namespace iw2_bridge
                 reinterpret_cast<DrawIndexed>(original->draw)(context, count, start, base);
         }
 
-        void STDMETHODCALLTYPE material_clear_depth(ID3D11DeviceContext* context, ID3D11DepthStencilView* depth,
-            UINT flags, FLOAT value, UINT8 stencil)
-        {
-            const auto* original = find_originals(context);
-            reinterpret_cast<ClearDepth>(original->clear_depth)(context, depth, flags, value, stencil);
-            if (injecting || !depth || !(flags & D3D11_CLEAR_DEPTH) ||
-                !material_enabled.load(std::memory_order_relaxed))
-                return;
-            const auto targets = targets_snapshot.load();
-            if (!targets || !targets->material_rtv)
-                return;
-            ComPtr<ID3D11Resource> resource;
-            depth->GetResource(resource.GetAddressOf());
-            if (resource.Get() != static_cast<ID3D11Resource*>(targets->depth.Get()))
-                return;
-            constexpr FLOAT invalid[]{0, 0, 0, -1};
-            context->ClearRenderTargetView(targets->material_rtv.Get(), invalid);
-            targets->material_draw_epoch.store(0, std::memory_order_relaxed);
-            targets->material_clear_epoch.store(hdr_present_epoch.load(std::memory_order_relaxed), std::memory_order_relaxed);
-            if (material_clears.fetch_add(1, std::memory_order_relaxed) < 3)
-                console::info("[IW2/material] first depth clears seen\n");
-        }
-
         // Patch the OM binds of the vtable `object` belongs to. Immediate and deferred contexts have different
         // vtables on this runtime (measured by the module test), so each is patched on its own.
         bool patch_om_vtable(void* object)
@@ -1406,16 +1437,14 @@ namespace iw2_bridge
                 return false;
             auto** table = *reinterpret_cast<void***>(object);
             const Originals entry{table, table[om_set_targets_slot], table[om_set_targets_and_uavs_slot],
-                table[draw_indexed_slot], table[clear_depth_slot]};
+                table[draw_indexed_slot]};
             if (!patch_slot(slot(object, om_set_targets_slot), reinterpret_cast<void*>(&om_set_targets)) ||
                 !patch_slot(slot(object, om_set_targets_and_uavs_slot), reinterpret_cast<void*>(&om_set_targets_and_uavs)))
                 return false;
             originals[count] = entry;
             original_count.store(count + 1, std::memory_order_release);
-            if (material_hooks &&
-                (!patch_slot(slot(object, clear_depth_slot), reinterpret_cast<void*>(&material_clear_depth)) ||
-                    !patch_slot(slot(object, draw_indexed_slot), reinterpret_cast<void*>(&material_draw_indexed))))
-                console::warn("[IW2/material] Could not intercept depth clear and indexed draw on one context class\n");
+            if (material_hooks && !patch_slot(slot(object, draw_indexed_slot), reinterpret_cast<void*>(&material_draw_indexed)))
+                console::warn("[IW2/material] Could not intercept indexed draw on one context class\n");
             return true;
         }
 
@@ -1979,6 +2008,7 @@ namespace iw2_bridge
                 GetEnvironmentVariableW(L"IW2_WORLD_MATERIAL", material_env, 2) == 1 && material_env[0] == L'1';
             if (material_hooks)
             {
+                material_rewriter = kernel.patch_world_shader;
                 material_enabled = true;
                 if (auto** import = find_device_import(); import && *import)
                 {
@@ -2032,8 +2062,9 @@ namespace iw2_bridge
             {
                 if (material_hooks && args.size() > 1)
                     material_enabled = std::atoi(args[1]) != 0;
-                console::info("[IW2/material] GL PROBE enabled=%d shaders=%llu clears=%llu draws=%llu frames=%llu\n",
+                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu candidates=%llu clears=%llu draws=%llu frames=%llu\n",
                     material_enabled.load() ? 1 : 0, static_cast<unsigned long long>(material_shaders.load()),
+                    static_cast<unsigned long long>(material_candidates.load()),
                     static_cast<unsigned long long>(material_clears.load()), static_cast<unsigned long long>(material_draws.load()),
                     static_cast<unsigned long long>(material_frames.load()));
             });
@@ -2061,6 +2092,10 @@ namespace iw2_bridge
 #endif
             hdr_enabled = false;
             material_enabled = false;
+            {
+                std::lock_guard lock(material_rewriter_mutex);
+                material_rewriter = nullptr;
+            }
             for (int i = 0; i < 2000 && hdr_inflight.load() > 0; ++i)
                 std::this_thread::sleep_for(1ms);
             targets_snapshot.store(std::shared_ptr<const Targets>());
