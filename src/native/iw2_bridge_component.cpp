@@ -52,6 +52,9 @@ namespace iw2_bridge
             ID3D11RenderTargetView* const*, ID3D11DepthStencilView*, UINT, UINT,
             ID3D11UnorderedAccessView* const*, const UINT*);
         using DrawIndexed = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, UINT, UINT, INT);
+        using DrawIndexedInstanced = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, UINT, UINT, UINT, INT, UINT);
+        using SetPixelShader = void (STDMETHODCALLTYPE*)(ID3D11DeviceContext*, ID3D11PixelShader*,
+            ID3D11ClassInstance* const*, UINT);
         using CreatePixelShader = HRESULT (STDMETHODCALLTYPE*)(ID3D11Device*, const void*, SIZE_T,
             ID3D11ClassLinkage*, ID3D11PixelShader**);
 
@@ -62,6 +65,8 @@ namespace iw2_bridge
         constexpr size_t om_set_targets_slot = 33;
         constexpr size_t om_set_targets_and_uavs_slot = 34;
         constexpr size_t draw_indexed_slot = 12;
+        constexpr size_t draw_indexed_instanced_slot = 20;
+        constexpr size_t ps_set_shader_slot = 9;
         constexpr size_t create_pixel_shader_slot = 15;
         // The second world-view matrix finalization in the engine's scene setup.
         constexpr uintptr_t world_view_call = 0x140E35A69;
@@ -134,7 +139,8 @@ namespace iw2_bridge
         };
         std::array<ShaderOriginal, 8> shader_originals{};
         std::atomic<size_t> shader_original_count{};
-        std::atomic<uint64_t> material_shaders{}, material_indexed{}, material_candidates{}, material_world_draws{},
+        std::atomic<uint64_t> material_shaders{}, material_indexed{}, material_instanced{}, material_binds{},
+            material_candidates{}, material_world_draws{},
             material_clears{}, material_draws{}, material_frames{};
         constexpr GUID material_companion{0x0f938132, 0x343b, 0x467d, {0xb6, 0xd4, 0x37, 0xb5, 0xca, 0x82, 0xa2, 0x5d}};
         IDXGISwapChain* active_chain{};
@@ -292,6 +298,8 @@ namespace iw2_bridge
                 console::warn("[IW2/material] Could not intercept CreatePixelShader\n");
         }
 
+        void patch_material_contexts(ID3D11DeviceContext* context);
+
         HRESULT WINAPI create_material_device(IDXGIAdapter* adapter, D3D_DRIVER_TYPE type, HMODULE software,
             UINT flags, const D3D_FEATURE_LEVEL* levels, UINT num_levels, UINT sdk, ID3D11Device** device,
             D3D_FEATURE_LEVEL* feature, ID3D11DeviceContext** context)
@@ -302,7 +310,11 @@ namespace iw2_bridge
             {
                 std::lock_guard lock(state_mutex);
                 if (active)
+                {
                     patch_material_device(*device);
+                    if (context && *context)
+                        patch_material_contexts(*context);
+                }
             }
             return result;
         }
@@ -477,6 +489,8 @@ namespace iw2_bridge
             void* om{};
             void* om_uav{};
             void* draw{};
+            void* draw_instanced{};
+            void* set_shader{};
         };
         std::array<Originals, 8> originals;
         std::atomic<size_t> original_count{};
@@ -1319,7 +1333,17 @@ namespace iw2_bridge
             return true;
         }
 
-        bool draw_material(ID3D11DeviceContext* context, const Originals& original, UINT count, UINT start, INT base)
+        ComPtr<IUnknown> companion_for(ID3D11PixelShader* shader)
+        {
+            ComPtr<IUnknown> companion;
+            UINT bytes = sizeof(IUnknown*);
+            if (shader && SUCCEEDED(shader->GetPrivateData(material_companion, &bytes, companion.GetAddressOf())))
+                return companion;
+            return {};
+        }
+
+        template <class Record>
+        bool draw_material(ID3D11DeviceContext* context, const Originals& original, Record&& record)
         {
             if (injecting || !material_enabled.load(std::memory_order_relaxed) ||
                 !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed))
@@ -1328,18 +1352,11 @@ namespace iw2_bridge
             const auto epoch = hdr_present_epoch.load(std::memory_order_relaxed);
             if (!targets || !targets->material_rtv)
                 return false;
-            material_indexed.fetch_add(1, std::memory_order_relaxed);
-
             ComPtr<ID3D11PixelShader> shader;
             context->PSGetShader(shader.GetAddressOf(), nullptr, nullptr);
-            if (!shader)
-                return false;
-            ComPtr<IUnknown> companion;
-            UINT bytes = sizeof(IUnknown*);
-            if (FAILED(shader->GetPrivateData(material_companion, &bytes, companion.GetAddressOf())))
-                return false;
+            const auto companion = companion_for(shader.Get());
             ComPtr<ID3D11PixelShader> replacement;
-            if (FAILED(companion.As(&replacement)))
+            if (!companion || FAILED(companion.As(&replacement)))
                 return false;
             material_candidates.fetch_add(1, std::memory_order_relaxed);
 
@@ -1409,11 +1426,12 @@ namespace iw2_bridge
             }
             ID3D11RenderTargetView* views[]{color.Get(), targets->material_rtv.Get()};
             const auto set_targets = reinterpret_cast<SetTargetsAndUavs>(original.om_uav);
+            const auto set_shader = reinterpret_cast<SetPixelShader>(original.set_shader);
             set_targets(context, 2, views, depth.Get(), 2, D3D11_KEEP_UNORDERED_ACCESS_VIEWS, nullptr, nullptr);
             context->OMSetBlendState(targets->material_blend.Get(), factors, sample_mask);
-            context->PSSetShader(replacement.Get(), nullptr, 0);
-            reinterpret_cast<DrawIndexed>(original.draw)(context, count, start, base);
-            context->PSSetShader(shader.Get(), nullptr, 0);
+            set_shader(context, replacement.Get(), nullptr, 0);
+            record();
+            set_shader(context, shader.Get(), nullptr, 0);
             context->OMSetBlendState(blend.Get(), factors, sample_mask);
             set_targets(context, 1, views, depth.Get(), 1, D3D11_KEEP_UNORDERED_ACCESS_VIEWS, nullptr, nullptr);
             targets->material_draw_epoch.store(epoch, std::memory_order_relaxed);
@@ -1424,8 +1442,33 @@ namespace iw2_bridge
         void STDMETHODCALLTYPE material_draw_indexed(ID3D11DeviceContext* context, UINT count, UINT start, INT base)
         {
             const auto* original = find_originals(context);
-            if (!draw_material(context, *original, count, start, base))
-                reinterpret_cast<DrawIndexed>(original->draw)(context, count, start, base);
+            material_indexed.fetch_add(1, std::memory_order_relaxed);
+            const auto record = [&] { reinterpret_cast<DrawIndexed>(original->draw)(context, count, start, base); };
+            if (!draw_material(context, *original, record))
+                record();
+        }
+
+        void STDMETHODCALLTYPE material_draw_instanced(ID3D11DeviceContext* context, UINT count, UINT instances,
+            UINT start, INT base, UINT first_instance)
+        {
+            const auto* original = find_originals(context);
+            material_instanced.fetch_add(1, std::memory_order_relaxed);
+            const auto record = [&]
+            {
+                reinterpret_cast<DrawIndexedInstanced>(original->draw_instanced)(context, count, instances, start, base, first_instance);
+            };
+            if (!draw_material(context, *original, record))
+                record();
+        }
+
+        void STDMETHODCALLTYPE material_set_shader(ID3D11DeviceContext* context, ID3D11PixelShader* shader,
+            ID3D11ClassInstance* const* linkage, UINT count)
+        {
+            const auto* original = find_originals(context);
+            if (material_enabled.load(std::memory_order_relaxed) && material_shaders.load(std::memory_order_relaxed) &&
+                companion_for(shader))
+                material_binds.fetch_add(1, std::memory_order_relaxed);
+            reinterpret_cast<SetPixelShader>(original->set_shader)(context, shader, linkage, count);
         }
 
         // Patch the OM binds of the vtable `object` belongs to. Immediate and deferred contexts have different
@@ -1439,15 +1482,29 @@ namespace iw2_bridge
                 return false;
             auto** table = *reinterpret_cast<void***>(object);
             const Originals entry{table, table[om_set_targets_slot], table[om_set_targets_and_uavs_slot],
-                table[draw_indexed_slot]};
+                table[draw_indexed_slot], table[draw_indexed_instanced_slot], table[ps_set_shader_slot]};
             if (!patch_slot(slot(object, om_set_targets_slot), reinterpret_cast<void*>(&om_set_targets)) ||
                 !patch_slot(slot(object, om_set_targets_and_uavs_slot), reinterpret_cast<void*>(&om_set_targets_and_uavs)))
                 return false;
             originals[count] = entry;
             original_count.store(count + 1, std::memory_order_release);
-            if (material_hooks && !patch_slot(slot(object, draw_indexed_slot), reinterpret_cast<void*>(&material_draw_indexed)))
-                console::warn("[IW2/material] Could not intercept indexed draw on one context class\n");
+            if (material_hooks)
+            {
+                const bool indexed = patch_slot(slot(object, draw_indexed_slot), reinterpret_cast<void*>(&material_draw_indexed));
+                const bool instanced = patch_slot(slot(object, draw_indexed_instanced_slot), reinterpret_cast<void*>(&material_draw_instanced));
+                const bool binding = patch_slot(slot(object, ps_set_shader_slot), reinterpret_cast<void*>(&material_set_shader));
+                if (!indexed || !instanced || !binding)
+                    console::warn("[IW2/material] Context hooks partial indexed=%d instanced=%d binding=%d\n", indexed, instanced, binding);
+            }
             return true;
+        }
+
+        void patch_material_contexts(ID3D11DeviceContext* context)
+        {
+            patch_om_vtable(context);
+            ComPtr<ID3D11DeviceContext1> extended;
+            if (SUCCEEDED(context->QueryInterface(IID_PPV_ARGS(extended.GetAddressOf()))))
+                patch_om_vtable(extended.Get());
         }
 
         void STDMETHODCALLTYPE om_set_targets(ID3D11DeviceContext* context, UINT count,
@@ -1881,7 +1938,10 @@ namespace iw2_bridge
                 {
                     if (material_hooks)
                         patch_material_device(dx::device);
-                    patch_om_vtable(context);
+                    if (material_hooks)
+                        patch_material_contexts(context);
+                    else
+                        patch_om_vtable(context);
                     immediate_vtable = *reinterpret_cast<void**>(context);
                     // Deferred contexts are another class with their own vtable: patch it through a throwaway
                     // context, so every deferred context the engine made earlier or makes later is covered.
@@ -1889,7 +1949,9 @@ namespace iw2_bridge
                     if (dx::device && SUCCEEDED(dx::device->CreateDeferredContext(0, probe.GetAddressOf())))
                     {
                         deferred_vtable = *reinterpret_cast<void**>(probe.Get());
-                        if (!patch_om_vtable(probe.Get()))
+                        if (material_hooks)
+                            patch_material_contexts(probe.Get());
+                        else if (!patch_om_vtable(probe.Get()))
                             console::warn("[IW2] Could not patch the deferred context vtable\n");
                         console::info("[IW2] context vtables: immediate %p, deferred %p (%s)\n", immediate_vtable,
                             deferred_vtable, immediate_vtable == deferred_vtable ? "shared" : "separate, both patched");
@@ -2064,9 +2126,10 @@ namespace iw2_bridge
             {
                 if (material_hooks && args.size() > 1)
                     material_enabled = std::atoi(args[1]) != 0;
-                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu indexed=%llu candidates=%llu matched_targets=%llu clears=%llu draws=%llu frames=%llu\n",
+                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu indexed=%llu instanced=%llu binds=%llu candidates=%llu matched_targets=%llu clears=%llu draws=%llu frames=%llu\n",
                     material_enabled.load() ? 1 : 0, static_cast<unsigned long long>(material_shaders.load()),
                     static_cast<unsigned long long>(material_indexed.load()),
+                    static_cast<unsigned long long>(material_instanced.load()), static_cast<unsigned long long>(material_binds.load()),
                     static_cast<unsigned long long>(material_candidates.load()),
                     static_cast<unsigned long long>(material_world_draws.load()),
                     static_cast<unsigned long long>(material_clears.load()), static_cast<unsigned long long>(material_draws.load()),
