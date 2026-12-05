@@ -1698,6 +1698,12 @@ namespace iw2_bridge
 
         void print_status()
         {
+            if (!active)
+            {
+                console::info("[IWZ local] GL PROBE name=iw2_hdr loaded=0 faults=0 injections=0 no_camera=0 duplicate_triggers=0\n");
+                console::warn("[IW2] KERNEL NOT RUNNING: iw2_kernel.dll failed to start, IW2 is OFF in this process (see the earlier [IW2] warning)\n");
+                return;
+            }
             const auto targets = targets_snapshot.load();
             const auto injections = static_cast<unsigned long long>(hdr_stats.injections.load());
             iw2_module_status_t render_status{};
@@ -1964,6 +1970,7 @@ namespace iw2_bridge
             {
                 console::warn("[IW2] Could not start iw2/iw2_kernel.dll\n");
                 release_kernel();
+                command::add("iw2_hdr_status", [] { print_status(); });
                 return;
             }
             active = true;
