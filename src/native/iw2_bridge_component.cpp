@@ -19,6 +19,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstring>
+#include <deque>
 #include <fstream>
 #include <new>
 #include <unordered_map>
@@ -452,7 +453,15 @@ namespace iw2_bridge
             DWORD thread;
         };
         std::mutex camera_mutex;
-        std::optional<CameraSample> hdr_camera;
+        // FIFO of finalized world cameras (oldest first). The scene trigger consumes the oldest one that
+        // is not newer than its own epoch and not older than camera_max_age epochs.
+        constexpr size_t camera_queue_size = 4;
+        constexpr uint64_t camera_max_age = 2;
+        std::deque<CameraSample> hdr_cameras;
+        std::atomic<uint64_t> hdr_queue_depth_sum{}, hdr_queue_depth_max{}, hdr_queue_stale{}, hdr_queue_overflow{},
+            hdr_cam_ahead{}, hdr_cam_rejected{};
+        float hdr_epoch_fov_x{}, hdr_epoch_fov_y{};
+        uint64_t hdr_epoch_fov_epoch{};
 
         struct HdrStats
         {
@@ -538,6 +547,20 @@ namespace iw2_bridge
             return game::CL_IsGameClientActive(0) && !game::Com_FrontEndScene_IsActive() && *game::g_world;
         }
 
+        void trace_camera_note(const char* event, uint64_t epoch, const WorldView* view, size_t depth, const char* why)
+        {
+            if (trace_budget.load(std::memory_order_relaxed) <= 0)
+                return;
+            char line[320];
+            std::snprintf(line, sizeof(line),
+                "%s epoch=%llu thr=%lu depth=%zu p11=%.4f p22=%.4f eye=(%.2f,%.2f,%.2f) %s",
+                event, static_cast<unsigned long long>(epoch), GetCurrentThreadId(), depth,
+                view ? view->projection._11 : 0.f, view ? view->projection._22 : 0.f,
+                view ? view->origin.x : 0.f, view ? view->origin.y : 0.f, view ? view->origin.z : 0.f, why);
+            std::lock_guard lock(trace_mutex);
+            trace_lines.emplace_back(line);
+        }
+
         void finalize_world_view(WorldView* view)
         {
             reinterpret_cast<void(*)(WorldView*)>(finalize_view_address)(view);
@@ -557,14 +580,45 @@ namespace iw2_bridge
             {
                 std::lock_guard camera_lock(camera_mutex);
                 const auto epoch = hdr_present_epoch.load(std::memory_order_relaxed);
-                if (!hdr_camera || hdr_camera->epoch != epoch)
+                // A second finalize in the same epoch is a second main view only when it matches the
+                // first view's projection (scope, portal and mirror views use another one).
+                bool accept = true;
+                const char* why = "";
+                if (hdr_epoch_fov_epoch == epoch)
                 {
-                    const auto serial = hdr_stats.cameras.fetch_add(1, std::memory_order_relaxed) + 1;
-                    hdr_camera = CameraSample{camera, epoch, serial, GetCurrentThreadId()};
-                    trace_camera("WORLD VIEW", *hdr_camera, epoch);
+                    const auto close = [](float a, float b) { return std::fabs(a - b) <= 0.02f * std::fabs(b); };
+                    if (!close(p._11, hdr_epoch_fov_x) || !close(p._22, hdr_epoch_fov_y))
+                    {
+                        accept = false;
+                        why = "rejected: projection differs from first view of epoch";
+                    }
                 }
                 else
-                    hdr_stats.extra_views.fetch_add(1, std::memory_order_relaxed);
+                {
+                    hdr_epoch_fov_epoch = epoch;
+                    hdr_epoch_fov_x = p._11;
+                    hdr_epoch_fov_y = p._22;
+                }
+                if (accept)
+                {
+                    const auto serial = hdr_stats.cameras.fetch_add(1, std::memory_order_relaxed) + 1;
+                    if (hdr_cameras.size() >= camera_queue_size)
+                    {
+                        hdr_cameras.pop_front();
+                        hdr_queue_overflow.fetch_add(1, std::memory_order_relaxed);
+                    }
+                    const bool extra = !hdr_cameras.empty() && hdr_cameras.back().epoch == epoch;
+                    if (extra)
+                        hdr_stats.extra_views.fetch_add(1, std::memory_order_relaxed);
+                    hdr_cameras.push_back(CameraSample{camera, epoch, serial, GetCurrentThreadId()});
+                    trace_camera(extra ? "WORLD VIEW (2nd in epoch, queued)" : "WORLD VIEW", hdr_cameras.back(), epoch);
+                    trace_camera_note("QUEUE push", epoch, view, hdr_cameras.size(), extra ? "extra" : "first");
+                }
+                else
+                {
+                    hdr_cam_rejected.fetch_add(1, std::memory_order_relaxed);
+                    trace_camera_note("EXTRA VIEW", epoch, view, hdr_cameras.size(), why);
+                }
             }
 
             std::lock_guard lock(state_mutex);
@@ -1105,8 +1159,34 @@ namespace iw2_bridge
             std::optional<CameraSample> view;
             {
                 std::lock_guard lock(camera_mutex);
-                if (hdr_camera && hdr_camera->epoch == epoch && hdr_present_epoch.load() == epoch)
-                    view = hdr_camera;
+                const auto depth = hdr_cameras.size();
+                hdr_queue_depth_sum.fetch_add(depth, std::memory_order_relaxed);
+                if (depth > hdr_queue_depth_max.load(std::memory_order_relaxed))
+                    hdr_queue_depth_max.store(depth, std::memory_order_relaxed);
+                if (hdr_present_epoch.load() == epoch)
+                {
+                    // Cameras older than camera_max_age epochs are stale: drop, never use.
+                    while (!hdr_cameras.empty() && hdr_cameras.front().epoch + camera_max_age < epoch)
+                    {
+                        hdr_cameras.pop_front();
+                        hdr_queue_stale.fetch_add(1, std::memory_order_relaxed);
+                    }
+                    if (!hdr_cameras.empty() && hdr_cameras.front().epoch <= epoch)
+                    {
+                        view = hdr_cameras.front();
+                        hdr_cameras.pop_front();
+                        if (view->epoch != epoch)
+                            hdr_cam_ahead.fetch_add(1, std::memory_order_relaxed);
+                    }
+                }
+                if (!view)
+                {
+                    char why[96];
+                    std::snprintf(why, sizeof(why), "front_epoch=%llu cur=%llu",
+                        static_cast<unsigned long long>(hdr_cameras.empty() ? 0 : hdr_cameras.front().epoch),
+                        static_cast<unsigned long long>(hdr_present_epoch.load()));
+                    trace_camera_note("NO CAMERA", epoch, nullptr, depth, why);
+                }
             }
             if (!view)
             {
@@ -1819,6 +1899,11 @@ namespace iw2_bridge
                 injections, static_cast<unsigned long long>(hdr_stats.immediate_injections.load()),
                 static_cast<unsigned long long>(hdr_stats.deferred_injections.load()), static_cast<unsigned long long>(hdr_stats.no_camera.load()),
                 static_cast<unsigned long long>(hdr_stats.no_targets.load()), static_cast<unsigned long long>(hdr_stats.cameras.load()));
+            console::info("[IW2/hdr] camera_queue depth_avg=%.2f depth_max=%llu consumed_ahead=%llu stale_dropped=%llu overflow=%llu rejected_views=%llu\n",
+                static_cast<double>(hdr_queue_depth_sum.load()) / static_cast<double>(std::max<uint64_t>(1, hdr_stats.injections.load() + hdr_stats.no_camera.load())),
+                static_cast<unsigned long long>(hdr_queue_depth_max.load()), static_cast<unsigned long long>(hdr_cam_ahead.load()),
+                static_cast<unsigned long long>(hdr_queue_stale.load()), static_cast<unsigned long long>(hdr_queue_overflow.load()),
+                static_cast<unsigned long long>(hdr_cam_rejected.load()));
             console::info("[IW2/hdr] epoch=%llu duplicate_triggers=%llu extra_views=%llu\n",
                 static_cast<unsigned long long>(hdr_present_epoch.load()),
                 static_cast<unsigned long long>(hdr_stats.duplicate_triggers.load()),
@@ -1855,7 +1940,7 @@ namespace iw2_bridge
                 hdr_armed_context = nullptr;
                 targets_dirty = true;
                 std::lock_guard camera_lock(camera_mutex);
-                hdr_camera.reset();
+                hdr_cameras.clear();
             }
             flush_trace();
             kernel.visit_dvars("iw2_", sync_dvar, nullptr);
