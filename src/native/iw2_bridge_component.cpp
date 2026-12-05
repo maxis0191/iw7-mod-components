@@ -155,6 +155,9 @@ namespace iw2_bridge
         // read without it by the OM hooks to skip the lock when scene_binding_changed could not do anything.
         std::atomic<ID3D11DepthStencilView*> bound_view_mirror{};
         std::atomic<bool> scene_binding_idle{};
+        // Odd while the Present path is between its start and reset_depth_frame: the mirrors still describe the
+        // previous frame there, so the lock-free skip must not trust them (review of eaa238a, Sonnet 43).
+        std::atomic<unsigned> present_generation{};
 
         struct DepthStatus
         {
@@ -1389,7 +1392,7 @@ namespace iw2_bridge
                 if (injecting)
                     return false;
                 const auto n = ++phase;
-                // Exact hooked-call count, flushed per thread every 1024 calls (error below 1024 per thread).
+                // Hooked-call count outside injection, flushed per thread every 1024 calls (under-counts below 1024 per thread).
                 if ((n & 1023) == 0)
                     hdr_stats.om_calls.fetch_add(1024, std::memory_order_relaxed);
                 return n % stride == 0;
@@ -1405,8 +1408,11 @@ namespace iw2_bridge
             // this call having run just before that writer; scene_binding_changed re-checks under the lock.
             void scene_binding(ID3D11DeviceContext* context, ID3D11DepthStencilView* depth)
             {
-                if (inside_present || scene_binding_idle.load(std::memory_order_acquire) ||
-                    bound_view_mirror.load(std::memory_order_acquire) == depth)
+                if (inside_present)
+                    return;
+                if (const auto generation = present_generation.load(); !(generation & 1) &&
+                    (scene_binding_idle.load() || bound_view_mirror.load() == depth) &&
+                    present_generation.load() == generation)
                     return;
                 const bool sampled = start.time_since_epoch().count() != 0;
                 const auto waited = sampled ? Clock::now() : Clock::time_point{};
@@ -1717,6 +1723,7 @@ namespace iw2_bridge
         bool execute_pre_present_locked(IDXGISwapChain* chain, Frame& frame)
         {
             inside_present = true;
+            present_generation.fetch_add(1);
             const auto now = Clock::now();
             if (!frame_index)
                 first_frame = previous_frame = now;
@@ -1730,6 +1737,7 @@ namespace iw2_bridge
             auto camera = std::exchange(pending_camera, std::nullopt);
             depth_status = pending_depth_status;
             reset_depth_frame();
+            present_generation.fetch_add(1);
             depth_status.frame = frame_index;
             depth_status.valid = frame.depth_srv.Get() != nullptr;
             depth_status.live_camera = camera.has_value();
