@@ -134,7 +134,8 @@ namespace iw2_bridge
         };
         std::array<ShaderOriginal, 8> shader_originals{};
         std::atomic<size_t> shader_original_count{};
-        std::atomic<uint64_t> material_shaders{}, material_candidates{}, material_clears{}, material_draws{}, material_frames{};
+        std::atomic<uint64_t> material_shaders{}, material_indexed{}, material_candidates{}, material_world_draws{},
+            material_clears{}, material_draws{}, material_frames{};
         constexpr GUID material_companion{0x0f938132, 0x343b, 0x467d, {0xb6, 0xd4, 0x37, 0xb5, 0xca, 0x82, 0xa2, 0x5d}};
         IDXGISwapChain* active_chain{};
         std::optional<Camera> pending_camera;
@@ -1321,13 +1322,13 @@ namespace iw2_bridge
         bool draw_material(ID3D11DeviceContext* context, const Originals& original, UINT count, UINT start, INT base)
         {
             if (injecting || !material_enabled.load(std::memory_order_relaxed) ||
-                !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed) ||
-                hdr_armed_context.load(std::memory_order_relaxed) != context)
+                !hdr_enabled.load(std::memory_order_relaxed) || !material_shaders.load(std::memory_order_relaxed))
                 return false;
             const auto targets = targets_snapshot.load();
             const auto epoch = hdr_present_epoch.load(std::memory_order_relaxed);
             if (!targets || !targets->material_rtv)
                 return false;
+            material_indexed.fetch_add(1, std::memory_order_relaxed);
 
             ComPtr<ID3D11PixelShader> shader;
             context->PSGetShader(shader.GetAddressOf(), nullptr, nullptr);
@@ -1368,6 +1369,7 @@ namespace iw2_bridge
             if (color_texture.Get() != static_cast<ID3D11Resource*>(targets->color.Get()) ||
                 depth_texture.Get() != static_cast<ID3D11Resource*>(targets->depth.Get()))
                 return false;
+            material_world_draws.fetch_add(1, std::memory_order_relaxed);
             D3D11_RENDER_TARGET_VIEW_DESC color_view_desc{};
             D3D11_DEPTH_STENCIL_VIEW_DESC depth_view_desc{};
             color->GetDesc(&color_view_desc);
@@ -2062,9 +2064,11 @@ namespace iw2_bridge
             {
                 if (material_hooks && args.size() > 1)
                     material_enabled = std::atoi(args[1]) != 0;
-                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu candidates=%llu clears=%llu draws=%llu frames=%llu\n",
+                console::info("[IWZ local] GL PROBE name=iw2_material enabled=%d shaders=%llu indexed=%llu candidates=%llu matched_targets=%llu clears=%llu draws=%llu frames=%llu\n",
                     material_enabled.load() ? 1 : 0, static_cast<unsigned long long>(material_shaders.load()),
+                    static_cast<unsigned long long>(material_indexed.load()),
                     static_cast<unsigned long long>(material_candidates.load()),
+                    static_cast<unsigned long long>(material_world_draws.load()),
                     static_cast<unsigned long long>(material_clears.load()), static_cast<unsigned long long>(material_draws.load()),
                     static_cast<unsigned long long>(material_frames.load()));
             });
