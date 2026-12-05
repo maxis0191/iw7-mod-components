@@ -231,7 +231,10 @@ namespace iw2_bridge
                 ComPtr<ID3D11PixelShader> companion;
                 if (SUCCEEDED(original(device, replacement.data(), replacement.size(), nullptr, companion.GetAddressOf())) &&
                     SUCCEEDED((*output)->SetPrivateDataInterface(material_companion, companion.Get())))
-                    material_shaders.fetch_add(1, std::memory_order_relaxed);
+                {
+                    if (material_shaders.fetch_add(1, std::memory_order_relaxed) < 3)
+                        console::info("[IW2/material] companion shader created (%zu bytes)\n", replacement.size());
+                }
                 else
                     console::warn("[IW2/material] Driver refused the pavement companion or its association\n");
             }
@@ -879,6 +882,7 @@ namespace iw2_bridge
             constexpr GUID field_name{0x429b8c22, 0x9188, 0x4b0c, {0x87, 0x42, 0xac, 0xb0, 0xbf, 0x85, 0xc2, 0x00}};
             constexpr char label[] = "IW2 World Material";
             texture->SetPrivateData(field_name, sizeof(label) - 1, label);
+            console::info("[IW2/material] capture target %ux%u created\n", color.Width, color.Height);
             targets.material_rtv = std::move(rtv);
             targets.material_srv = std::move(srv);
         }
@@ -1387,7 +1391,8 @@ namespace iw2_bridge
             context->ClearRenderTargetView(targets->material_rtv.Get(), invalid);
             targets->material_draw_epoch.store(0, std::memory_order_relaxed);
             targets->material_clear_epoch.store(hdr_present_epoch.load(std::memory_order_relaxed), std::memory_order_relaxed);
-            material_clears.fetch_add(1, std::memory_order_relaxed);
+            if (material_clears.fetch_add(1, std::memory_order_relaxed) < 3)
+                console::info("[IW2/material] first depth clears seen\n");
         }
 
         // Patch the OM binds of the vtable `object` belongs to. Immediate and deferred contexts have different
