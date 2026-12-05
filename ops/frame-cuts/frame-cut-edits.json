@@ -102,7 +102,12 @@
    "edits": [
     {
      "old": "#include \"filesystem.hpp\"\n",
-     "new": "#include \"filesystem.hpp\"\n#include \"paris_usermap_base.hpp\"\n",
+     "new": "#include \"filesystem.hpp\"\n#include \"paris_usermap_base.hpp\"\n#include \"paris_db_trace.hpp\"\n",
+     "count": 1
+    },
+    {
+     "old": "\t\t\treturn db_try_load_x_file_internal_hook.invoke<void>(zone_name, zone_flags, is_base_map, was_paused, failure_mode);\n",
+     "new": "\t\t\t// Zone load trace (IW7_DB_TRACE=1, off by default): one [DBTRACE] line per call, before the engine runs (paris_db_trace.hpp).\n\t\t\tparis_db_trace::trace_try_load(zone_name, zone_flags, is_base_map, was_paused, failure_mode);\n\t\t\treturn db_try_load_x_file_internal_hook.invoke<void>(zone_name, zone_flags, is_base_map, was_paused, failure_mode);\n",
      "count": 1
     },
     {

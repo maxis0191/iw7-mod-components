@@ -185,6 +185,30 @@ class UsermapBase(unittest.TestCase):
         self.assertIn('paris_usermap_base::load_before', out)
 
 
+class DbTrace(unittest.TestCase):
+    """Zone load trace (IW7_DB_TRACE=1): one [DBTRACE] line per DB_TryLoadXFileInternal call, off by default."""
+    def test_stub_traces_before_the_engine_runs(self):
+        new = ''.join(e['new'] for e in edits(FFS))
+        self.assertIn('#include "paris_db_trace.hpp"', new)
+        self.assertLess(new.index('paris_db_trace::trace_try_load(zone_name, zone_flags, is_base_map, was_paused, failure_mode);'),
+                        new.index('return db_try_load_x_file_internal_hook.invoke<void>(zone_name, zone_flags, is_base_map, was_paused, failure_mode);'))
+
+    def test_header_offsets_and_gate(self):
+        hpp = read('src', 'native', 'paris_db_trace.hpp')
+        for text in ('0x143A124F8ull', '0x478', '0x175', '0x145677E58ull', '0x145677EB8ull', '0x1453E7340ull', 'IW7_DB_TRACE', '[DBTRACE]'):
+            self.assertIn(text, hpp)
+        self.assertLess(hpp.index('if (!enabled())'), hpp.index('zone_table +'))
+
+    def test_build_and_product_wiring(self):
+        self.assertIn("'paris_db_trace.hpp'", read('ops', 'Build-Voice.ps1'))
+        self.assertIn('src/native/paris_db_trace.hpp', read('product.json'))
+
+    def test_pinned_fastfiles(self):
+        text = pinned(FFS)
+        if text is None:
+            self.skipTest('no checkout of the pinned iw7-mod')
+        self.assertIn('paris_db_trace::trace_try_load', applied(FFS, text))
+
 class Wiring(unittest.TestCase):
     def test_build(self):
         text = read('ops', 'Build-Voice.ps1')
